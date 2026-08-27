@@ -51,7 +51,6 @@ export interface Certification {
 export const portfolioData = {
   profile: {
     name: "Abdullah Metlo",
-    shortName: "ABDU",
     fullName: "ABDULLAH METLO",
     pronouns: "He/Him",
     headline:
