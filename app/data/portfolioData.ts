@@ -221,9 +221,9 @@ export const portfolioData = {
       location: "London, UK",
       period: "Jun 2025 - May 2026",
       summary:
-        "Supported 4,000+ monthly e-commerce transactions, automated product ingestion pipelines, and elevated search visibility across core web systems.",
+        "Supported 4,000+ weekly e-commerce transactions, automated product ingestion pipelines, and elevated search visibility across core web systems.",
       bulletPoints: [
-        "Supported 4,000+ monthly e-commerce transactions and cut system downtime by 20% by debugging, deploying critical security patches, and maintaining core HTML, CSS, JavaScript, and SQL databases.",
+        "Supported 4,000+ weekly e-commerce transactions and cut system downtime by 20% by debugging, deploying critical security patches, and maintaining core HTML, CSS, JavaScript, and SQL databases.",
         "Reduced manual input workflows by 40% by designing and implementing automated product upload scripts.",
         "Drove a 15% increase in web traffic by executing targeted SEO strategies that significantly elevated Google search rankings.",
         "Delivered features on time within an Agile environment, actively participating in weekly sprint reviews and stand-ups to align with team roadmap objectives.",
@@ -234,7 +234,7 @@ export const portfolioData = {
         "40% Manual Input Cut",
         "15% Web Traffic Boost",
       ],
-      skills: ["JavaScript", "HTML5", "CSS3", "SQL", "SEO", "Agile / Scrum", "Automation"],
+      skills: ["JavaScript", "HTML", "CSS", "SQL", "SEO", "Agile / Scrum", "Automation"],
     },
     {
       id: "exp-2",
@@ -243,7 +243,7 @@ export const portfolioData = {
       location: "Remote / Al-Khobar, KSA",
       period: "Jan 2024 - May 2025",
       summary:
-        "Modernized institutional digital branding with responsive UI engineering and boosted registration conversions through live communication channels.",
+        "Modernised institutional digital branding with responsive UI engineering and boosted registration conversions through live chatbot.",
       bulletPoints: [
         "Boosted parent enquiries and registration submissions by 25% through the integration of a real-time live chat system.",
         "Modernised institutional digital branding by leading a full frontend redesign using HTML, CSS, and JavaScript, optimising cross-device navigation for visitors.",
@@ -253,7 +253,7 @@ export const portfolioData = {
         "25% Enquiry & Registration Boost",
         "Full Frontend Redesign",
       ],
-      skills: ["JavaScript", "HTML5", "CSS3", "Live Chat", "Responsive UI", "Content Management"],
+      skills: ["JavaScript", "HTML", "CSS", "Chatbot", "Responsive UI", "Content Management"],
     },
     {
       id: "exp-3",
@@ -262,7 +262,7 @@ export const portfolioData = {
       location: "London, UK",
       period: "Jan 2023 - Aug 2023",
       summary:
-        "Engineered scalable full-stack containerized cloud architectures, automated web scrapers, and dynamic frontend filtering systems.",
+        "Engineered scalable full-stack containerised cloud architectures, automated web scrapers, and dynamic frontend filtering systems.",
       bulletPoints: [
         "Improved user decision-making efficiency by 30% by proposing and architecting a dynamic frontend filtering interface built on React.js, HTML, CSS, and Bootstrap.",
         "Engineered a scalable full-stack architecture utilising Python, Node.js, MongoDB, and REST APIs, containerising the application with Docker and deploying via AWS S3 and ECS.",

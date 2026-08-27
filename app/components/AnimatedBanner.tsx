@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Sparkles, Terminal, Database, Code2, Cpu } from "lucide-react";
+import { Mail, GraduationCap, Terminal, Database, Code2, Cpu } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export default function AnimatedBanner() {
@@ -13,7 +13,7 @@ export default function AnimatedBanner() {
       title: "Abdullah Metlo",
       subtitle: "CS Graduate • Swansea University",
       tag: "Software Developer",
-      icon: Sparkles,
+      icon: GraduationCap,
       gradient: "from-sky-300 via-white to-sky-200",
       accent: "#0072b1",
     },

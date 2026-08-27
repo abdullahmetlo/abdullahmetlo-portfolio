@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Cpu } from "lucide-react";
+import { X, Cpu } from "lucide-react";
 import { SkillDetail } from "../data/portfolioData";
 
 interface SkillDetailModalProps {
@@ -22,78 +22,82 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-md"
+          className="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm"
         />
 
         {/* Modal Window */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="relative w-full max-w-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-slate-900/20 dark:shadow-[#0072b1]/30 z-10 overflow-hidden"
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
+          className="relative w-full max-w-lg bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
         >
-          {/* Top Glow Accent */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0072b1] via-sky-400 to-cyan-400" />
-
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-900 rounded-lg transition-colors"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
           {/* Header */}
-          <div className="flex items-start gap-3.5 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-[#0072b1]/10 border border-[#0072b1]/30 flex items-center justify-center text-[#0072b1] dark:text-sky-400 shrink-0">
-              <Cpu className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="text-xs font-mono text-[#0072b1] dark:text-sky-400 uppercase tracking-wider font-semibold">
-                {skill.category}
+          <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-zinc-900">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#0072b1]/10 dark:bg-sky-950/60 border border-[#0072b1]/20 dark:border-sky-800/40 flex items-center justify-center text-[#0072b1] dark:text-sky-400">
+                <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-                {skill.name}
-              </h3>
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  {skill.name}
+                </h3>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="text-xs font-medium text-[#0072b1] dark:text-sky-400">
+                    {skill.category}
+                  </span>
+                  <span className="text-slate-300 dark:text-zinc-700">•</span>
+                  <span className="text-xs text-slate-500 dark:text-zinc-400 font-mono">
+                    {skill.yearsOfExperience}
+                  </span>
+                </div>
+              </div>
             </div>
+            <button
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          {/* Animated 3-Dot Gauge for Proficiency */}
-          <div className="bg-slate-50 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 mb-5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">Proficiency Gauge</span>
-              <span className="text-xs font-bold text-[#0072b1] dark:text-sky-400 bg-[#0072b1]/10 dark:bg-sky-950/80 border border-[#0072b1]/20 dark:border-sky-800/60 px-2 py-0.5 rounded">
+          {/* Proficiency Breakdown Meter */}
+          <div className="py-4 border-b border-slate-100 dark:border-zinc-900">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                Mastery Level
+              </span>
+              <span className="text-xs font-bold text-[#0072b1] dark:text-sky-400">
                 {skill.level}
               </span>
             </div>
 
-            {/* 3-Dot Meter */}
-            <div className="flex items-center gap-2">
-              {[1, 2, 3].map((dotIndex) => {
-                const isActive = dotIndex <= skill.levelScore;
+            {/* Custom 3-segment progress bar */}
+            <div className="grid grid-cols-3 gap-2">
+              {[1, 2, 3].map((score) => {
+                const isFilled = score <= skill.levelScore;
                 return (
                   <div
-                    key={dotIndex}
-                    className={`flex-1 h-2 rounded-full transition-all duration-500 ${
-                      isActive
-                        ? "bg-gradient-to-r from-[#0072b1] to-sky-400 shadow-sm shadow-[#0072b1]/50"
+                    key={score}
+                    className={`h-2 rounded-full transition-all duration-500 ${
+                      isFilled
+                        ? "bg-gradient-to-r from-[#0072b1] to-sky-400 shadow-sm shadow-[#0072b1]/30"
                         : "bg-slate-200 dark:bg-zinc-800"
                     }`}
                   />
                 );
               })}
             </div>
-            <div className="flex justify-between text-[10px] text-slate-500 dark:text-zinc-500 font-mono mt-1.5">
-              <span>Foundation</span>
+            <div className="flex justify-between text-[10px] text-slate-400 dark:text-zinc-500 mt-1 font-mono">
+              <span>Foundational</span>
               <span>Advanced</span>
               <span>Expert / Lead</span>
             </div>
           </div>
 
           {/* Skill Description */}
-          <div className="mb-5">
+          <div className="py-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
               Overview
             </h4>
@@ -104,9 +108,8 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
 
           {/* Practical Usage Context */}
           <div className="mb-5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-2 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#0072b1] dark:text-sky-400" />
-              <span>Real-World Application & Impact</span>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-2">
+              Real-World Application & Impact
             </h4>
             <ul className="space-y-2">
               {skill.practicalUsage.map((usage, uIdx) => (

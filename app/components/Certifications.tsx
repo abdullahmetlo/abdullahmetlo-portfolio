@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Maximize2,
   X,
-  Sparkles,
   Building2,
   ExternalLink,
 } from "lucide-react";
@@ -252,8 +251,7 @@ export default function Certifications() {
 
               {/* 5. Tags / Keywords gained doing this certification */}
               <div className="pt-4 border-t border-slate-100 dark:border-zinc-900/90 mt-2">
-                <div className="flex items-center gap-1.5 mb-2 text-[11px] font-mono text-slate-600 dark:text-zinc-400 font-medium">
-                  <Sparkles className="w-3 h-3 text-[#0072b1] dark:text-sky-400" />
+                <div className="mb-2 text-[11px] font-mono text-slate-600 dark:text-zinc-400 font-medium">
                   <span>Skills</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">

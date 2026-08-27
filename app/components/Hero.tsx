@@ -8,7 +8,6 @@ import {
   Mail,
   Github,
   Linkedin,
-  Sparkles,
 } from "lucide-react";
 import LinkedInCard from "./LinkedInCard";
 import { portfolioData } from "../data/portfolioData";
@@ -135,14 +134,6 @@ function InfiniteTypewriter() {
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0072b1]/10 dark:bg-sky-950/60 border border-[#0072b1]/25 dark:border-sky-800/40 text-[#0072b1] dark:text-sky-400 text-xs sm:text-sm font-mono font-bold w-fit mb-3 shadow-sm">
         <span className="inline-block w-2 h-2 rounded-full bg-[#0072b1] dark:bg-sky-400 animate-pulse" />
         <DecryptedHelloWorld text="Hello World!!" />
-      </div>
-
-      {/* Welcome to my Portfolio - Glass Plaque Badge */}
-      <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-slate-200/90 dark:border-zinc-800/90 shadow-sm dark:shadow-md mb-6 sm:mb-8 w-fit">
-        <Sparkles className="w-4 h-4 text-[#0072b1] dark:text-sky-400 shrink-0" />
-        <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Welcome to my <span className="bg-gradient-to-r from-[#0072b1] via-sky-400 to-cyan-400 bg-clip-text text-transparent">Portfolio</span>
-        </h2>
       </div>
 
       {/* Main Dynamic Headline: "I am [rotating text]" */}
