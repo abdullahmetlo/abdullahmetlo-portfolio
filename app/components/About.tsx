@@ -574,7 +574,7 @@ export default function About() {
                       <span>DISLIKES &amp; RED FLAGS</span>
                     </div>
                     <span className="font-[family-name:var(--font-marker)] text-[10px] text-rose-600 rotate-[-4deg]">
-                      AVOID ❌
+                      AVOID
                     </span>
                   </div>
 
