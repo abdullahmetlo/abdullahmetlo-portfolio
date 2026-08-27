@@ -53,38 +53,12 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
   return <span>{displayText || text}</span>;
 }
 
-interface TypewriterPhrase {
-  text: string;
-  gradientClass: string;
-  cursorColor: string;
-}
-
-const ROTATING_PHRASES: TypewriterPhrase[] = [
-  {
-    text: "a Software Developer",
-    gradientClass: "from-sky-500 via-[#0072b1] to-cyan-400",
-    cursorColor: "bg-[#0072b1] dark:bg-sky-400",
-  },
-  {
-    text: "a Clean Code Advocate",
-    gradientClass: "from-emerald-400 via-teal-500 to-emerald-500",
-    cursorColor: "bg-emerald-500",
-  },
-  {
-    text: "an Avid Reader",
-    gradientClass: "from-violet-400 via-purple-500 to-indigo-400",
-    cursorColor: "bg-purple-500",
-  },
-  {
-    text: "a Gamer",
-    gradientClass: "from-amber-400 via-orange-500 to-rose-400",
-    cursorColor: "bg-amber-500",
-  },
-  {
-    text: "your next engineering hire",
-    gradientClass: "from-amber-400 via-yellow-500 to-rose-400",
-    cursorColor: "bg-amber-500",
-  },
+const ROTATING_PHRASES: string[] = [
+  "a Software Developer",
+  "a Clean Code Advocate",
+  "an Avid Reader",
+  "a Gamer",
+  "your next engineering hire",
 ];
 
 // Infinite Typewriter Hook Component
@@ -94,7 +68,7 @@ function InfiniteTypewriter() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const fullText = ROTATING_PHRASES[phraseIndex].text;
+    const fullText = ROTATING_PHRASES[phraseIndex];
 
     let timeout: NodeJS.Timeout;
 
@@ -126,8 +100,6 @@ function InfiniteTypewriter() {
     return () => clearTimeout(timeout);
   }, [currentText, isDeleting, phraseIndex]);
 
-  const currentPhrase = ROTATING_PHRASES[phraseIndex];
-
   return (
     <div className="flex flex-col mb-7 text-left select-none">
       {/* Decrypted "Hello World!!" Line */}
@@ -139,17 +111,12 @@ function InfiniteTypewriter() {
       {/* Main Dynamic Headline: "I am [rotating text]" */}
       <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] min-h-[90px] sm:min-h-[115px] flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span>I am</span>
-        <span
-          className={`bg-gradient-to-r ${currentPhrase.gradientClass} bg-clip-text text-transparent font-extrabold`}
-        >
+        <span className="text-[#0072b1] dark:text-sky-400 font-extrabold">
           {currentText}
         </span>
         {/* Blinking Typewriter Cursor */}
-        <span
-          className={`inline-block w-1 sm:w-1.5 h-7 sm:h-9 ml-0.5 ${currentPhrase.cursorColor} animate-pulse align-middle rounded-full`}
-        />
+        <span className="inline-block w-1 sm:w-1.5 h-7 sm:h-9 ml-0.5 bg-[#0072b1] dark:bg-sky-400 animate-pulse align-middle rounded-full" />
       </h1>
-
     </div>
   );
 }
@@ -159,8 +126,8 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[94vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden">
-      {/* Ambient background light gradients */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-tr from-[#0072b1]/15 via-sky-600/10 to-cyan-500/10 blur-[140px] rounded-full -z-10 pointer-events-none" />
+      {/* Ambient background light glows */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-[#0072b1]/15 blur-[140px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute -top-12 -left-20 w-96 h-96 bg-[#0072b1]/15 blur-[120px] rounded-full -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
