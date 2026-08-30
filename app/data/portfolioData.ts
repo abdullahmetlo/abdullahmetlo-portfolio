@@ -218,9 +218,10 @@ export const portfolioData = {
       title: "TutorAi: Adaptive Learning System",
       category: "Machine Learning",
       description:
-        "University final year project: an adaptive AI learning platform that gauges student cognitive load through initial diagnostic testing and dynamically adjusts curriculum difficulty in real-time. Features an interactive parent analytics dashboard, retention gamification, and milestone badges.",
+        "University final year project: an adaptive AI learning platform that gauges student cognitive load through real-time diagnostic testing and dynamically adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
       longDescription:
-        "Engineered an intelligent tutoring system that evaluates cognitive strain and comprehension to modulate learning content pacing and complexity. Built with a responsive parent progress monitoring portal, comprehensive analytics metrics, and reward badge gamification systems to boost long-term student engagement.",
+        "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to modulate problem difficulty in real-time. Built with interactive math diagnostics, personalized student feedback, comprehensive parent monitoring metrics, and reward badge gamification systems to boost learning retention.",
+      image: "/projects/tutorai-preview.png",
       tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
       githubUrl: "https://github.com/abdullahmetlo/TutorAi",
       featured: true,
