@@ -226,7 +226,7 @@ export default function About() {
     <section id="about" className="py-24 relative overflow-hidden select-none">
       {/* Background Ambient Glows */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#0072b1]/10 dark:bg-[#0072b1]/20 blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-amber-500/10 dark:bg-amber-500/15 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-0 w-96 h-20 bg-sky-500/10 dark:bg-[#0072b1]/15 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

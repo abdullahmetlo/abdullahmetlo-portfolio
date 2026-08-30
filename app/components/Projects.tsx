@@ -1,14 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
-import { FolderGit2, Github, ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Github, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { portfolioData, Project } from "../data/portfolioData";
 
 export default function Projects() {
   const { projects } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
 
-  const categories = ["All", "Full-Stack", "Machine Learning", "Data & Automation"];
+  // Close lightbox modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedModalImage(null);
+      }
+    };
+    if (selectedModalImage) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedModalImage]);
+
+  const categories = ["All", "Full-Stack", "Machine Learning"];
 
   const filteredProjects =
     selectedCategory === "All"
@@ -24,9 +44,8 @@ export default function Projects() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0072b1]/10 dark:bg-sky-950/60 border border-[#0072b1]/25 dark:border-sky-800/40 text-[#0072b1] dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3">
-              <FolderGit2 className="w-3.5 h-3.5" />
-              <span>Project Showcase</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0072b1]/10 text-[#0072b1] dark:text-sky-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+              Portfolio & Engineering Works
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Featured Systems & Applications
@@ -39,10 +58,11 @@ export default function Projects() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all ${selectedCategory === cat
-                  ? "bg-[#0072b1] text-white font-bold shadow-md shadow-[#0072b1]/30"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-                  }`}
+                className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all ${
+                  selectedCategory === cat
+                    ? "bg-[#0072b1] text-white font-bold shadow-md shadow-[#0072b1]/30"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
               >
                 {cat}
               </button>
@@ -59,12 +79,11 @@ export default function Projects() {
             >
               {/* Top Accent line */}
               <div
-                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${project.accentColor || "from-[#0072b1] to-cyan-500"
-                  } opacity-70 group-hover:h-1.5 transition-all duration-300`}
+                className="absolute top-0 left-0 right-0 h-1 bg-[#0072b1] opacity-85 group-hover:h-1.5 transition-all duration-300"
               />
 
               <div>
-                <div className="flex items-start justify-between gap-4 mb-3">
+                <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
                     <span className="inline-block text-[11px] font-mono font-semibold text-[#0072b1] dark:text-sky-400 mb-1.5">
                       {project.category}
@@ -75,16 +94,18 @@ export default function Projects() {
                   </div>
 
                   {/* Links */}
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-900 rounded-lg transition-colors"
-                        aria-label="GitHub Repository"
+                        className="px-3 py-1.5 text-slate-700 hover:text-[#0072b1] bg-slate-100/90 hover:bg-slate-200/90 dark:text-zinc-300 dark:hover:text-sky-400 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-all flex items-center gap-1.5 text-xs font-semibold shadow-xs"
+                        aria-label={`View ${project.title} source code on GitHub`}
+                        title="View Source Code on GitHub"
                       >
-                        <Github className="w-4 h-4" />
+                        <Github className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
                       </a>
                     )}
                     {project.liveUrl && (
@@ -92,14 +113,40 @@ export default function Projects() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 text-slate-500 hover:text-[#0072b1] hover:bg-slate-100 dark:text-zinc-400 dark:hover:text-sky-400 dark:hover:bg-zinc-900 rounded-lg transition-colors"
+                        className="px-3 py-1.5 text-slate-700 hover:text-[#0072b1] bg-slate-100/90 hover:bg-slate-200/90 dark:text-zinc-300 dark:hover:text-sky-400 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-all flex items-center gap-1.5 text-xs font-semibold shadow-xs"
                         aria-label="Live Demo"
+                        title="Live Demo"
                       >
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <span>Live</span>
                       </a>
                     )}
                   </div>
                 </div>
+
+                {/* Optional Project Screenshot / Image */}
+                {project.image && (
+                  <div
+                    onClick={() =>
+                      setSelectedModalImage({
+                        src: project.image!,
+                        title: project.title,
+                      })
+                    }
+                    className="relative aspect-video w-full rounded-xl overflow-hidden mb-4 border border-slate-200/80 dark:border-zinc-800/80 bg-slate-100 dark:bg-zinc-900 group/img cursor-pointer shadow-xs"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-xs font-semibold backdrop-blur-xs">
+                      <Maximize2 className="w-4 h-4" />
+                      <span>View Screenshot</span>
+                    </div>
+                  </div>
+                )}
 
                 <p className="text-slate-700 dark:text-zinc-300 text-sm leading-relaxed mb-5">
                   {project.description}
@@ -107,7 +154,7 @@ export default function Projects() {
 
                 {project.metrics && (
                   <div className="bg-slate-50 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 rounded-xl px-3.5 py-2 mb-6 flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0072b1] dark:bg-sky-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0072b1] dark:bg-sky-400 shrink-0" />
                     <span className="font-mono text-[#0072b1] dark:text-sky-400 font-semibold">
                       {project.metrics}
                     </span>
@@ -132,6 +179,45 @@ export default function Projects() {
           ))}
         </div>
       </div>
+
+      {/* Fullscreen Image Lightbox Modal */}
+      {selectedModalImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project Image Preview"
+          onClick={() => setSelectedModalImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-md animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 bg-zinc-900/90">
+              <h4 className="text-sm font-semibold text-white font-mono truncate">
+                {selectedModalImage.title}
+              </h4>
+              <button
+                onClick={() => setSelectedModalImage(null)}
+                className="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Image Display */}
+            <div className="p-3 sm:p-5 flex items-center justify-center bg-zinc-950 max-h-[80vh] overflow-auto">
+              <img
+                src={selectedModalImage.src}
+                alt={selectedModalImage.title}
+                className="max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-zinc-800/80 shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

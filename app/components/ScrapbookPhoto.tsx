@@ -113,18 +113,7 @@ export default function ScrapbookPhoto() {
         VERIFIED DEV
       </div>
 
-      {/* Anime Lightning Doodle (Bottom-Left) */}
-      <div className="absolute -bottom-3 -left-3 z-30 pointer-events-none rotate-[15deg]">
-        <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
-          <path
-            d="M16 2L4 18H14L10 34L24 16H14L16 2Z"
-            fill="#fbbf24"
-            stroke="#b45309"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
+
     </motion.div>
   );
 }

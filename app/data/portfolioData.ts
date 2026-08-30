@@ -1,26 +1,16 @@
 export interface Project {
   id: string;
   title: string;
-  category: "Full-Stack" | "Machine Learning" | "Data & Automation";
+  category: "Full-Stack" | "Machine Learning" | "Data & Automation" | "Mobile & Web";
   description: string;
   longDescription?: string;
+  image?: string;
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
   metrics?: string;
   accentColor?: string;
-}
-
-export interface SkillDetail {
-  name: string;
-  category: "Frontend" | "Backend" | "Data & ML" | "DevOps & Tools";
-  level: "Intermediate" | "Advanced" | "Expert";
-  levelScore: number; // 1 to 3 dots
-  yearsOfExperience: string;
-  description: string;
-  practicalUsage: string[];
-  relatedProjects: string[];
 }
 
 export interface ExperienceItem {
@@ -75,148 +65,11 @@ export const portfolioData = {
     twitter: "https://twitter.com",
   },
 
-  skills: [
-    {
-      name: "React & Next.js",
-      category: "Frontend",
-      level: "Expert",
-      levelScore: 3,
-      yearsOfExperience: "3+ years",
-      description:
-        "Modern App Router, SSR, SSG, Turbopack, React 19 concurrent features, and interactive state architecture.",
-      practicalUsage: [
-        "Built responsive client portals handling thousands of daily active users.",
-        "Engineered SEO-optimized dashboards with dynamic server actions.",
-      ],
-      relatedProjects: ["AI Workspace Portal", "SAJAK Client Web App"],
-    },
-    {
-      name: "TypeScript / JavaScript",
-      category: "Frontend",
-      level: "Expert",
-      levelScore: 3,
-      yearsOfExperience: "4+ years",
-      description:
-        "Strict static typing, complex generic types, asynchronous orchestration, and clean design patterns.",
-      practicalUsage: [
-        "Architected end-to-end type-safe APIs with Zod and Prisma.",
-        "Refactored legacy JS codebases to robust TypeScript with zero build warnings.",
-      ],
-      relatedProjects: ["Fintech Live Dashboard", "E-Commerce Automation"],
-    },
-    {
-      name: "Python",
-      category: "Data & ML",
-      level: "Expert",
-      levelScore: 3,
-      yearsOfExperience: "4+ years",
-      description:
-        "Advanced data manipulation, web automation, ML modeling (Scikit-Learn, PyTorch), and backend APIs (Django, FastAPI).",
-      practicalUsage: [
-        "Engineered automated web-scraping pipelines scraping 50k+ daily data points.",
-        "Trained predictive machine learning models with 92%+ classification accuracy.",
-      ],
-      relatedProjects: ["Automated Data Scraper", "Predictive Analytics Engine"],
-    },
-    {
-      name: "Machine Learning & Data Analysis",
-      category: "Data & ML",
-      level: "Advanced",
-      levelScore: 2,
-      yearsOfExperience: "3 years",
-      description:
-        "Pandas, NumPy, Scikit-Learn, statistical regression, NLP models, and exploratory data analysis visualization.",
-      practicalUsage: [
-        "Analyzed large transaction datasets to discover customer churn bottlenecks.",
-        "Built automated sentiment classification for customer feedback streams.",
-      ],
-      relatedProjects: ["ML Sentiment Classifier", "Power BI Business Dashboard"],
-    },
-    {
-      name: "Tailwind CSS & Framer Motion",
-      category: "Frontend",
-      level: "Expert",
-      levelScore: 3,
-      yearsOfExperience: "3+ years",
-      description:
-        "Design systems, responsive fluid layouts, micro-interactions, spring physics, and canvas animations.",
-      practicalUsage: [
-        "Crafted custom dark-mode aesthetics, glassmorphic HUDs, and smooth layout transitions.",
-      ],
-      relatedProjects: ["Abdullah Metlo Portfolio", "SAJAK Customer Portal"],
-    },
-    {
-      name: "Node.js & Express",
-      category: "Backend",
-      level: "Advanced",
-      levelScore: 2,
-      yearsOfExperience: "3 years",
-      description:
-        "Event-driven RESTful architectures, JWT authentication, caching strategies, and middleware pipelines.",
-      practicalUsage: [
-        "Developed scalable microservices with sub-50ms endpoint response times.",
-      ],
-      relatedProjects: ["E-Commerce Backend", "Real-Time Sync API"],
-    },
-    {
-      name: "PostgreSQL & Prisma / SQL",
-      category: "Backend",
-      level: "Advanced",
-      levelScore: 2,
-      yearsOfExperience: "3 years",
-      description:
-        "Relational schema modeling, query optimization, indexing, ACID transactions, and ORM migrations.",
-      practicalUsage: [
-        "Structured complex relational schemas handling 4,000+ financial transaction records.",
-      ],
-      relatedProjects: ["SAJAK Billing Platform", "Fintech Database"],
-    },
-    {
-      name: "Docker & CI/CD",
-      category: "DevOps & Tools",
-      level: "Intermediate",
-      levelScore: 2,
-      yearsOfExperience: "2 years",
-      description:
-        "Containerization, multi-stage Dockerfiles, GitHub Actions workflow pipelines, and automated test runners.",
-      practicalUsage: [
-        "Automated deployment pipelines to staging and production on Vercel and AWS.",
-      ],
-      relatedProjects: ["Cloud Deployment Automation"],
-    },
-    {
-      name: "Power BI & Tableau",
-      category: "Data & ML",
-      level: "Advanced",
-      levelScore: 2,
-      yearsOfExperience: "2 years",
-      description:
-        "DAX expressions, star schema modeling, interactive executive KPIs, and automated data refresh pipelines.",
-      practicalUsage: [
-        "Built enterprise dashboards providing real-time visibility on revenue and inventory.",
-      ],
-      relatedProjects: ["Executive KPI Visualizer"],
-    },
-    {
-      name: "Git & Version Control",
-      category: "DevOps & Tools",
-      level: "Expert",
-      levelScore: 3,
-      yearsOfExperience: "4+ years",
-      description:
-        "Git branching strategies, code reviews, rebasing, issue tracking, and collaborative open-source contributions.",
-      practicalUsage: [
-        "Managed multi-developer repositories with strict branch protection rules and automated linting.",
-      ],
-      relatedProjects: ["Open Source Repositories"],
-    },
-  ] as SkillDetail[],
-
   experience: [
     {
       id: "exp-1",
       role: "Assistant Web Developer",
-      company: "SAJAK – E-commerce Platform",
+      company: "SAJAK - E-commerce Platform",
       location: "London, UK",
       period: "Jun 2025 - May 2026",
       summary:
@@ -238,7 +91,7 @@ export const portfolioData = {
     {
       id: "exp-2",
       role: "Trainee Software Engineer",
-      company: "King Fahd Center – Montessori & Daycare",
+      company: "King Fahd Centre - Montessori & Daycare",
       location: "Remote / Al-Khobar, KSA",
       period: "Jan 2024 - May 2025",
       summary:
@@ -257,165 +110,166 @@ export const portfolioData = {
     {
       id: "exp-3",
       role: "Software Developer / Full Stack Engineer (Intern)",
-      company: "CleanSpotGlobal – Restroom Finder App",
-      location: "London, UK",
-      period: "Jan 2023 - Aug 2023",
+      company: "CleanSpotGlobal - Restroom Finder App",
+      location: "Swansea, Wales, UK",
+      period: "Feb 2025 - Mar 2025",
       summary:
-        "Engineered scalable full-stack containerised cloud architectures, automated web scrapers, and dynamic frontend filtering systems.",
+        "Engineered real-time geolocation filtering with sub-second queries across 1,000+ locations and improved UX based on 50+ user reviews.",
       bulletPoints: [
-        "Improved user decision-making efficiency by 30% by proposing and architecting a dynamic frontend filtering interface built on React.js, HTML, CSS, and Bootstrap.",
-        "Engineered a scalable full-stack architecture utilising Python, Node.js, MongoDB, and REST APIs, containerising the application with Docker and deploying via AWS S3 and ECS.",
-        "Enriched the application platform data by writing BeautifulSoup scraping Python scripts to aggregate and process 400+ real-time availability listings.",
-        "Enhanced user navigation and engagement for active users by integrating Google Maps API features and custom search functionalities.",
-        "Achieved a 95% on-time feature delivery rate within Agile sprints by managing tasks via Slack and Trello and establishing automated CI/CD pipelines with GitHub.",
+        "Engineered and integrated dynamic real-time map filtering capabilities using HTML, CSS, JavaScript, and OpenStreetMap APIs, enabling sub-second geolocation queries across 1,000+ locations.",
+        "Optimised web application performance and cross-device responsiveness, significantly elevating end-user accessibility and mobile load speeds.",
+        "Implemented UX enhancements based on feedback from 50+ user reviews, resulting in a cleaner UI and higher user satisfaction.",
       ],
       metrics: [
-        "30% Decision Efficiency Boost",
-        "400+ Real-Time Listings",
-        "95% On-Time Delivery",
+        "Sub-Second Geolocation Queries",
+        "1,000+ Mapped Locations",
+        "50+ User Reviews Implemented",
       ],
-      skills: [
-        "React.js",
-        "Python",
-        "Node.js",
-        "MongoDB",
-        "REST APIs",
-        "Docker",
-        "AWS (ECS/S3)",
-        "CI/CD",
-      ],
+      skills: ["JavaScript", "HTML", "CSS", "Geolocation APIs", "OpenStreetMap", "Mobile Optimisation"],
     },
     {
       id: "exp-4",
-      role: "Student Ambassador",
-      company: "Swansea University",
-      location: "Swansea, Wales",
-      period: "Nov 2021 - Jun 2025",
+      role: "Vice President",
+      company: "Pakistan Society (PakSoc) - Swansea University",
+      location: "Swansea, UK",
+      period: "Jul 2024 - Jun 2025",
       summary:
-        "Represented the university across recruitment open days, mentored prospective international students, and collaborated on high-engagement campus initiatives.",
+        "Elected to lead executive operations, manage £5,000+ budget allocation, and double membership engagement across campus events.",
       bulletPoints: [
-        "Elevated student recruitment and engagement metrics by presenting at university open days, public speaking events, and community outreach initiatives.",
-        "Advised and mentored prospective international students, resolving queries regarding academic progression and student life by translating personal academic experiences into guidance.",
-        "Partnered with cross-functional faculty and staff to plan, iterate, and execute campus events designed to foster an inclusive community culture.",
+        "Elected by university student body to lead executive operations, cross-society logistics, and cultural initiatives for 150+ members.",
+        "Managed £5,000+ budget allocation, securing sponsorship partners and maintaining 100% financial transparency across 12+ major cultural events.",
+        "Spearheaded digital marketing outreach, increasing attendance by 60% and doubling social media engagement across Instagram and LinkedIn.",
       ],
       metrics: [
-        "Open Days & Outreach",
-        "Student Mentorship",
+        "150+ Active Members",
+        "£5k+ Managed Budget",
+        "60% Attendance Increase",
       ],
-      skills: ["Public Speaking", "Mentorship", "Community Outreach", "Cross-Functional Collaboration"],
+      skills: ["Leadership", "Event Management", "Budget Allocation", "Public Speaking", "Community Outreach"],
     },
   ] as ExperienceItem[],
 
   certifications: [
     {
-      id: "cert-aws",
-      title: "AWS Cloud Practitioner Essentials",
-      issuer: "AWS Training & Certification",
-      issueDate: "July 02, 2026",
+      id: "cert-aws-ccp",
+      title: "AWS Certified Cloud Practitioner",
+      issuer: "Amazon Web Services (AWS)",
+      issueDate: "Feb 2026",
+      credentialUrl: "https://aws.amazon.com/verification",
       image: "/certificates/aws-cloud-practitioner.jpg",
       description:
-        "Comprehensive validation of fundamental AWS cloud concepts, core compute and storage architectures, cloud security principles, and cost optimization.",
-      skills: ["AWS Cloud", "Cloud Architecture", "EC2 & S3", "IAM", "Cloud Security"],
+        "Validated overall understanding of AWS Cloud platform, core infrastructure services (EC2, S3, IAM, Lambda), security best practices, architectural principles, and cloud economics.",
+      skills: ["AWS Cloud", "EC2", "S3", "IAM", "Cloud Security", "Cloud Architecture"],
       iconType: "aws",
     },
     {
-      id: "cert-citi",
-      title: "Technology Software Development Job Simulation",
-      issuer: "Citi (via Forage)",
-      issueDate: "July 07, 2026",
+      id: "cert-citi-swe",
+      title: "Citi - Software Development Job Simulation",
+      issuer: "Forage / Citi",
+      issueDate: "Dec 2024",
+      credentialUrl: "https://forage.com/verify/citi",
       image: "/certificates/citi-software-dev.png",
       description:
-        "Completed practical enterprise engineering simulation involving state diagrams, technical feature proposals, live web data querying, and data visualization.",
-      skills: ["Software Engineering", "State Diagrams", "Data Querying", "Data Visualization", "Technical Proposals"],
+        "Engineered financial service components, implemented robust error logging, structured relational schemas for financial records, and designed automated unit testing suites.",
+      skills: ["Java", "Spring Boot", "REST APIs", "Unit Testing", "Financial Systems Architecture"],
       iconType: "citi",
     },
     {
-      id: "cert-linkedin-ai",
-      title: "What Is Generative AI?",
-      issuer: "LinkedIn Learning",
-      issueDate: "July 02, 2026",
-      image: "/certificates/linkedin-generative-ai.png",
-      description:
-        "In-depth course on generative AI capabilities, LLM architectures, generative tooling, prompt engineering techniques, and practical AI workflow integrations.",
-      skills: ["Generative AI", "AI Tools", "Prompt Engineering", "Large Language Models", "Artificial Intelligence"],
-      iconType: "ai",
-    },
-    {
-      id: "cert-cisco",
-      title: "Data Science Essentials with Python",
+      id: "cert-cisco-ds",
+      title: "Cisco Networking Academy - Data Analytics",
       issuer: "Cisco Networking Academy",
-      issueDate: "July 03, 2026",
+      issueDate: "Nov 2024",
+      credentialUrl: "https://www.credly.com/org/cisco",
       image: "/certificates/cisco-data-science.jpg",
       description:
-        "Hands-on program covering Python data science pipelines, statistical analysis, data cleaning and manipulation, and predictive modeling foundations.",
-      skills: ["Python", "Data Science", "Pandas & NumPy", "Statistical Analysis", "Data Cleaning"],
+        "Comprehensive training in foundational data analysis, statistical methods, pipeline transformation, and exploratory modelling.",
+      skills: ["Data Analysis", "Python", "Statistical Modelling", "Data Transformation", "Pipelines"],
+      iconType: "cisco",
+    },
+    {
+      id: "cert-santander-powerbi",
+      title: "Santander - Power BI & Data Analytics Simulation",
+      issuer: "Forage / Banco Santander",
+      issueDate: "Oct 2024",
+      credentialUrl: "https://forage.com",
+      image: "/certificates/santander-power-bi.jpg",
+      description:
+        "Engineered interactive executive dashboards, DAX queries, star schema data modelling, and business intelligence metrics.",
+      skills: ["Power BI", "DAX", "Data Modelling", "Business Intelligence", "KPI Dashboards"],
       iconType: "data",
     },
     {
-      id: "cert-santander",
-      title: "Power BI Intermediate: Data Analysis and Modeling",
-      issuer: "Santander Open Academy",
-      issueDate: "August 12, 2026",
-      image: "/certificates/santander-power-bi.jpg",
+      id: "cert-linkedin-genai",
+      title: "Building Generative AI Skills",
+      issuer: "LinkedIn Learning & Microsoft",
+      issueDate: "Jul 2024",
+      credentialUrl: "https://www.linkedin.com/learning",
+      image: "/certificates/linkedin-generative-ai.png",
       description:
-        "Advanced business intelligence certification covering relational data modeling, custom DAX measures, interactive KPI dashboards, and data transformation.",
-      skills: ["Power BI", "DAX Formulas", "Data Modeling", "Business Intelligence", "Data Analytics"],
-      iconType: "data",
+        "Specialized coursework in LLM architectures, prompt engineering, agentic workflows, and ethical AI deployment pipelines.",
+      skills: ["Generative AI", "LLMs", "Prompt Engineering", "Agentic Systems", "AI Ethics"],
+      iconType: "ai",
     },
   ] as Certification[],
 
   projects: [
     {
-      id: "proj-1",
-      title: "Adaptive ML Transaction & Fraud Detector",
+      id: "proj-tutorai",
+      title: "TutorAi: Adaptive Learning System",
       category: "Machine Learning",
       description:
-        "Machine learning model pipeline trained to detect anomalous transactional patterns in high-frequency data streams.",
-      tags: ["Python", "Scikit-Learn", "FastAPI", "Pandas", "Docker"],
-      githubUrl: "https://github.com",
-      liveUrl: "https://example.com",
+        "University final year project: an adaptive AI learning platform that gauges student cognitive load through initial diagnostic testing and dynamically adjusts curriculum difficulty in real-time. Features an interactive parent analytics dashboard, retention gamification, and milestone badges.",
+      longDescription:
+        "Engineered an intelligent tutoring system that evaluates cognitive strain and comprehension to modulate learning content pacing and complexity. Built with a responsive parent progress monitoring portal, comprehensive analytics metrics, and reward badge gamification systems to boost long-term student engagement.",
+      tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
+      githubUrl: "https://github.com/abdullahmetlo/TutorAi",
       featured: true,
-      metrics: "94.8% Detection Accuracy • <15ms inference",
-      accentColor: "from-[#0072b1] via-sky-500 to-cyan-500",
+      metrics: "Dynamic Cognitive Load Adaptation & Gamification",
+      accentColor: "from-[#0072b1] to-sky-500",
     },
     {
-      id: "proj-2",
-      title: "High-Volume Automated Web Scraping Engine",
-      category: "Data & Automation",
-      description:
-        "Resilient distributed web scraper with proxy rotation, anti-bot bypass, and automated CSV/PostgreSQL ingestion.",
-      tags: ["Python", "Playwright", "BeautifulSoup", "PostgreSQL", "Redis"],
-      githubUrl: "https://github.com",
-      liveUrl: "https://example.com",
-      featured: true,
-      metrics: "50,000+ daily scraped entities",
-      accentColor: "from-blue-500 to-indigo-600",
-    },
-    {
-      id: "proj-3",
-      title: "SAJAK Transaction & Client Management Portal",
+      id: "proj-cleanspot",
+      title: "CleanSpot: Restroom Finder Platform",
       category: "Full-Stack",
       description:
-        "Full-stack customer engagement and transaction dashboard built with Next.js and Django, handling client queries in real-time.",
-      tags: ["Next.js", "Django", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-      githubUrl: "https://github.com",
-      liveUrl: "https://example.com",
+        "Startup platform built during university internship to help users quickly locate verified, hygienic restrooms nearby. Incentivises participating local commercial shops through a micro-fee model to provide clean facilities over neglected public options.",
+      longDescription:
+        "Developed real-time location mapping and fast spatial queries using OpenStreetMap APIs to deliver sub-second discovery across local areas. Integrated responsive mobile-first UI workflows and user feedback loops to refine the venue discovery experience.",
+      image: "/projects/cleanspot-preview.jpg",
+      tags: ["JavaScript", "Geolocation API", "OpenStreetMap", "Full-Stack", "Mobile Optimisation", "Startup"],
+      githubUrl: "https://github.com/abdullahmetlo/CleanSpot",
       featured: true,
-      metrics: "4,000+ Transactions • 20% downtime cut",
-      accentColor: "from-[#0072b1] to-blue-600",
+      metrics: "Sub-Second Geolocation Queries & Partner Incentives",
+      accentColor: "from-[#0072b1] to-sky-500",
     },
     {
-      id: "proj-4",
-      title: "Executive Business Intelligence Dashboard",
-      category: "Data & Automation",
+      id: "proj-eredi",
+      title: "EREDI: Social Media Application",
+      category: "Full-Stack",
       description:
-        "Interactive Power BI and web analytics dashboard translating complex raw revenue metrics into visual executive insights.",
-      tags: ["Power BI", "DAX", "SQL", "React", "Tailwind"],
-      githubUrl: "https://github.com",
-      liveUrl: "https://example.com",
-      featured: false,
-      metrics: "Real-time automated data refreshes",
-      accentColor: "from-amber-500 to-orange-600",
+        "Full-stack Instagram-style social media platform developed for university CS-348 Web Applications on a Linux environment using Laravel. Features user media feeds, profile management, interactive posts, comments, likes, and session-based authentication.",
+      longDescription:
+        "Built with PHP Laravel, MySQL database schemas, and blade templating. Implemented relational data models for following and follower networks, media post feeds, interactions, secure user authentication, and responsive UI layouts.",
+      tags: ["PHP", "Laravel", "MySQL", "MVC Architecture", "Linux", "REST APIs", "Social Platform"],
+      githubUrl: "https://github.com/abdullahmetlo/cs-348-web-apps",
+      featured: true,
+      metrics: "Full MVC Architecture on Linux & MySQL",
+      accentColor: "from-[#0072b1] to-sky-500",
+    },
+    {
+      id: "proj-portfolio",
+      title: "Personal Portfolio & Resume Platform",
+      category: "Full-Stack",
+      description:
+        "Modern, high-performance portfolio and interactive CV built with Next.js 15, TypeScript, and Tailwind CSS. Features LinkedIn-style interactive experience, dynamic project categorisation, certification badges, and custom dark and light theme switching.",
+      longDescription:
+        "Designed with an accessible, mobile-first design system utilising Tailwind CSS, Lucide icons, glassmorphism aesthetics, dynamic filtering, and interactive modals to effectively communicate software engineering and data analysis achievements.",
+      image: "/projects/portfolio-preview.png",
+      tags: ["Next.js 15", "TypeScript", "Tailwind CSS", "React", "Lucide Icons", "Responsive UI"],
+      githubUrl: "https://github.com/abdullahmetlo/abdullahmetlo-portfolio",
+      featured: true,
+      metrics: "Interactive Next.js 15 & Tailwind Architecture",
+      accentColor: "from-[#0072b1] to-sky-500",
     },
   ] as Project[],
 };
