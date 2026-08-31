@@ -1,8 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Send, MessageSquare, CheckCircle2, Linkedin, Github } from "lucide-react";
+import { Mail, MapPin, Send, MessageSquare, CheckCircle2, AlertCircle, RefreshCw, Linkedin, Github } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+
+interface StatusMessage {
+  code: number;
+  type: "success" | "error";
+  text: string;
+}
 
 export default function Contact() {
   const { profile } = portfolioData;
@@ -11,19 +17,58 @@ export default function Contact() {
     email: "",
     subject: "",
     message: "",
+    honeypot: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<StatusMessage | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setStatusMessage(null);
 
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formState),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.status === 200) {
+        setSubmitted(true);
+        setStatusMessage({
+          code: 200,
+          type: "success",
+          text: data.message || "Message sent successfully!",
+        });
+        setFormState({ name: "", email: "", subject: "", message: "", honeypot: "" });
+      } else if (response.status >= 400 && response.status < 500) {
+        setStatusMessage({
+          code: response.status,
+          type: "error",
+          text: data.message || `Client Error (${response.status}): Please verify your form inputs.`,
+        });
+      } else {
+        setStatusMessage({
+          code: response.status || 500,
+          type: "error",
+          text: data.message || `Server Error (${response.status || 500}): Unable to process message right now. Please email directly.`,
+        });
+      }
+    } catch {
+      setStatusMessage({
+        code: 503,
+        type: "error",
+        text: "Service Unavailable (503): Network or connection failure. Please check your internet or contact via direct email.",
+      });
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-      setFormState({ name: "", email: "", subject: "", message: "" });
-    }, 700);
+    }
   };
 
   return (
@@ -41,7 +86,6 @@ export default function Contact() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Get In Touch
           </h2>
-
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-5xl mx-auto">
@@ -118,42 +162,85 @@ export default function Contact() {
                   <div className="w-14 h-14 rounded-full bg-[#0072b1]/10 dark:bg-[#0072b1]/20 text-[#0072b1] dark:text-sky-400 flex items-center justify-center mb-4 border border-[#0072b1]/30 dark:border-[#0072b1]/40">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
+                  <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
+                    HTTP 200 OK
+                  </span>
                   <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Message Received!</h4>
                   <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-sm mb-6">
-                    Thank you for contacting me. I will review your message and reply promptly.
+                    {statusMessage?.text || "Thank you for contacting me. I will review your message and reply promptly."}
                   </p>
                   <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#0072b1] dark:text-sky-400 hover:underline font-medium"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setStatusMessage(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs text-[#0072b1] dark:text-sky-400 hover:underline font-medium"
                   >
-                    Send another message
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Send another message</span>
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Status / Error Banner */}
+                  {statusMessage && statusMessage.type === "error" && (
+                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs flex items-start gap-2.5 animate-fadeIn">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
+                      <div className="flex-1">
+                        <div className="font-semibold flex items-center gap-2 mb-0.5">
+                          <span className="px-1.5 py-0.5 bg-red-500/20 rounded font-mono text-[11px]">
+                            HTTP {statusMessage.code}
+                          </span>
+                          <span>{statusMessage.code >= 500 ? "Server Error" : "Validation Error"}</span>
+                        </div>
+                        <p className="text-slate-600 dark:text-zinc-300">{statusMessage.text}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Anti-spam honeypot (hidden from human visitors) */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact_hp">Leave this empty</label>
+                    <input
+                      id="contact_hp"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formState.honeypot}
+                      onChange={(e) => setFormState({ ...formState, honeypot: e.target.value })}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                        Your Name
+                        Your Name <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="text"
                         required
+                        maxLength={100}
                         value={formState.name}
-                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, name: e.target.value });
+                          if (statusMessage) setStatusMessage(null);
+                        }}
                         placeholder="e.g. Alex Morgan"
                         className="w-full bg-slate-50 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0072b1] focus:ring-1 focus:ring-[#0072b1] transition-colors"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                        Your Email
+                        Your Email <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="email"
                         required
                         value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, email: e.target.value });
+                          if (statusMessage) setStatusMessage(null);
+                        }}
                         placeholder="alex@company.com"
                         className="w-full bg-slate-50 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0072b1] focus:ring-1 focus:ring-[#0072b1] transition-colors"
                       />
@@ -166,9 +253,12 @@ export default function Contact() {
                     </label>
                     <input
                       type="text"
-                      required
+                      maxLength={150}
                       value={formState.subject}
-                      onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
+                      onChange={(e) => {
+                        setFormState({ ...formState, subject: e.target.value });
+                        if (statusMessage) setStatusMessage(null);
+                      }}
                       placeholder="Opportunity / Project Discussion"
                       className="w-full bg-slate-50 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0072b1] focus:ring-1 focus:ring-[#0072b1] transition-colors"
                     />
@@ -176,13 +266,17 @@ export default function Contact() {
 
                   <div>
                     <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5">
-                      Message
+                      Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
                       required
                       rows={5}
+                      maxLength={5000}
                       value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                      onChange={(e) => {
+                        setFormState({ ...formState, message: e.target.value });
+                        if (statusMessage) setStatusMessage(null);
+                      }}
                       placeholder="Tell me about the role, team, or project..."
                       className="w-full bg-slate-50 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0072b1] focus:ring-1 focus:ring-[#0072b1] transition-colors resize-none"
                     />
@@ -194,7 +288,10 @@ export default function Contact() {
                     className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#0072b1] to-sky-600 hover:from-[#005f94] hover:to-sky-500 text-white font-bold py-3 px-6 rounded-xl shadow-md dark:shadow-lg dark:shadow-[#0072b1]/30 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
                   >
                     {loading ? (
-                      <span>Sending...</span>
+                      <span className="inline-flex items-center gap-2">
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Sending...</span>
+                      </span>
                     ) : (
                       <>
                         <span>Send Message</span>

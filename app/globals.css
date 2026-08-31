@@ -62,10 +62,13 @@ body {
 
 /* Subtle glow animations */
 @keyframes pulseGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.65;
     transform: scale(1.08);
@@ -80,19 +83,24 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
+
 .dark ::-webkit-scrollbar-thumb {
   background: #1e293b;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
@@ -119,13 +127,11 @@ body {
 .washi-tape {
   position: absolute;
   height: 22px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(250, 204, 21, 0.72),
-    rgba(250, 204, 21, 0.72) 6px,
-    rgba(245, 158, 11, 0.58) 6px,
-    rgba(245, 158, 11, 0.58) 12px
-  );
+  background: repeating-linear-gradient(-45deg,
+      rgba(250, 204, 21, 0.72),
+      rgba(250, 204, 21, 0.72) 6px,
+      rgba(245, 158, 11, 0.58) 6px,
+      rgba(245, 158, 11, 0.58) 12px);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(254, 240, 138, 0.6);
@@ -136,30 +142,26 @@ body {
 }
 
 .dark .washi-tape {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(234, 179, 8, 0.65),
-    rgba(234, 179, 8, 0.65) 6px,
-    rgba(202, 138, 4, 0.55) 6px,
-    rgba(202, 138, 4, 0.55) 12px
-  );
+  background: repeating-linear-gradient(-45deg,
+      rgba(234, 179, 8, 0.65),
+      rgba(234, 179, 8, 0.65) 6px,
+      rgba(202, 138, 4, 0.55) 6px,
+      rgba(202, 138, 4, 0.55) 12px);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(254, 240, 138, 0.4);
 }
 
 .washi-tape-yellow {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(253, 224, 71, 0.78),
-    rgba(253, 224, 71, 0.78) 6px,
-    rgba(245, 158, 11, 0.62) 6px,
-    rgba(245, 158, 11, 0.62) 12px
-  ) !important;
+  background: repeating-linear-gradient(-45deg,
+      rgba(253, 224, 71, 0.78),
+      rgba(253, 224, 71, 0.78) 6px,
+      rgba(245, 158, 11, 0.62) 6px,
+      rgba(245, 158, 11, 0.62) 12px) !important;
 }
 
 /* Paper Texture & Crease Variations */
 .paper-bg-warm {
   background-color: #f5eedf;
-  background-image: 
+  background-image:
     radial-gradient(at 80% 20%, rgba(255, 255, 255, 0.45) 0px, transparent 50%),
     radial-gradient(at 10% 90%, rgba(217, 119, 6, 0.05) 0px, transparent 50%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.02) 60%, rgba(255, 255, 255, 0.15) 100%);
@@ -169,19 +171,18 @@ body {
 .paper-crease-v1 {
   position: relative;
 }
+
 .paper-crease-v1::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    transparent 42%,
-    rgba(255, 255, 255, 0.4) 43%,
-    rgba(0, 0, 0, 0.06) 44%,
-    transparent 46%,
-    transparent 100%
-  );
+  background: linear-gradient(115deg,
+      transparent 0%,
+      transparent 42%,
+      rgba(255, 255, 255, 0.4) 43%,
+      rgba(0, 0, 0, 0.06) 44%,
+      transparent 46%,
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -190,19 +191,18 @@ body {
 .paper-crease-v2 {
   position: relative;
 }
+
 .paper-crease-v2::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    60deg,
-    transparent 0%,
-    transparent 53%,
-    rgba(255, 255, 255, 0.35) 54%,
-    rgba(0, 0, 0, 0.055) 55%,
-    transparent 57%,
-    transparent 100%
-  );
+  background: linear-gradient(60deg,
+      transparent 0%,
+      transparent 53%,
+      rgba(255, 255, 255, 0.35) 54%,
+      rgba(0, 0, 0, 0.055) 55%,
+      transparent 57%,
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -211,29 +211,26 @@ body {
 .paper-crease-v3 {
   position: relative;
 }
+
 .paper-crease-v3::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: 
-    linear-gradient(
-      180deg,
+  background:
+    linear-gradient(180deg,
       transparent 0%,
       transparent 48%,
       rgba(255, 255, 255, 0.35) 49%,
       rgba(0, 0, 0, 0.05) 50%,
       transparent 52%,
-      transparent 100%
-    ),
-    linear-gradient(
-      90deg,
+      transparent 100%),
+    linear-gradient(90deg,
       transparent 0%,
       transparent 48%,
       rgba(255, 255, 255, 0.3) 49%,
       rgba(0, 0, 0, 0.045) 50%,
       transparent 52%,
-      transparent 100%
-    );
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -242,19 +239,18 @@ body {
 .paper-crease-v4 {
   position: relative;
 }
+
 .paper-crease-v4::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    145deg,
-    transparent 0%,
-    transparent 22%,
-    rgba(255, 255, 255, 0.45) 23%,
-    rgba(0, 0, 0, 0.07) 24%,
-    transparent 26%,
-    transparent 100%
-  );
+  background: linear-gradient(145deg,
+      transparent 0%,
+      transparent 22%,
+      rgba(255, 255, 255, 0.45) 23%,
+      rgba(0, 0, 0, 0.07) 24%,
+      transparent 26%,
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -263,29 +259,26 @@ body {
 .paper-crease-v5 {
   position: relative;
 }
+
 .paper-crease-v5::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: 
-    linear-gradient(
-      130deg,
+  background:
+    linear-gradient(130deg,
       transparent 0%,
       transparent 33%,
       rgba(255, 255, 255, 0.35) 34%,
       rgba(0, 0, 0, 0.05) 35%,
       transparent 37%,
-      transparent 100%
-    ),
-    linear-gradient(
-      35deg,
+      transparent 100%),
+    linear-gradient(35deg,
       transparent 0%,
       transparent 68%,
       rgba(255, 255, 255, 0.35) 69%,
       rgba(0, 0, 0, 0.05) 70%,
       transparent 72%,
-      transparent 100%
-    );
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -293,16 +286,12 @@ body {
 
 /* Torn paper edge clip paths */
 .torn-edge {
-  clip-path: polygon(
-    0% 0.5%, 3% 0%, 7% 0.8%, 12% 0.2%, 18% 0.9%, 24% 0.1%, 31% 0.8%, 38% 0.2%, 45% 0.9%, 52% 0.1%, 59% 0.7%, 66% 0.3%, 73% 0.9%, 80% 0.2%, 87% 0.8%, 93% 0.1%, 98% 0.7%, 100% 0%,
-    99.5% 6%, 100% 12%, 99.2% 19%, 100% 27%, 99.4% 35%, 100% 43%, 99.1% 51%, 100% 59%, 99.3% 67%, 100% 75%, 99.2% 83%, 100% 91%, 99.5% 98%,
-    100% 100%, 96% 99.2%, 90% 99.8%, 84% 99.1%, 78% 99.9%, 71% 99.2%, 64% 99.8%, 57% 99.1%, 50% 99.9%, 43% 99.3%, 36% 99.8%, 29% 99.2%, 22% 99.9%, 15% 99.3%, 9% 99.8%, 3% 99.1%, 0% 100%,
-    0.6% 94%, 0% 87%, 0.8% 79%, 0.1% 71%, 0.7% 63%, 0.2% 55%, 0.8% 47%, 0.1% 39%, 0.7% 31%, 0.2% 23%, 0.8% 15%, 0.1% 7%
-  );
+  clip-path: polygon(0% 0.5%, 3% 0%, 7% 0.8%, 12% 0.2%, 18% 0.9%, 24% 0.1%, 31% 0.8%, 38% 0.2%, 45% 0.9%, 52% 0.1%, 59% 0.7%, 66% 0.3%, 73% 0.9%, 80% 0.2%, 87% 0.8%, 93% 0.1%, 98% 0.7%, 100% 0%,
+      99.5% 6%, 100% 12%, 99.2% 19%, 100% 27%, 99.4% 35%, 100% 43%, 99.1% 51%, 100% 59%, 99.3% 67%, 100% 75%, 99.2% 83%, 100% 91%, 99.5% 98%,
+      100% 100%, 96% 99.2%, 90% 99.8%, 84% 99.1%, 78% 99.9%, 71% 99.2%, 64% 99.8%, 57% 99.1%, 50% 99.9%, 43% 99.3%, 36% 99.8%, 29% 99.2%, 22% 99.9%, 15% 99.3%, 9% 99.8%, 3% 99.1%, 0% 100%,
+      0.6% 94%, 0% 87%, 0.8% 79%, 0.1% 71%, 0.7% 63%, 0.2% 55%, 0.8% 47%, 0.1% 39%, 0.7% 31%, 0.2% 23%, 0.8% 15%, 0.1% 7%);
 }
 
 .torn-cutout-border {
   filter: drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.45)) drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.25));
 }
-
-
