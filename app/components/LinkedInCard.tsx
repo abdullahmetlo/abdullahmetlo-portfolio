@@ -268,7 +268,7 @@ export default function LinkedInCard() {
                       onClick={() => setShowMoreMenu(false)}
                       className="block px-3.5 py-2 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-[#0072b1]/15 hover:text-[#0072b1] dark:hover:text-sky-400"
                     >
-                      View SAJAK Experience
+                      View Experience
                     </a>
                     <a
                       href="#skills"

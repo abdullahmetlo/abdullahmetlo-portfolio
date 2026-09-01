@@ -168,14 +168,9 @@ export default function Skills() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0072b1]/10 dark:bg-[#0072b1]/15 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0072b1]/10 dark:bg-sky-950/60 border border-[#0072b1]/25 dark:border-sky-800/40 text-[#0072b1] dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-2.5">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Tech Stack</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Skills &amp; Technologies
           </h2>
@@ -189,11 +184,10 @@ export default function Skills() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer ${
-                  isActive
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer ${isActive
                     ? "bg-[#0072b1] text-white shadow-sm"
                     : "bg-white/90 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700"
-                }`}
+                  }`}
               >
                 {cat}
               </button>
@@ -215,9 +209,8 @@ export default function Skills() {
                   alt={`${tech.name} logo`}
                   width={34}
                   height={34}
-                  className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${
-                    tech.isMonochrome ? "dark:invert" : ""
-                  }`}
+                  className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${tech.isMonochrome ? "dark:invert" : ""
+                    }`}
                   unoptimized
                 />
               </div>

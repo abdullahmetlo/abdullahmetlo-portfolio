@@ -39,6 +39,15 @@ export const metadata: Metadata = {
     "Next.js",
     "Python",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-icon", type: "image/png" },
+    ],
+  },
 };
 
 import { ThemeProvider } from "./context/ThemeContext";
