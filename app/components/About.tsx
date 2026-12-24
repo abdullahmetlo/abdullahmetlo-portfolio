@@ -328,7 +328,7 @@ export default function About() {
 
                 {/* Main Intro Text with Marker Highlighter Highlight */}
                 <p className="text-slate-800 font-sans text-sm sm:text-base leading-relaxed font-medium">
-                  Hi! I&apos;m <strong className="text-[#0072b1] font-bold">Abdullah</strong>, a developer who loves building{" "}
+                  Hi! I&apos;m <strong className="text-[#0072b1] font-bold">Abdullah</strong>, a data, operations and systems analyst who loves building{" "}
                   <span className="relative inline-block px-1 bg-amber-200/80 rounded-xs font-semibold">creative web experiences</span>, solving tricky problems, and experimenting with cool tech.
                 </p>
 

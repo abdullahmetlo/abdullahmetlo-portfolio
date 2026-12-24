@@ -12,7 +12,7 @@ export default function AnimatedBanner() {
     {
       title: "Abdullah Metlo",
       subtitle: "CS Graduate • Swansea University",
-      tag: "Software Developer",
+      tag: "Data, Operations & Systems",
       icon: GraduationCap,
       gradient: "from-sky-300 via-white to-sky-200",
       accent: "#0072b1",
@@ -34,8 +34,8 @@ export default function AnimatedBanner() {
       accent: "#06b6d4",
     },
     {
-      title: "Developer",
-      subtitle: "Full-Stack Web Engineering",
+      title: "Systems",
+      subtitle: "Full-Stack Web Systems",
       tag: "Next.js • React • Node • Django",
       icon: Code2,
       gradient: "from-sky-100 via-white to-cyan-300",

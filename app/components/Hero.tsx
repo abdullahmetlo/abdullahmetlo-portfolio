@@ -54,11 +54,11 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
 }
 
 const ROTATING_PHRASES: string[] = [
-  "a Software Developer",
+  "a Data, Operations & Systems Analyst",
   "a Clean Code Advocate",
   "an Avid Reader",
   "a Gamer",
-  "your next engineering hire",
+  "your next data and operations hire",
 ];
 
 // Infinite Typewriter Hook Component

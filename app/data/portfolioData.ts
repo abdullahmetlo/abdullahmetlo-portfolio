@@ -44,20 +44,21 @@ export const portfolioData = {
     fullName: "ABDULLAH METLO",
     pronouns: "He/Him",
     headline:
-      "Computer Science Graduate, Software Developer, Experienced in Data Analysis & Machine Learning.",
+      "Computer Science Graduate experienced in data analysis, e-commerce operations and systems.",
     pitch:
-      "CS Graduate from Swansea University with full-stack experience deploying web applications, automated web-scraping scripts, and adaptive machine learning systems.",
+      "CS Graduate from Swansea University working across data analysis, e-commerce operations and systems, with full-stack web applications, automated web-scraping scripts, and adaptive machine learning systems as proof.",
     location: "London, UK",
     educationOrg: "Swansea University",
     educationDegree: "BSc (Hons) in Computer Science",
-    currentRole: "Software Developer & Data Specialist",
-    currentOrg: "Full-Stack & ML Engineering",
+    currentRole: "Data, Operations & Systems Analyst",
+    currentOrg: "Data, E-Commerce Operations & Systems",
     connectionsCount: "500+",
     followersCount: "1.5k",
     openToWorkRoles: [
-      "Software Developer",
-      "Full-Stack Engineer",
-      "Data Analyst / ML Engineer",
+      "Data Analyst",
+      "Operations Analyst",
+      "Systems Analyst",
+      "Technical & Systems Analyst",
     ],
     email: "abdullahmetlo@gmail.com",
     github: "https://github.com/abdullahmetlo",
@@ -246,7 +247,7 @@ export const portfolioData = {
       description:
         "Modern, high-performance portfolio and interactive CV built with Next.js 15, TypeScript, and Tailwind CSS. Features LinkedIn-style interactive experience, dynamic project categorisation, certification badges, and custom dark and light theme switching.",
       longDescription:
-        "Designed with an accessible, mobile-first design system utilising Tailwind CSS, Lucide icons, glassmorphism aesthetics, dynamic filtering, and interactive modals to effectively communicate software engineering and data analysis achievements.",
+        "Designed with an accessible, mobile-first design system utilising Tailwind CSS, Lucide icons, glassmorphism aesthetics, dynamic filtering, and interactive modals to effectively communicate data, operations and systems achievements.",
       image: "/projects/portfolio-preview.png",
       tags: ["Next.js 15", "TypeScript", "Tailwind CSS", "React", "Lucide Icons", "Responsive UI"],
       githubUrl: "https://github.com/abdullahmetlo/abdullahmetlo-portfolio",

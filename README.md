@@ -2,7 +2,7 @@
 
 <div align="center">
   <p align="center">
-    <strong>My personal developer portfolio built with Next.js, Tailwind CSS, and Framer Motion.</strong>
+    <strong>My personal portfolio: data, operations and systems built with Next.js, Tailwind CSS, and Framer Motion.</strong>
   </p>
 
   <p align="center">
@@ -92,7 +92,7 @@ If you would like to run this on your own machine:
 
 ## Let us Connect
 
-I am always keen to discuss software engineering roles, machine learning ideas, or freelance projects.
+I am always keen to discuss data, operations and systems roles, machine learning ideas, or freelance projects.
 
 - **GitHub**: [github.com/abdullahmetlo](https://github.com/abdullahmetlo)
 - **LinkedIn**: [linkedin.com](https://www.linkedin.com/in/abdullahmetlo/)

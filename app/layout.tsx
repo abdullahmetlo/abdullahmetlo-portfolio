@@ -24,14 +24,16 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Abdullah Metlo | Computer Science Graduate & Software Developer",
+  title: "Abdullah Metlo | Data, Operations & Systems Analyst",
   description:
-    "Portfolio of Abdullah Metlo - Computer Science Graduate from Swansea University, Software Developer experienced in full-stack web applications, automated web-scraping scripts, and adaptive machine learning systems.",
+    "Portfolio of Abdullah Metlo - Computer Science Graduate from Swansea University, experienced in data analysis, e-commerce operations and systems, with full-stack web applications, automated web-scraping scripts, and adaptive machine learning systems as proof.",
   keywords: [
     "Abdullah Metlo",
-    "Software Developer",
+    "Data Analyst",
+    "Operations Analyst",
+    "Systems Analyst",
     "Swansea University",
-    "Full-Stack Developer",
+    "E-Commerce Operations",
     "Machine Learning",
     "Data Analysis",
     "Web Scraping",
