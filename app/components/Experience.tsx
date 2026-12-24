@@ -6,7 +6,6 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
-  TrendingUp,
 } from "lucide-react";
 import { portfolioData, ExperienceItem } from "../data/portfolioData";
 
@@ -147,15 +146,6 @@ export default function Experience() {
                       </div>
                     </div>
 
-                    {/* Metric Badges Summary */}
-                    {item.metrics && item.metrics.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 self-start sm:self-auto shrink-0">
-                        <span className="inline-flex items-center gap-1 bg-[#0072b1]/10 dark:bg-sky-950/70 border border-[#0072b1]/20 dark:border-sky-800/50 text-[#0072b1] dark:text-sky-300 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-sm">
-                          <TrendingUp className="w-3 h-3" />
-                          {item.metrics[0]}
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Brief High-Impact Summary */}

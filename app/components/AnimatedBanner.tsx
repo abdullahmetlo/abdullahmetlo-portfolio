@@ -20,15 +20,15 @@ export default function AnimatedBanner() {
     {
       title: "Python",
       subtitle: "Automated Web Scraping & Pipelines",
-      tag: "FastAPI • Playwright • Scrapy",
+      tag: "Python • SQL • BeautifulSoup",
       icon: Terminal,
       gradient: "from-sky-200 via-cyan-100 to-sky-300",
       accent: "#0284c7",
     },
     {
       title: "Data Analysis",
-      subtitle: "Predictive ML & Quantitative Systems",
-      tag: "Pandas • Scikit-Learn • Power BI",
+      subtitle: "SQL, Dashboards & Reporting",
+      tag: "SQL • Power BI • Excel • Pandas",
       icon: Database,
       gradient: "from-cyan-200 via-white to-blue-200",
       accent: "#06b6d4",
