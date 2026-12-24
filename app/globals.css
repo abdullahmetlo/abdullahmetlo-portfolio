@@ -323,7 +323,7 @@ body {
 @keyframes skillsStaggerIn {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.96);
+    transform: translateY(44px) scale(0.92);
   }
   to {
     opacity: 1;
@@ -336,7 +336,7 @@ body {
 }
 
 .skills-stagger-item.is-visible {
-  animation: skillsStaggerIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: skillsStaggerIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   opacity: 1;
 }
 
@@ -364,7 +364,10 @@ body {
 
 .animated-footer-letter {
   display: inline-block;
-  opacity: 0;
+  /* Visible by default so the name can never vanish if the reveal
+     observer misses; the is-revealed animation (backwards fill)
+     still hides each letter until its delay elapses. */
+  opacity: 1;
 }
 
 .animated-footer-letter.is-revealed {

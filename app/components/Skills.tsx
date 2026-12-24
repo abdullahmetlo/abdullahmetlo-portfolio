@@ -21,17 +21,38 @@ export default function Skills() {
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      setGridInView(true);
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+    // Fallback in case IntersectionObserver misses (tiles start at
+    // opacity 0, so a missed trigger would hide the whole grid).
+    const check = () => {
+      const rect = grid.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) reveal();
+    };
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setGridInView(true);
-          observer.disconnect();
-        }
+        if (entry.isIntersecting) reveal();
       },
-      { threshold: 0.15 }
+      // Fire when the grid is properly into view, not at first pixel,
+      // so the stagger is actually seen.
+      { threshold: 0, rootMargin: "0px 0px -15% 0px" }
     );
     observer.observe(grid);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, []);
 
   const categories = ["All", "Frontend", "Backend", "Data & ML", "DevOps & Tools"];
@@ -230,7 +251,7 @@ export default function Skills() {
             <div
               key={`${activeCategory}-${tech.name}`}
               style={{
-                animationDelay: `${Math.abs((index % 9) - 4) * 60 + Math.floor(index / 9) * 45}ms`,
+                animationDelay: `${Math.abs((index % 9) - 4) * 85 + Math.floor(index / 9) * 70}ms`,
               }}
               className={`skills-stagger-item ${gridInView ? "is-visible" : ""} bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#0072b1]/50 dark:hover:border-sky-400/50 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-center shadow-2xs hover:shadow-md transition-all duration-150 hover:-translate-y-0.5 group`}
             >

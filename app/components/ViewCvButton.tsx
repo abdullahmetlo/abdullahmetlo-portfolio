@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import {
   Check,
   Download,
-  ExternalLink,
+  Maximize2,
   FileText,
   Printer,
   Share2,
@@ -165,6 +165,16 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
               </header>
 
               <div className="relative min-h-0 flex-1 bg-slate-100 p-2 dark:bg-zinc-900 sm:p-4">
+                <a
+                  href={CV_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open full CV"
+                  title="Open full CV"
+                  className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/90 bg-white/90 text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.22)] backdrop-blur transition-all hover:scale-105 hover:border-[#0072b1]/50 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:text-sky-300 sm:right-6 sm:top-6"
+                >
+                  <Maximize2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                </a>
                 <iframe
                   ref={frameRef}
                   src={`${CV_PATH}#toolbar=0&navpanes=0&view=FitH`}
@@ -214,7 +224,7 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                     rel="noopener noreferrer"
                     className={`${actionClass} ${secondaryActionClass}`}
                   >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <Maximize2 className="h-4 w-4" aria-hidden="true" />
                     Open full
                   </a>
                 </div>

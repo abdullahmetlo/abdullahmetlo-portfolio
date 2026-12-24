@@ -38,17 +38,34 @@ export default function Footer() {
   useEffect(() => {
     const node = animatedRef.current;
     if (!node) return;
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      setRevealed(true);
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+    const check = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) reveal();
+    };
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
+        if (entry.isIntersecting) reveal();
       },
-      { threshold: 0.18 },
+      { threshold: 0 },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -175,7 +192,7 @@ export default function Footer() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 box-border flex w-full translate-y-[48%] justify-center whitespace-nowrap px-[2.5%] text-center font-black uppercase leading-[0.78] tracking-[-0.06em]"
+              className="absolute inset-x-0 bottom-0 z-10 box-border flex w-full translate-y-[48%] justify-center whitespace-nowrap px-[2.5%] text-center font-black uppercase leading-[0.78] tracking-[-0.06em]"
               style={{
                 // No horizontal parallax: shifting sideways would clip the
                 // first/last letters. 48% keeps roughly the top half of

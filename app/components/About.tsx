@@ -336,28 +336,10 @@ export default function About() {
                   </h3>
                 </div>
 
-                {/* Carousel Controls */}
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={prevPolaroid}
-                    className="w-6 h-6 rounded-full bg-amber-200/80 hover:bg-amber-300 flex items-center justify-center text-slate-800 transition-colors cursor-pointer border border-amber-300"
-                    title="Previous Polaroid"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[10px] font-mono font-bold text-slate-600 min-w-[28px] text-center">
-                    0{polaroidIndex + 1}/0{polaroids.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={nextPolaroid}
-                    className="w-6 h-6 rounded-full bg-amber-200/80 hover:bg-amber-300 flex items-center justify-center text-slate-800 transition-colors cursor-pointer border border-amber-300"
-                    title="Next Polaroid"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                {/* Counter only; prev/next arrows overlay the card sides */}
+                <span className="text-[10px] font-mono font-bold text-slate-600 min-w-[28px] text-center">
+                  0{polaroidIndex + 1}/0{polaroids.length}
+                </span>
               </div>
 
               {/* Irregular Polaroid Frame with Comic Sound Effect Badge */}
@@ -418,6 +400,32 @@ export default function About() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
+
+                {/* Side arrows: previous left, next right, vertically centred */}
+                <button
+                  type="button"
+                  aria-label="Previous polaroid"
+                  title="Previous Polaroid"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prevPolaroid();
+                  }}
+                  className="absolute left-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-amber-300 bg-amber-200/90 text-slate-800 shadow-md backdrop-blur-sm transition-colors hover:bg-amber-300"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next polaroid"
+                  title="Next Polaroid"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    nextPolaroid();
+                  }}
+                  className="absolute right-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-amber-300 bg-amber-200/90 text-slate-800 shadow-md backdrop-blur-sm transition-colors hover:bg-amber-300"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
               </div>
 
               {/* Dots Progress Indicator */}

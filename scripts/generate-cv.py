@@ -8,7 +8,7 @@ hyperlinked contact labels and no degree grade.
 from pathlib import Path
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
@@ -18,6 +18,8 @@ from reportlab.platypus import (
     Paragraph,
     SimpleDocTemplate,
     Spacer,
+    Table,
+    TableStyle,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +74,29 @@ JOB = style(
     spaceAfter=2,
     keepWithNext=True,
 )
+JOB_CELL = style(
+    "JobCell",
+    fontName="Helvetica-Bold",
+    fontSize=10.8,
+    leading=14,
+    keepWithNext=True,
+)
+DATE = style(
+    "Date",
+    fontSize=9.8,
+    leading=13,
+    textColor=GREY,
+    alignment=TA_RIGHT,
+    keepWithNext=True,
+)
+DATE_SUB = style(
+    "DateSub",
+    fontSize=9.8,
+    leading=13,
+    textColor=GREY,
+    spaceAfter=3,
+    keepWithNext=True,
+)
 BULLET = style(
     "Bullet",
     leftIndent=13,
@@ -89,20 +114,42 @@ def heading(text):
     ]
 
 
+def titled_row(left_html, dates=None):
+    """Title on the left, dates flush right on the same baseline row."""
+    if dates:
+        table = Table(
+            [[Paragraph(left_html, JOB_CELL), Paragraph(dates, DATE)]],
+            colWidths=[14.4 * cm, 4.6 * cm],
+        )
+    else:
+        table = Table([[Paragraph(left_html, JOB_CELL)]], colWidths=[19 * cm])
+    table.setStyle(
+        TableStyle(
+            [
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]
+        )
+    )
+    table.spaceBefore = 7
+    table.spaceAfter = 2
+    table.keepWithNext = True
+    return table
+
+
 def job(title, organisation, location, dates, bullets):
     items = [
-        Paragraph(
-            f"{title} | {organisation} | {location} "
-            f"<font color=\"#475569\">| {dates}</font>",
-            JOB,
-        )
+        titled_row(f"{title} | {organisation} | {location}", dates),
     ]
     items.extend(Paragraph(text, BULLET, bulletText="•") for text in bullets)
     return KeepTogether(items)
 
 
-def project(title, bullets):
-    items = [Paragraph(title, JOB)]
+def project(title, bullets, dates=None):
+    items = [titled_row(title, dates)]
     items.extend(Paragraph(text, BULLET, bulletText="•") for text in bullets)
     return KeepTogether(items)
 
@@ -125,7 +172,7 @@ story += heading("Profile")
 story.append(
     Paragraph(
         "Computer Science graduate from Swansea University with commercial experience across "
-        "data analysis, e-commerce operations and systems. Works in a small team supporting "
+        "data analysis, business operations and systems. Works in a small team supporting "
         "30,000 active SKUs and 20,000 weekly orders across major marketplaces and a direct "
         "storefront. Brings SQL, Python, Power BI and full-stack delivery experience, with "
         "full UK right to work and immediate availability.",
@@ -137,14 +184,14 @@ story += heading("Core Skills")
 story.extend(
     [
         Paragraph(
-            "<b>Data and reporting:</b> SQL, PostgreSQL, Python, Power BI, Excel, "
-            "CSV reconciliation, data quality checks, operational reporting",
+            "<b>Operations and process:</b> operational reporting, KPI tracking, workflow "
+            "coordination, stock and catalogue controls, supplier and stakeholder "
+            "coordination, escalations, quality assurance checks, process improvement",
             SKILLS,
         ),
         Paragraph(
-            "<b>Operations and e-commerce:</b> marketplace operations, catalogue and stock "
-            "controls, supplier coordination, listing optimisation, SEO, Generative Engine "
-            "Optimisation (GEO), customer and supplier escalations",
+            "<b>Data and reporting:</b> SQL, PostgreSQL, Python, Power BI, Excel, "
+            "CSV reconciliation, data quality checks, dashboard reporting",
             SKILLS,
         ),
         Paragraph(
@@ -248,22 +295,13 @@ story.append(
     )
 )
 
-story.append(
-    project(
-        "Personal Portfolio",
-        [
-            "Built and maintains abdullahmetlo.com with Next.js, TypeScript and Tailwind CSS, presenting experience, projects, certifications and a working contact form for recruiters.",
-            "Deployed on Vercel with a custom domain, verified email sending through Resend and responsive light and dark themes across desktop and mobile devices.",
-        ],
-    )
-)
 
 story += heading("Education")
 story.extend(
     [
-        Paragraph(
-            "<b>BSc (Hons) Computer Science</b> | Swansea University | Sep 2021 - Dec 2025",
-            JOB,
+        titled_row(
+            "<b>BSc (Hons) Computer Science</b> | Swansea University",
+            "Sep 2021 - Dec 2025",
         ),
         Paragraph(
             "Relevant modules: Introduction to Data Science, Database Systems, Artificial "

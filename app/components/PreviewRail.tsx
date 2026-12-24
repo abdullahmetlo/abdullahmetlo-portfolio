@@ -50,7 +50,8 @@ export default function PreviewRail() {
       aria-label="Section navigation"
       className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1360px]:block"
     >
-      <ul className="flex flex-col gap-1 rounded-2xl border border-white/50 bg-white/45 p-2 shadow-lg shadow-sky-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-black/30">
+      {/* No pill/box background: lines + text only, per Abdullah */}
+      <ul className="flex flex-col gap-1">
         {ITEMS.map((item) => {
           const isActive = activeId === item.id;
           const isHovered = hoveredId === item.id;
