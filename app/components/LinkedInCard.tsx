@@ -224,7 +224,9 @@ export default function LinkedInCard() {
             <div className="flex items-center gap-2 mb-4">
               {/* Primary Action Button */}
               <a
-                href="#contact"
+                href="https://www.linkedin.com/messaging/compose/?recipient=abdullahmetlo"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#0072b1] hover:bg-[#005f94] text-white font-bold text-xs sm:text-sm py-2 px-3 rounded-full transition-all duration-200 shadow-md shadow-[#0072b1]/30 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Send className="w-3.5 h-3.5" />

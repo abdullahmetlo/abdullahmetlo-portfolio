@@ -79,6 +79,30 @@ body {
   animation: pulseGlow 8s ease-in-out infinite;
 }
 
+/* Creepy nav button: eyes blink while peeking over the button */
+@keyframes creepyBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.creepy-eye {
+  animation: creepyBlink 3.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creepy-eye {
+    animation: none;
+  }
+}
+
 /* Custom modern scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -294,4 +318,65 @@ body {
 
 .torn-cutout-border {
   filter: drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.45)) drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.25));
+}
+/* Skills staggered-grid entrance (adapted from Vengeance UI staggered-grid) */
+@keyframes skillsStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.skills-stagger-item {
+  opacity: 0;
+}
+
+.skills-stagger-item.is-visible {
+  animation: skillsStaggerIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-stagger-item {
+    opacity: 1;
+  }
+  .skills-stagger-item.is-visible {
+    animation: none;
+  }
+}
+
+
+/* Animated footer heading reveal */
+@keyframes animatedFooterLetterIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.animated-footer-letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.animated-footer-letter.is-revealed {
+  animation: animatedFooterLetterIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-footer *,
+  .animated-footer-letter {
+    animation: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }

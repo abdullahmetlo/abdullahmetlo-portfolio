@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import CreepyGetInTouchButton from "./CreepyGetInTouchButton";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -134,13 +135,7 @@ export default function Navbar() {
             >
               <Linkedin className="w-4 h-4" />
             </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#0072b1] to-sky-600 hover:from-[#005f94] hover:to-sky-500 text-white font-semibold text-xs px-4 py-2 rounded-lg shadow-sm dark:shadow-lg dark:shadow-[#0072b1]/25 hover:shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Get in Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            <CreepyGetInTouchButton />
           </div>
 
           {/* Mobile Menu Button & Toggle */}

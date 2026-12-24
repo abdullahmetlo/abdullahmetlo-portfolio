@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Cpu } from "lucide-react";
 
@@ -13,6 +13,26 @@ interface TechItem {
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [gridInView, setGridInView] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Staggered-grid entrance (adapted from Vengeance UI): tiles rise in
+  // centre-out column waves the first time the grid scrolls into view.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setGridInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
 
   const categories = ["All", "Frontend", "Backend", "Data & ML", "DevOps & Tools"];
 
@@ -205,11 +225,14 @@ export default function Skills() {
         </div>
 
         {/* Instant-Read Icon Grid: Compact, Clean Squircle Tiles with Official Devicon Logos */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2.5 sm:gap-3">
-          {filteredTech.map((tech) => (
+        <div ref={gridRef} className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2.5 sm:gap-3">
+          {filteredTech.map((tech, index) => (
             <div
-              key={tech.name}
-              className="bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#0072b1]/50 dark:hover:border-sky-400/50 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-center shadow-2xs hover:shadow-md transition-all duration-150 hover:-translate-y-0.5 group"
+              key={`${activeCategory}-${tech.name}`}
+              style={{
+                animationDelay: `${Math.abs((index % 9) - 4) * 60 + Math.floor(index / 9) * 45}ms`,
+              }}
+              className={`skills-stagger-item ${gridInView ? "is-visible" : ""} bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#0072b1]/50 dark:hover:border-sky-400/50 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-center shadow-2xs hover:shadow-md transition-all duration-150 hover:-translate-y-0.5 group`}
             >
               {/* Official Vector Brand Logo */}
               <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center mb-1.5 transition-transform duration-150 group-hover:scale-110 relative">
