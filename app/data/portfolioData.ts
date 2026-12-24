@@ -188,6 +188,7 @@ export const portfolioData = {
       longDescription:
         "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with Stripe payments. Course delivery, learner access control and launch readiness, with no revenue or enrolment claims.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
+      image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy",
       featured: true,
       metrics: "Sole Technical Builder, Three-Person Team",
