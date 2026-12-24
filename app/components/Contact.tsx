@@ -23,16 +23,6 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<StatusMessage | null>(null);
 
-  const handleLinkedInMessage = () => {
-    window.location.href = "linkedin://in/abdullahmetlo";
-
-    window.setTimeout(() => {
-      if (document.visibilityState === "visible") {
-        window.location.href = "https://linkedin.com/in/abdullahmetlo";
-      }
-    }, 1200);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -160,14 +150,15 @@ export default function Contact() {
                     <span>GitHub</span>
                   </a>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLinkedInMessage}
+                <a
+                  href="https://www.linkedin.com/messaging/compose/?recipient=abdullahmetlo"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-3 w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0072b1] hover:bg-[#005f94] border border-[#0072b1] text-xs font-semibold text-white transition-all shadow-sm"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Message on LinkedIn</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
