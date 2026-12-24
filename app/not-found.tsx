@@ -1,122 +1,168 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, FileQuestion, Compass } from "lucide-react";
+import { Home, FolderOpen } from "lucide-react";
 
+/**
+ * Terminal 404, adapted natively from beUI's not-found/terminal block
+ * (https://beui.dev/components/blocks/not-found/terminal).
+ * A terminal types out a failed `cd` to the requested path, then a
+ * `status 404` check, above the big status code and home link.
+ * Colours matched to the site blue (#0072b1 / sky).
+ */
 export default function NotFound() {
-  const [isLogoHovered, setIsLogoHovered] = useState(false);
+  const pathname = usePathname() || "/page";
+  const requestedPath =
+    pathname.length > 42 ? `${pathname.slice(0, 42)}…` : pathname;
+
+  const command = `cd ${requestedPath}`;
+  const statusCommand = "status 404";
+
+  // Typing sequence: command -> error line -> status command -> reveal.
+  const [typedCommand, setTypedCommand] = useState("");
+  const [showError, setShowError] = useState(false);
+  const [typedStatus, setTypedStatus] = useState("");
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTypedCommand(command);
+      setShowError(true);
+      setTypedStatus(statusCommand);
+      setRevealed(true);
+      return;
+    }
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const charMs = 45;
+    const startDelay = 350;
+
+    for (let i = 1; i <= command.length; i++) {
+      timers.push(
+        setTimeout(() => setTypedCommand(command.slice(0, i)), startDelay + i * charMs)
+      );
+    }
+    const errorAt = startDelay + command.length * charMs + 320;
+    timers.push(setTimeout(() => setShowError(true), errorAt));
+
+    const statusStart = errorAt + 550;
+    for (let i = 1; i <= statusCommand.length; i++) {
+      timers.push(
+        setTimeout(
+          () => setTypedStatus(statusCommand.slice(0, i)),
+          statusStart + i * charMs
+        )
+      );
+    }
+    timers.push(
+      setTimeout(
+        () => setRevealed(true),
+        statusStart + statusCommand.length * charMs + 350
+      )
+    );
+
+    return () => timers.forEach(clearTimeout);
+    // Run once on mount; the requested path does not change on this page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const typingCommand = typedCommand.length < command.length;
+  const typingStatus = showError && typedStatus.length < statusCommand.length;
 
   return (
     <div className="min-h-screen bg-[#eef2f6] dark:bg-[#05070c] text-slate-800 dark:text-zinc-100 flex flex-col items-center justify-center p-4 relative overflow-hidden transition-colors duration-300">
       {/* Ambient background glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[160px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sky-500/10 blur-[160px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sky-500/10 blur-[160px] rounded-full pointer-events-none" />
 
-      {/* Top Middle Logo with expanding hover animation */}
-      <header className="absolute top-0 left-0 right-0 py-6 flex justify-center items-center z-20">
-        <Link
-          href="/"
-          onMouseEnter={() => setIsLogoHovered(true)}
-          onMouseLeave={() => setIsLogoHovered(false)}
-          className="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-[#0072b1] rounded-xl p-1.5 transition-all"
-          aria-label="Abdullah Metlo Home"
-        >
-          {/* Glowing Icon Monogram */}
-          <div className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-950 border border-[#0072b1]/40 flex items-center justify-center shadow-sm dark:shadow-lg dark:shadow-[#0072b1]/20 group-hover:border-[#0072b1] group-hover:shadow-md transition-all duration-300">
-            <span className="font-mono font-bold text-sm bg-gradient-to-r from-sky-500 to-[#0072b1] bg-clip-text text-transparent">
-              AM
+      <motion.main
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-xl"
+      >
+        {/* Terminal window */}
+        <div className="rounded-2xl border border-[#0072b1]/30 dark:border-sky-400/25 bg-[#0a1622] shadow-2xl shadow-[#0072b1]/20 overflow-hidden">
+          {/* Title bar */}
+          <div className="flex items-center gap-2 px-4 py-3 bg-[#0d1d2e] border-b border-sky-400/15">
+            <span className="w-3 h-3 rounded-full bg-[#0072b1]" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-sky-400" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-sky-200/70" aria-hidden="true" />
+            <span className="ml-2 font-mono text-xs text-sky-200/80">
+              ~/abdullahmetlo
             </span>
           </div>
 
-          {/* Smooth Expanding Text Container */}
-          <div className="flex items-baseline overflow-hidden font-mono tracking-tight text-sm sm:text-base">
-            <motion.span
-              initial={{ width: 0, opacity: 0, x: -10 }}
-              animate={{
-                width: isLogoHovered ? "auto" : 0,
-                opacity: isLogoHovered ? 1 : 0,
-                x: isLogoHovered ? 0 : -10,
-              }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden whitespace-nowrap text-slate-800 dark:text-zinc-300 font-semibold inline-block"
-            >
-              ABDULLAH&nbsp;
-            </motion.span>
-            <span className="text-[#0072b1] dark:text-sky-400 font-bold tracking-wider">
-              METLO
-            </span>
+          {/* Terminal body */}
+          <div
+            className="px-5 py-5 font-mono text-sm leading-7 text-sky-100 min-h-[8.5rem]"
+            aria-hidden="true"
+          >
+            <p className="break-all">
+              <span className="text-sky-400 font-bold">$</span> {typedCommand}
+              {typingCommand && (
+                <span className="ml-0.5 inline-block w-2 h-4 translate-y-0.5 bg-sky-300 animate-pulse" />
+              )}
+            </p>
+            {showError && (
+              <p className="text-rose-300/90 break-all">
+                cd: no such file or directory: {requestedPath}
+              </p>
+            )}
+            {showError && (
+              <p>
+                <span className="text-sky-400 font-bold">$</span> {typedStatus}
+                {(typingStatus || revealed) && (
+                  <span className="ml-0.5 inline-block w-2 h-4 translate-y-0.5 bg-sky-300 animate-pulse" />
+                )}
+              </p>
+            )}
           </div>
-        </Link>
-      </header>
-
-      <div className="max-w-xl w-full text-center px-4 pt-16">
-        {/* Status Code Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-mono font-bold tracking-wider uppercase mb-6 shadow-sm">
-          <FileQuestion className="w-4 h-4" />
-          <span>HTTP 404 • Resource Not Found</span>
         </div>
 
-        {/* Large 404 Display */}
-        <h1 className="text-7xl sm:text-9xl font-black tracking-tighter bg-gradient-to-r from-slate-900 via-[#0072b1] to-sky-600 dark:from-white dark:via-sky-400 dark:to-[#0072b1] bg-clip-text text-transparent mb-4 select-none">
-          404
-        </h1>
+        {/* Status block, revealed once the terminal finishes */}
+        <motion.div
+          initial={false}
+          animate={
+            revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
+          }
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mt-8"
+          aria-hidden={!revealed}
+        >
+          <h1 className="text-7xl sm:text-8xl font-black tracking-tighter bg-gradient-to-r from-slate-900 via-[#0072b1] to-sky-500 dark:from-white dark:via-sky-400 dark:to-[#0072b1] bg-clip-text text-transparent select-none">
+            404
+          </h1>
+          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Page not found
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+            The page you are looking for moved, vanished, or never existed.
+          </p>
 
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
-          Page or Route Not Found
-        </h2>
-
-        <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 mb-8 max-w-md mx-auto leading-relaxed">
-          The requested URL path does not exist on this server, or the resource has been moved or retired.
-        </p>
-
-        {/* Quick Navigation Card */}
-        <div className="bg-white/80 dark:bg-zinc-950/80 border border-slate-200/90 dark:border-zinc-800/90 rounded-2xl p-6 shadow-xl dark:shadow-2xl dark:shadow-black/70 backdrop-blur-md mb-8 text-left">
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-zinc-500 mb-4 pb-2 border-b border-slate-100 dark:border-zinc-900">
-            <Compass className="w-3.5 h-3.5" />
-            <span>Recommended Destinations</span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/#about"
-              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0072b1] dark:hover:text-sky-400 hover:border-[#0072b1]/40 transition-all text-center"
+              href="/"
+              tabIndex={revealed ? undefined : -1}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0072b1] to-sky-600 hover:from-[#005f94] hover:to-sky-500 text-white text-sm font-bold shadow-md shadow-[#0072b1]/25 hover:scale-[1.02] active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-[#0072b1] focus:ring-offset-2 dark:focus:ring-offset-[#05070c]"
             >
-              About
-            </Link>
-            <Link
-              href="/#experience"
-              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0072b1] dark:hover:text-sky-400 hover:border-[#0072b1]/40 transition-all text-center"
-            >
-              Experience
+              <Home className="w-4 h-4" />
+              <span>Back home</span>
             </Link>
             <Link
               href="/#projects"
-              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0072b1] dark:hover:text-sky-400 hover:border-[#0072b1]/40 transition-all text-center"
+              tabIndex={revealed ? undefined : -1}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/80 dark:bg-zinc-950/80 border border-[#0072b1]/35 text-[#0072b1] dark:text-sky-300 text-sm font-bold hover:border-[#0072b1] hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:scale-[1.02] active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-[#0072b1] focus:ring-offset-2 dark:focus:ring-offset-[#05070c]"
             >
-              Projects
-            </Link>
-            <Link
-              href="/#contact"
-              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0072b1] dark:hover:text-sky-400 hover:border-[#0072b1]/40 transition-all text-center"
-            >
-              Contact
+              <FolderOpen className="w-4 h-4" />
+              <span>Browse projects</span>
             </Link>
           </div>
-        </div>
-
-        {/* Primary Action Button */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
-            href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0072b1] to-sky-600 hover:from-[#005f94] hover:to-sky-500 text-white text-sm font-bold shadow-md shadow-[#0072b1]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
-          >
-            <Home className="w-4 h-4" />
-            <span>Return to Portfolio Home</span>
-          </Link>
-        </div>
-      </div>
+        </motion.div>
+      </motion.main>
     </div>
   );
 }
