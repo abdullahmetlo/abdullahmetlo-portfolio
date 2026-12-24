@@ -1,61 +1,237 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { Cpu } from "lucide-react";
 
-const skillGroups: { title: string; skills: string[] }[] = [
-  {
-    title: "Data",
-    skills: ["SQL", "Python", "Power BI", "Excel", "Pandas"],
-  },
-  {
-    title: "Web",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Django"],
-  },
-  {
-    title: "Backend & Data",
-    skills: ["PostgreSQL", "Supabase", "MongoDB", "REST APIs"],
-  },
-  {
-    title: "Tools & Cloud",
-    skills: ["Git", "GitHub", "Docker", "AWS", "Cloudflare", "Linux"],
-  },
-];
+interface TechItem {
+  name: string;
+  category: "Frontend" | "Backend" | "Data & ML" | "DevOps & Tools";
+  iconSrc: string;
+  isMonochrome?: boolean;
+}
 
 export default function Skills() {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  const categories = ["All", "Frontend", "Backend", "Data & ML", "DevOps & Tools"];
+
+  // Industry-prioritized tech stack order using authentic official Devicon SVG icons
+  const techStack: TechItem[] = [
+    {
+      name: "Python",
+      category: "Backend",
+      iconSrc: "/icons/tech/python.svg",
+    },
+    {
+      name: "TypeScript",
+      category: "Frontend",
+      iconSrc: "/icons/tech/typescript.svg",
+    },
+    {
+      name: "React",
+      category: "Frontend",
+      iconSrc: "/icons/tech/react.svg",
+    },
+    {
+      name: "Next.js",
+      category: "Frontend",
+      iconSrc: "/icons/tech/nextjs.svg",
+      isMonochrome: true,
+    },
+    {
+      name: "Node.js",
+      category: "Backend",
+      iconSrc: "/icons/tech/nodejs.svg",
+    },
+    {
+      name: "PostgreSQL",
+      category: "Backend",
+      iconSrc: "/icons/tech/postgresql.svg",
+    },
+    {
+      name: "Docker",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/docker.svg",
+    },
+    {
+      name: "AWS",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/aws.svg",
+    },
+    {
+      name: "PyTorch",
+      category: "Data & ML",
+      iconSrc: "/icons/tech/pytorch.svg",
+    },
+    {
+      name: "Scikit-Learn",
+      category: "Data & ML",
+      iconSrc: "/icons/tech/scikitlearn.svg",
+    },
+    {
+      name: "Pandas",
+      category: "Data & ML",
+      iconSrc: "/icons/tech/pandas.svg",
+    },
+    {
+      name: "Django",
+      category: "Backend",
+      iconSrc: "/icons/tech/django.svg",
+    },
+    {
+      name: "FastAPI",
+      category: "Backend",
+      iconSrc: "/icons/tech/fastapi.svg",
+    },
+    {
+      name: "JavaScript",
+      category: "Frontend",
+      iconSrc: "/icons/tech/javascript.svg",
+    },
+    {
+      name: "Tailwind CSS",
+      category: "Frontend",
+      iconSrc: "/icons/tech/tailwindcss.svg",
+    },
+    {
+      name: "Git",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/git.svg",
+    },
+    {
+      name: "GitHub",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/github.svg",
+      isMonochrome: true,
+    },
+    {
+      name: "MongoDB",
+      category: "Backend",
+      iconSrc: "/icons/tech/mongodb.svg",
+    },
+    {
+      name: "GCP",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/gcp.svg",
+    },
+    {
+      name: "HTML5",
+      category: "Frontend",
+      iconSrc: "/icons/tech/html5.svg",
+    },
+    {
+      name: "CSS3",
+      category: "Frontend",
+      iconSrc: "/icons/tech/css3.svg",
+    },
+    {
+      name: "Firebase",
+      category: "Backend",
+      iconSrc: "/icons/tech/firebase.svg",
+    },
+    {
+      name: "Postman",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/postman.svg",
+    },
+    {
+      name: "GraphQL",
+      category: "Backend",
+      iconSrc: "/icons/tech/graphql.svg",
+    },
+    {
+      name: "Redux",
+      category: "Frontend",
+      iconSrc: "/icons/tech/redux.svg",
+    },
+    {
+      name: "Linux",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/linux.svg",
+    },
+    {
+      name: "VS Code",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/vscode.svg",
+    },
+    { name: "SQL", category: "Data & ML", iconSrc: "/icons/tech/sql.svg" },
+    { name: "Power BI", category: "Data & ML", iconSrc: "/icons/tech/powerbi.svg" },
+    { name: "Excel", category: "Data & ML", iconSrc: "/icons/tech/excel.svg" },
+    { name: "Supabase", category: "Backend", iconSrc: "/icons/tech/supabase.svg" },
+    { name: "Cloudflare", category: "DevOps & Tools", iconSrc: "/icons/tech/cloudflare.svg" },
+    { name: "BeautifulSoup", category: "Data & ML", iconSrc: "/icons/tech/beautifulsoup.svg" },
+    { name: "Laravel", category: "Backend", iconSrc: "/icons/tech/laravel.svg" },
+    { name: "PHP", category: "Backend", iconSrc: "/icons/tech/php.svg" },
+    { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg" },
+  ];
+
+  const filteredTech =
+    activeCategory === "All"
+      ? techStack
+      : techStack.filter((t) => t.category === activeCategory);
+
   return (
     <section id="skills" className="py-20 relative overflow-hidden">
+      {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0072b1]/10 dark:bg-[#0072b1]/15 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Skills &amp; Technologies
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {skillGroups.map((group) => (
+        {/* Category Filter Pills (Instant, snappy switching) */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-10">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer ${isActive
+                    ? "bg-[#0072b1] text-white shadow-sm"
+                    : "bg-white/90 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700"
+                  }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Instant-Read Icon Grid: Compact, Clean Squircle Tiles with Official Devicon Logos */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2.5 sm:gap-3">
+          {filteredTech.map((tech) => (
             <div
-              key={group.title}
-              className="bg-white/90 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 rounded-2xl p-5 sm:p-6 shadow-lg dark:shadow-xl dark:shadow-black/80 backdrop-blur-md relative overflow-hidden"
+              key={tech.name}
+              className="bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#0072b1]/50 dark:hover:border-sky-400/50 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-center shadow-2xs hover:shadow-md transition-all duration-150 hover:-translate-y-0.5 group"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0072b1] via-sky-400 to-cyan-400 opacity-60" />
-              <h3 className="text-sm font-bold uppercase tracking-wide text-[#0072b1] dark:text-sky-400 mb-4">
-                {group.title}
-              </h3>
-              <ul className="space-y-2">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="text-sm font-medium text-slate-700 dark:text-zinc-300"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
+              {/* Official Vector Brand Logo */}
+              <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center mb-1.5 transition-transform duration-150 group-hover:scale-110 relative">
+                <Image
+                  src={tech.iconSrc}
+                  alt={`${tech.name} logo`}
+                  width={34}
+                  height={34}
+                  className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${tech.isMonochrome ? "dark:invert" : ""
+                    }`}
+                  unoptimized
+                />
+              </div>
+
+              {/* Clean Tech Name */}
+              <span className="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-zinc-200 group-hover:text-[#0072b1] dark:group-hover:text-sky-400 transition-colors truncate w-full">
+                {tech.name}
+              </span>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
