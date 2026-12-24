@@ -11,23 +11,23 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 16,
-          background: "#05070c",
+          fontSize: 15,
+          background: "#ffffff",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 8,
+          borderRadius: 7,
           border: "1.5px solid #0072b1",
-          fontWeight: 900,
-          fontFamily: "system-ui, -apple-system, sans-serif",
+          fontWeight: 700,
+          fontFamily: "monospace",
           letterSpacing: "-0.5px",
         }}
       >
         <span
           style={{
-            backgroundImage: "linear-gradient(135deg, #38bdf8, #0072b1)",
+            backgroundImage: "linear-gradient(to right, #0ea5e9, #0072b1)",
             backgroundClip: "text",
             color: "transparent",
           }}
