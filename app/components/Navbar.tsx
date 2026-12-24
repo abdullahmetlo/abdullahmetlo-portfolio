@@ -58,8 +58,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
         } ${!isTop
-          ? "bg-white/80 dark:bg-black/75 backdrop-blur-md border-b border-slate-200/50 dark:border-zinc-900/60 shadow-md dark:shadow-xl dark:shadow-black/80 py-3"
-          : "bg-transparent py-5 border-b border-transparent"
+          ? "bg-white/55 dark:bg-zinc-950/50 backdrop-blur-xl backdrop-saturate-150 border-b border-white/60 dark:border-white/10 shadow-[0_8px_32px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] py-3"
+          : "bg-white/35 dark:bg-zinc-950/30 backdrop-blur-xl backdrop-saturate-150 border-b border-white/40 dark:border-white/5 shadow-[0_4px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] py-5"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -100,12 +100,12 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 rounded-full px-4 py-1.5 shadow-sm dark:shadow-2xl">
+          <nav className="hidden md:flex items-center gap-1 bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 rounded-full px-4 py-1.5 shadow-[0_4px_20px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-900 rounded-full transition-all duration-150"
+                className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/10 rounded-full transition-all duration-150"
               >
                 {link.name}
               </a>
@@ -148,7 +148,7 @@ export default function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0072b1] rounded-lg bg-slate-100 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800"
+              className="p-2 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0072b1] rounded-lg bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               aria-label="Toggle navigation menu"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -159,7 +159,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-b border-slate-200 dark:border-zinc-800 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-xl animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200">
           <nav className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
