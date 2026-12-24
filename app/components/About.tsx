@@ -7,7 +7,6 @@ import {
   X,
   Compass,
   Activity,
-  Code2,
   ChevronLeft,
   ChevronRight,
   Pin,
@@ -121,34 +120,6 @@ export default function About() {
         </div>
       ),
     },
-    {
-      id: "creative-code",
-      title: "Creative Tech",
-      subtitle: "Coding & Building",
-      desc: "Building tactile web interactions, physics animations, and fluid responsive UI.",
-      caption: "Creative Labs",
-      tag: "CRAFT",
-      badge: "PASSION",
-      comicSound: "BUILD!",
-      creaseClass: "paper-crease-v1",
-      icon: Code2,
-      accentColor: "#059669",
-      visualGraphic: (
-        <div className="relative w-full h-56 bg-gradient-to-br from-[#d1fae5] via-[#ecfdf5] to-[#a7f3d0] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-emerald-300/80 shadow-inner">
-          <div className="flex justify-between items-start">
-            <span className="px-1.5 py-0.5 rounded bg-emerald-800 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">EXPERIMENT</span>
-          </div>
-          <div className="relative my-auto flex items-center justify-center">
-            <svg width="74" height="60" viewBox="0 0 74 60" fill="none" className="drop-shadow-sm">
-              <polygon points="37,8 65,22 65,46 37,56 9,46 9,22" stroke="#059669" strokeWidth="2" strokeDasharray="3 3" fill="none" />
-              <circle cx="37" cy="32" r="8" fill="#10b981" opacity="0.3" stroke="#059669" strokeWidth="1.5" />
-              <circle cx="37" cy="8" r="3" fill="#047857" /><circle cx="65" cy="22" r="3" fill="#047857" /><circle cx="9" cy="22" r="3" fill="#047857" />
-            </svg>
-          </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-emerald-900 font-semibold"><span>REACT • NEXT.JS</span><span>CODING</span></div>
-        </div>
-      ),
-    }
   ];
 
   const nextPolaroid = () => {
@@ -464,7 +435,7 @@ export default function About() {
           {/* ------------------------------------------------------ */}
           <div className="lg:col-span-4 flex flex-col gap-8">
 
-            {/* 3. FBT: FOOD & BITES (Warm Paper Tag with Comic Stamp & Marker Checkmarks) */}
+            {/* 3. FOOD & BITES (Warm Paper Tag with Comic Stamp & Marker Checkmarks) */}
             <motion.div
               drag
               dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
@@ -485,7 +456,7 @@ export default function About() {
               {/* Header */}
               <div className="flex items-center justify-between border-b border-[#e2d8c3] pb-3 mb-4 mt-1">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-900">
-                  FBT • FOOD &amp; BITES
+                  FOOD &amp; BITES
                 </h3>
                 <span className="text-[10px] font-mono font-bold text-slate-700 bg-[#ebdcc2] px-2 py-0.5 rounded-xs border border-[#ded4bd]">
                   PANTRY TAG

@@ -99,9 +99,76 @@ export async function POST(request: Request) {
       );
     }
 
-    // Process valid contact inquiry
-    // In production, an email service (Resend / SendGrid / Nodemailer) or DB insertion would occur here.
-    const sanitizedSubject = typeof subject === "string" && subject.trim() ? subject.trim() : "General Inquiry";
+    const sanitizedSubject =
+      typeof subject === "string" && subject.trim()
+        ? subject.trim().slice(0, 150)
+        : "General Inquiry";
+
+    const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    if (!resendApiKey) {
+      return NextResponse.json(
+        {
+          status: 503,
+          success: false,
+          error: "Service Unavailable",
+          message:
+            "The message service is not configured yet, so your message was not sent. Please email abdullahmetlo@gmail.com directly or message me on LinkedIn.",
+        },
+        { status: 503 }
+      );
+    }
+
+    let resendResponse: Response;
+    try {
+      resendResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "onboarding@resend.dev",
+          to: "abdullahmetlo@gmail.com",
+          reply_to: email.trim(),
+          subject: `Portfolio message: ${sanitizedSubject}`,
+          text: [
+            `Name: ${name.trim()}`,
+            `Email: ${email.trim()}`,
+            `Subject: ${sanitizedSubject}`,
+            "",
+            message.trim(),
+          ].join("\n"),
+        }),
+      });
+    } catch (error) {
+      console.error("Error sending contact message via Resend:", error);
+      return NextResponse.json(
+        {
+          status: 502,
+          success: false,
+          error: "Bad Gateway",
+          message:
+            "Your message could not be sent right now. Please email abdullahmetlo@gmail.com directly or message me on LinkedIn.",
+        },
+        { status: 502 }
+      );
+    }
+
+    if (!resendResponse.ok) {
+      console.error(
+        `Resend contact message failed with status ${resendResponse.status}`
+      );
+      return NextResponse.json(
+        {
+          status: 502,
+          success: false,
+          error: "Bad Gateway",
+          message:
+            "Your message could not be sent right now. Please email abdullahmetlo@gmail.com directly or message me on LinkedIn.",
+        },
+        { status: 502 }
+      );
+    }
 
     // Successful processing (HTTP 200 OK)
     return NextResponse.json(
