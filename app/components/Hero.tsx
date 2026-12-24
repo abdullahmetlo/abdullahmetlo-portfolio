@@ -125,7 +125,7 @@ export default function Hero() {
   const { profile } = portfolioData;
 
   return (
-    <section className="relative min-h-[94vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden">
+    <section id="home" className="relative min-h-[94vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden">
       {/* Ambient background light glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-[#0072b1]/15 blur-[140px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute -top-12 -left-20 w-96 h-96 bg-[#0072b1]/15 blur-[120px] rounded-full -z-10 pointer-events-none" />

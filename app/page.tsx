@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import PreviewRail from "./components/PreviewRail";
 import InteractiveBackground from "./components/InteractiveBackground";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -24,6 +25,9 @@ export default function Home() {
 
       {/* Navigation Header */}
       <Navbar />
+
+      {/* Left section preview rail (desktop) */}
+      <PreviewRail />
 
       {/* Main Content Sections */}
       <main className="flex-1 relative z-10">

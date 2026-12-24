@@ -15,6 +15,7 @@ import {
   Layers,
 } from "lucide-react";
 import ScrapbookPhoto from "./ScrapbookPhoto";
+import SplitFlap from "./SplitFlap";
 
 export default function About() {
   // Live dynamic clock and date for the header badge
@@ -33,17 +34,24 @@ export default function About() {
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date();
-      const options: Intl.DateTimeFormatOptions = {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-      };
-      const dateFormatted = new Intl.DateTimeFormat("en-US", options).format(now);
-      const timeFormatted = now.toLocaleTimeString("en-US", {
-        hour: "numeric",
+      // Live London time, whatever timezone the visitor is in
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).formatToParts(now);
+      const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+      const dateFormatted =
+        `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}`.toUpperCase();
+      const timeFormatted = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        hour: "2-digit",
         minute: "2-digit",
-        hour12: true,
-      });
+        second: "2-digit",
+        hour12: false,
+      }).format(now);
 
       setCurrentDateTime({
         dateStr: dateFormatted,
@@ -204,15 +212,25 @@ export default function About() {
               ★ LIVE
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-mono">
-              <div className="flex items-center gap-1.5 text-slate-800 font-bold">
-                <Calendar className="w-3.5 h-3.5 text-amber-700" />
-                <span>{currentDateTime.dateStr || "Today"}</span>
+            <div className="flex flex-col gap-2 text-xs font-mono">
+              <div className="flex items-center gap-2">
+                <Calendar className="w-3.5 h-3.5 shrink-0 text-amber-700" />
+                <SplitFlap
+                  value={currentDateTime.dateStr || "--- -- --- ----"}
+                  label={currentDateTime.dateStr ? `Date in London: ${currentDateTime.dateStr}` : "Date in London"}
+                  tileClassName="h-6 w-[1.15rem] text-xs"
+                />
               </div>
-              <span className="text-amber-300">|</span>
-              <div className="flex items-center gap-1.5 text-[#0072b1] font-extrabold">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{currentDateTime.timeStr || "Live"}</span>
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 shrink-0 text-[#0072b1]" />
+                <SplitFlap
+                  value={currentDateTime.timeStr || "--:--:--"}
+                  label={currentDateTime.timeStr ? `Time in London: ${currentDateTime.timeStr}` : "Time in London"}
+                  tileClassName="h-8 w-[1.5rem] text-base"
+                />
+                <span className="ml-1 text-[10px] font-bold uppercase tracking-widest text-[#0072b1]">
+                  London
+                </span>
               </div>
             </div>
           </motion.div>
