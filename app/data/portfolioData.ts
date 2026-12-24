@@ -232,6 +232,7 @@ export const portfolioData = {
       longDescription:
         "Built with PHP Laravel, MySQL database schemas, and blade templating. Implemented relational data models for following and follower networks, media post feeds, interactions, secure user authentication, and responsive UI layouts.",
       tags: ["PHP", "Laravel", "MySQL", "MVC Architecture", "Linux", "REST APIs", "Social Platform"],
+      image: "/projects/elara-preview.png",
       githubUrl: "https://github.com/abdullahmetlo/cs-348-web-apps",
       featured: true,
       metrics: "Full MVC Architecture on Linux & MySQL",
