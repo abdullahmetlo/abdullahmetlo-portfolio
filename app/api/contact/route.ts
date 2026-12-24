@@ -127,7 +127,7 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "onboarding@resend.dev",
+          from: "Portfolio <portfolio@abdullahmetlo.com>",
           to: "abdullahmetlo@gmail.com",
           reply_to: email.trim(),
           subject: `Portfolio message: ${sanitizedSubject}`,

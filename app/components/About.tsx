@@ -72,7 +72,6 @@ export default function About() {
       tag: "RUNNING",
       badge: "SARC",
       comicSound: "RUN!",
-      creaseClass: "paper-crease-v2",
       icon: Activity,
       accentColor: "#0284c7",
       visualGraphic: (
@@ -91,7 +90,6 @@ export default function About() {
       tag: "EXPLORATION",
       badge: "886M",
       comicSound: "SUMMIT!",
-      creaseClass: "paper-crease-v5",
       icon: Compass,
       accentColor: "#d97706",
       visualGraphic: (
@@ -110,7 +108,6 @@ export default function About() {
       tag: "TRAVEL",
       badge: "NYC",
       comicSound: "88 MPH!",
-      creaseClass: "paper-crease-v3",
       icon: Compass,
       accentColor: "#4f46e5",
       visualGraphic: (
@@ -359,7 +356,7 @@ export default function About() {
                     animate={{ opacity: 1, x: 0, rotate: 0 }}
                     exit={{ opacity: 0, x: direction > 0 ? -30 : 30, rotate: direction > 0 ? -4 : 4 }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
-                    className={`relative paper-bg-warm ${polaroids[polaroidIndex].creaseClass} border-2 border-[#ded4bd] p-3 pb-4 rounded-xs shadow-md`}
+                    className="relative paper-bg-warm border-2 border-[#ded4bd] p-3 pb-4 rounded-xs shadow-md"
                     style={{
                       // Irregular Scissor Cut / Asymmetrical Polygon Edges
                       clipPath:
