@@ -3,11 +3,15 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Tv,
+  Home,
+  Search,
+  Play,
+  Bookmark,
+  User,
+  Star,
   Check,
   X,
   Compass,
-  Gamepad2,
   Activity,
   Code2,
   ChevronLeft,
@@ -28,6 +32,9 @@ export default function About() {
 
   // Polaroid Carousel state
   const [polaroidIndex, setPolaroidIndex] = useState(0);
+  // Watchlist streaming-card state
+  const [watchIndex, setWatchIndex] = useState(0);
+  const [watchTab, setWatchTab] = useState("Trending");
   const [direction, setDirection] = useState(0);
 
   useEffect(() => {
@@ -58,152 +65,90 @@ export default function About() {
 
   const polaroids = [
     {
-      id: "badminton",
-      title: "Badminton",
-      subtitle: "Court Battles & Smashes",
-      desc: "Fast rallies, sharp reflex drills, and competitive weekend matches.",
-      caption: "Court Drills & Smashes • 21-18",
-      tag: "SPORTS",
-      badge: "COURT #04",
-      comicSound: "💥 SMASH!!",
+      id: "running",
+      title: "Running",
+      subtitle: "South Asian Run Club",
+      desc: "Community running sessions, member engagement and group coordination with South Asian Run Club.",
+      caption: "South Asian Run Club",
+      tag: "RUNNING",
+      badge: "SARC",
+      comicSound: "RUN!",
       creaseClass: "paper-crease-v2",
       icon: Activity,
       accentColor: "#0284c7",
       visualGraphic: (
-        <div className="relative w-full h-36 bg-gradient-to-br from-[#e0f2fe] via-[#f0f9ff] to-[#bae6fd] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-sky-300/80 shadow-inner">
-          <div className="flex justify-between items-start">
-            <span className="px-1.5 py-0.5 rounded bg-sky-700 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">
-              MATCH POINT
-            </span>
-            <span className="font-mono text-[10px] text-sky-900 font-bold">21 - 18</span>
-          </div>
-          {/* Badminton Court Lines & Shuttlecock Vector */}
-          <div className="relative my-auto flex items-center justify-center">
-            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="drop-shadow-sm">
-              <ellipse cx="36" cy="36" rx="28" ry="18" stroke="#0284c7" strokeWidth="2" strokeDasharray="3 3" />
-              <path d="M22 46L50 26" stroke="#0369a1" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="50" cy="26" r="5" fill="#0284c7" />
-              <path d="M46 22L54 30" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M18 50L26 42" stroke="#0284c7" strokeWidth="3" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-sky-800 font-semibold">
-            <span>RACKET: YONEX</span>
-            <span>WEEKLY LEAGUE</span>
-          </div>
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/polaroids/running-south-asian-run-club.jpg" alt="Abdullah running with two others in a park with South Asian Run Club" className="w-full h-full object-cover" />
         </div>
       ),
     },
     {
-      id: "roadtrips",
-      title: "Roadtrips",
-      subtitle: "Open Roads & Detours",
-      desc: "Scenic coastal routes, spontaneous midnight drives, and curated playlists.",
-      caption: "Highway 1 Pitstop • 420 Miles",
+      id: "pen-y-fan",
+      title: "Pen y Fan",
+      subtitle: "886m Summit",
+      desc: "At the summit marker on Pen y Fan, 886 metres.",
+      caption: "Pen y Fan, 886m",
       tag: "EXPLORATION",
-      badge: "COASTAL ROUTE",
-      comicSound: "🚗 VROOM!",
+      badge: "886M",
+      comicSound: "SUMMIT!",
       creaseClass: "paper-crease-v5",
       icon: Compass,
       accentColor: "#d97706",
       visualGraphic: (
-        <div className="relative w-full h-36 bg-gradient-to-br from-[#fef3c7] via-[#fffbeb] to-[#fde68a] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-amber-300/80 shadow-inner">
-          <div className="flex justify-between items-start">
-            <span className="px-1.5 py-0.5 rounded bg-amber-800 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">
-              ROAD TRIP
-            </span>
-            <span className="font-mono text-[10px] text-amber-950 font-bold">420 MI</span>
-          </div>
-          {/* Roadtrip Highway Silhouette */}
-          <div className="relative my-auto flex items-center justify-center">
-            <svg width="84" height="60" viewBox="0 0 84 60" fill="none" className="drop-shadow-sm">
-              <path d="M6 46C20 28 35 24 50 36C65 48 76 34 82 20" stroke="#d97706" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="68" cy="18" r="8" fill="#f59e0b" opacity="0.6" />
-              <path d="M28 54L38 42L48 54" fill="#b45309" opacity="0.4" />
-              <path d="M46 54L56 38L66 54" fill="#b45309" opacity="0.5" />
-            </svg>
-          </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-amber-900 font-semibold">
-            <span>PITSTOP: COAST</span>
-            <span>PLAYLIST ON LOOP</span>
-          </div>
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/polaroids/pen-y-fan-summit.jpg" alt="Abdullah at the Pen y Fan 886m summit marker" className="w-full h-full object-cover" />
         </div>
       ),
     },
     {
-      id: "gaming",
-      title: "Gaming",
-      subtitle: "Strategy & Open Worlds",
-      desc: "Tactical decision making, immersive lore, and custom tactile mechanical builds.",
-      caption: "Ranked Strategy • 144Hz Setup",
-      tag: "TACTICS",
-      badge: "LEVEL 99",
-      comicSound: "🎮 GG WP!",
+      id: "new-york-delorean",
+      title: "New York",
+      subtitle: "DeLorean, Times Square",
+      desc: "In a DeLorean in Times Square, New York, in a Back to the Future t-shirt.",
+      caption: "Times Square, New York",
+      tag: "TRAVEL",
+      badge: "NYC",
+      comicSound: "88 MPH!",
       creaseClass: "paper-crease-v3",
-      icon: Gamepad2,
+      icon: Compass,
       accentColor: "#4f46e5",
       visualGraphic: (
-        <div className="relative w-full h-36 bg-gradient-to-br from-[#e0e7ff] via-[#eef2ff] to-[#c7d2fe] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-indigo-300/80 shadow-inner">
-          <div className="flex justify-between items-start">
-            <span className="px-1.5 py-0.5 rounded bg-indigo-700 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">
-              RANKED
-            </span>
-            <span className="font-mono text-[10px] text-indigo-950 font-bold">144 FPS</span>
-          </div>
-          {/* Gamepad / Tactile Visual */}
-          <div className="relative my-auto flex items-center justify-center">
-            <svg width="74" height="60" viewBox="0 0 74 60" fill="none" className="drop-shadow-sm">
-              <rect x="8" y="14" width="58" height="34" rx="17" fill="#4f46e5" opacity="0.15" stroke="#4f46e5" strokeWidth="2" />
-              <circle cx="24" cy="31" r="5" fill="#4338ca" />
-              <circle cx="50" cy="27" r="3" fill="#6366f1" />
-              <circle cx="56" cy="35" r="3" fill="#6366f1" />
-              <path d="M21 31H27M24 28V34" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-indigo-900 font-semibold">
-            <span>CUSTOM BUILD</span>
-            <span>TACTILE SWITCHES</span>
-          </div>
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/polaroids/new-york-delorean.jpg" alt="Abdullah sitting in a DeLorean in Times Square, New York" className="w-full h-full object-cover" />
         </div>
       ),
     },
     {
       id: "creative-code",
       title: "Creative Tech",
-      subtitle: "Canvas, Shaders & 3D",
+      subtitle: "Coding & Building",
       desc: "Building tactile web interactions, physics animations, and fluid responsive UI.",
-      caption: "Creative Labs • 0 Errors",
+      caption: "Creative Labs",
       tag: "CRAFT",
       badge: "PASSION",
-      comicSound: "⚡ BUILD!",
+      comicSound: "BUILD!",
       creaseClass: "paper-crease-v1",
       icon: Code2,
       accentColor: "#059669",
       visualGraphic: (
-        <div className="relative w-full h-36 bg-gradient-to-br from-[#d1fae5] via-[#ecfdf5] to-[#a7f3d0] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-emerald-300/80 shadow-inner">
+        <div className="relative w-full h-56 bg-gradient-to-br from-[#d1fae5] via-[#ecfdf5] to-[#a7f3d0] rounded-xs overflow-hidden flex flex-col justify-between p-3 border border-emerald-300/80 shadow-inner">
           <div className="flex justify-between items-start">
-            <span className="px-1.5 py-0.5 rounded bg-emerald-800 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">
-              EXPERIMENT
-            </span>
-            <span className="font-mono text-[10px] text-emerald-950 font-bold">0 LINT ERR</span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-800 text-white font-mono text-[9px] font-bold tracking-wider shadow-xs">EXPERIMENT</span>
           </div>
-          {/* Creative Code Nodes */}
           <div className="relative my-auto flex items-center justify-center">
             <svg width="74" height="60" viewBox="0 0 74 60" fill="none" className="drop-shadow-sm">
               <polygon points="37,8 65,22 65,46 37,56 9,46 9,22" stroke="#059669" strokeWidth="2" strokeDasharray="3 3" fill="none" />
               <circle cx="37" cy="32" r="8" fill="#10b981" opacity="0.3" stroke="#059669" strokeWidth="1.5" />
-              <circle cx="37" cy="8" r="3" fill="#047857" />
-              <circle cx="65" cy="22" r="3" fill="#047857" />
-              <circle cx="9" cy="22" r="3" fill="#047857" />
+              <circle cx="37" cy="8" r="3" fill="#047857" /><circle cx="65" cy="22" r="3" fill="#047857" /><circle cx="9" cy="22" r="3" fill="#047857" />
             </svg>
           </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-emerald-900 font-semibold">
-            <span>REACT 19 • FRAMER</span>
-            <span>NEXT.JS TURBO</span>
-          </div>
+          <div className="flex justify-between items-center text-[9px] font-mono text-emerald-900 font-semibold"><span>REACT • NEXT.JS</span><span>CODING</span></div>
         </div>
       ),
-    },
+    }
   ];
 
   const nextPolaroid = () => {
@@ -217,10 +162,79 @@ export default function About() {
   };
 
   const watchlist = [
-    { title: "Game of Thrones", note: "Epic worldbuilding & strategy", tag: "TV-MA", doodle: "⚔️ GOAT LORE", doodleColor: "text-amber-600 bg-amber-100" },
-    { title: "Mr. Robot", note: "Cybersecurity & terminal realism", tag: "TV-MA", doodle: "👨‍💻 FSOCIETY", doodleColor: "text-emerald-700 bg-emerald-100" },
-    { title: "Solo Leveling", note: "Peak progression & hype", tag: "ANIME", doodle: "🗡️ ARISE!!", doodleColor: "text-purple-700 bg-purple-100" },
+    {
+      title: "Game of Thrones",
+      shortTitle: "GAME\nOF\nTHRONES",
+      note: "Epic worldbuilding & strategy",
+      year: 2011,
+      genre: "Drama",
+      rating: "9.2",
+      runtime: "57m",
+      posterClass: "from-[#2a1a08] via-[#57401a] to-[#0d0a06]",
+      accentClass: "bg-amber-500/40",
+      titleClass: "font-serif tracking-[0.18em] text-amber-100",
+      tag: "TV-MA",
+    },
+    {
+      title: "Mr. Robot",
+      shortTitle: "mr.\nrobot_",
+      note: "Cybersecurity & terminal realism",
+      year: 2015,
+      genre: "Thriller",
+      rating: "8.5",
+      runtime: "49m",
+      posterClass: "from-[#02120c] via-[#063d2a] to-[#010604]",
+      accentClass: "bg-emerald-500/40",
+      titleClass: "font-mono lowercase tracking-tight text-emerald-300",
+      tag: "TV-MA",
+    },
+    {
+      title: "Solo Leveling",
+      shortTitle: "SOLO\nLEVELING",
+      note: "Peak progression & hype",
+      year: 2024,
+      genre: "Anime",
+      rating: "8.3",
+      runtime: "24m",
+      posterClass: "from-[#160a33] via-[#4c1d95] to-[#070313]",
+      accentClass: "bg-violet-500/40",
+      titleClass: "font-black italic tracking-wide text-violet-100",
+      tag: "ANIME",
+    },
   ];
+
+  const watchTabs = ["Trending", "New releases", "Top rated"];
+  const activeShow = watchlist[watchIndex];
+  const prevShowIndex = (watchIndex - 1 + watchlist.length) % watchlist.length;
+  const nextShowIndex = (watchIndex + 1) % watchlist.length;
+  const forYouOrder =
+    watchTab === "New releases"
+      ? [...watchlist].sort((a, b) => b.year - a.year)
+      : watchTab === "Top rated"
+        ? [...watchlist].sort((a, b) => Number(b.rating) - Number(a.rating))
+        : watchlist;
+
+  const selectWatchTab = (tab: string) => {
+    setWatchTab(tab);
+    if (tab === "New releases") setWatchIndex(2);
+    else setWatchIndex(0);
+  };
+
+  const renderPoster = (show: (typeof watchlist)[number], textSize: string) => (
+    <div className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${show.posterClass} p-3`}>
+      <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/15 blur-xl" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
+      <span className="relative self-start rounded-full bg-black/45 px-1.5 py-0.5 text-[8px] font-bold tracking-widest text-white/90">
+        {show.tag}
+      </span>
+      <span className={`relative whitespace-pre-line leading-[1.05] ${textSize} ${show.titleClass}`}>
+        {show.shortTitle}
+      </span>
+      <span className="relative text-[8px] font-mono uppercase tracking-[0.2em] text-white/60">
+        {show.year} · {show.genre}
+      </span>
+    </div>
+  );
 
   return (
     <section id="about" className="py-24 relative overflow-hidden select-none">
@@ -257,7 +271,7 @@ export default function About() {
             </h2>
 
             <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-zinc-400 font-mono flex items-center gap-2">
-              <span>A curated collage of passions, snapshots &amp; quirks.</span>
+              <span>A curated collage of interests, snapshots and stories.</span>
 
             </p>
           </div>
@@ -600,69 +614,168 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* 4. WATCHLIST (Warm Paper Cinema Ticket with Sharpie Badges) */}
+            {/* 4. WATCHLIST (dark movie-streaming app card) */}
             <motion.div
-              drag
-              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
-              dragElastic={0.15}
-              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: -1.5 }}
-              className="relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] p-5 cursor-grab text-slate-800"
+              className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#050708] text-white shadow-[0_20px_45px_-12px_rgba(0,0,0,0.65)]"
             >
-              {/* Ticket Perforations at sides */}
-              <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#eef2f6] dark:bg-[#05070c] border border-slate-300 dark:border-zinc-800" />
-              <div className="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#eef2f6] dark:bg-[#05070c] border border-slate-300 dark:border-zinc-800" />
+              {/* Blurred tint from the active poster */}
+              <div className={`pointer-events-none absolute -top-16 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full blur-3xl transition-colors duration-500 ${activeShow.accentClass}`} />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/50" />
 
-              <div className="flex items-center justify-between border-b border-dashed border-[#ded4bd] pb-3 mb-3.5">
-                <div className="flex items-center gap-2">
-                  <Tv className="w-4 h-4 text-[#0072b1]" />
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-900">
-                    WATCHLIST • ADMIT ONE
-                  </h3>
-                </div>
-                <span className="font-[family-name:var(--font-marker)] text-xs text-rose-600 px-2 py-0.5 rounded bg-rose-100 border border-rose-300 rotate-[4deg]">
-                  MUST WATCH!
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                {watchlist.map((show, i) => (
-                  <div
-                    key={show.title}
-                    className="flex items-center justify-between bg-[#ece3d3]/80 p-2.5 rounded-xs border border-[#ded4bd]"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono font-bold text-[#0072b1]">
-                        0{i + 1}
-                      </span>
-                      <div className="text-xs font-bold text-slate-900">
-                        {show.title}
-                      </div>
-                    </div>
-
-                    {/* Colorful Sharpie Marker Tag */}
-                    <span className={`font-[family-name:var(--font-marker)] text-[10px] px-2 py-0.5 rounded-xs border border-black/10 rotate-[-1deg] ${show.doodleColor}`}>
-                      {show.doodle}
-                    </span>
+              <div className="relative px-5 pb-4 pt-5">
+                {/* Header */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">Watchlist</p>
+                    <h3 className="text-lg font-extrabold tracking-tight">Must watch</h3>
                   </div>
-                ))}
-              </div>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/10">
+                    <Search className="h-4 w-4 text-white/85" />
+                  </span>
+                </div>
 
-              {/* Barcode Footer */}
-              <div className="mt-3.5 pt-2 border-t border-[#ded4bd] flex items-center justify-between">
-                <div className="h-4 flex items-center gap-[2px] opacity-60">
-                  {[2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 3, 2].map((w, i) => (
-                    <div
-                      key={i}
-                      className="bg-slate-900 h-full"
-                      style={{ width: `${w * 1.5}px` }}
-                    />
+                {/* Category tabs */}
+                <div className="mt-4 flex gap-1.5" role="tablist" aria-label="Watchlist categories">
+                  {watchTabs.map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={watchTab === tab}
+                      onClick={() => selectWatchTab(tab)}
+                      className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
+                        watchTab === tab
+                          ? "bg-white text-black"
+                          : "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
+                      }`}
+                    >
+                      {tab}
+                    </button>
                   ))}
                 </div>
-                <span className="text-[9px] font-mono font-bold text-slate-600">
-                  PASS #2026-DEV
-                </span>
+
+                {/* Fanned poster carousel */}
+                <div className="relative mt-5 flex items-center justify-center" style={{ perspective: "800px" }}>
+                  <button
+                    type="button"
+                    onClick={() => setWatchIndex(prevShowIndex)}
+                    aria-label={`Show ${watchlist[prevShowIndex].title}`}
+                    className="absolute left-0 z-0 aspect-[2/3] w-24 cursor-pointer overflow-hidden rounded-2xl opacity-55 saturate-50 ring-1 ring-white/15 transition hover:opacity-80 sm:w-28"
+                    style={{ transform: "rotate(-9deg) translateX(18%) scale(0.88)" }}
+                  >
+                    {renderPoster(watchlist[prevShowIndex], "text-[13px]")}
+                  </button>
+
+                  <AnimatePresence mode="wait">
+                    <motion.button
+                      key={activeShow.title}
+                      type="button"
+                      onClick={() => setWatchIndex(nextShowIndex)}
+                      aria-label={`${activeShow.title}, tap for next`}
+                      initial={{ opacity: 0, scale: 0.94, rotateY: 12 }}
+                      animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                      exit={{ opacity: 0, scale: 0.94, rotateY: -12 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      className="relative z-10 aspect-[2/3] w-36 cursor-pointer overflow-hidden rounded-2xl shadow-[0_24px_45px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/25 sm:w-40"
+                    >
+                      {renderPoster(activeShow, "text-[22px]")}
+                      <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-black shadow-lg">
+                        <Play className="ml-0.5 h-4 w-4 fill-black" />
+                      </span>
+                    </motion.button>
+                  </AnimatePresence>
+
+                  <button
+                    type="button"
+                    onClick={() => setWatchIndex(nextShowIndex)}
+                    aria-label={`Show ${watchlist[nextShowIndex].title}`}
+                    className="absolute right-0 z-0 aspect-[2/3] w-24 cursor-pointer overflow-hidden rounded-2xl opacity-55 saturate-50 ring-1 ring-white/15 transition hover:opacity-80 sm:w-28"
+                    style={{ transform: "rotate(9deg) translateX(-18%) scale(0.88)" }}
+                  >
+                    {renderPoster(watchlist[nextShowIndex], "text-[13px]")}
+                  </button>
+                </div>
+
+                {/* Active title + metadata pills */}
+                <div className="mt-5 text-center">
+                  <p className="text-[11px] font-mono tracking-[0.25em] text-white/45">{activeShow.year}</p>
+                  <h4 className="mt-1 text-xl font-extrabold tracking-tight">{activeShow.title}</h4>
+                  <p className="mt-1 text-xs text-white/55">{activeShow.note}</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-semibold">
+                    <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/85 ring-1 ring-white/10">{activeShow.genre}</span>
+                    <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/85 ring-1 ring-white/10">
+                      <Clock className="h-3 w-3" /> {activeShow.runtime}
+                    </span>
+                    <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-black">
+                      <Star className="h-3 w-3 fill-black" /> {activeShow.rating}
+                    </span>
+                  </div>
+
+                  {/* Dots */}
+                  <div className="mt-4 flex items-center justify-center gap-1.5">
+                    {watchlist.map((show, i) => (
+                      <button
+                        key={show.title}
+                        type="button"
+                        onClick={() => setWatchIndex(i)}
+                        aria-label={`Show ${show.title}`}
+                        className={`h-1.5 cursor-pointer rounded-full transition-all ${watchIndex === i ? "w-6 bg-white" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* For you row */}
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="flex items-center justify-between">
+                    <h5 className="text-sm font-extrabold tracking-tight">For you</h5>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">{watchTab}</span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-3">
+                    {forYouOrder.map((show) => {
+                      const i = watchlist.indexOf(show);
+                      return (
+                        <button
+                          key={show.title}
+                          type="button"
+                          onClick={() => setWatchIndex(i)}
+                          className="group cursor-pointer text-left"
+                          aria-label={`Show ${show.title}`}
+                        >
+                          <span className={`block aspect-[2/3] overflow-hidden rounded-xl ring-1 transition group-hover:ring-white/50 ${watchIndex === i ? "ring-white/70" : "ring-white/15"}`}>
+                            {renderPoster(show, "text-[11px]")}
+                          </span>
+                          <span className="mt-1.5 block truncate text-[11px] font-bold leading-tight text-white/90">{show.title}</span>
+                          <span className="mt-0.5 flex items-center gap-1 text-[10px] text-white/50">
+                            <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
+                            {show.rating} · {show.year}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Bottom nav */}
+                <div className="mt-5 flex items-center justify-between rounded-full bg-white/[0.07] px-5 py-2.5 ring-1 ring-white/10">
+                  {[
+                    { icon: Home, label: "Home", active: false },
+                    { icon: Search, label: "Search", active: false },
+                    { icon: Play, label: "Watch", active: true },
+                    { icon: Bookmark, label: "Saved", active: false },
+                    { icon: User, label: "Profile", active: false },
+                  ].map(({ icon: Icon, label, active }) => (
+                    <span
+                      key={label}
+                      title={label}
+                      className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? "bg-white text-black" : "text-white/55"}`}
+                    >
+                      <Icon className={`h-4 w-4 ${active ? "fill-black" : ""}`} />
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
