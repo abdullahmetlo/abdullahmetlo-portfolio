@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import LinkedInCard from "./LinkedInCard";
 import { portfolioData } from "../data/portfolioData";
+import { isCoarseOrSmall, whenIdle } from "../lib/defer";
 
 const GLYPHS = "!@#$%^&*<>[]{}|;:,.<>/?~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
@@ -18,7 +19,13 @@ const GLYPHS = "!@#$%^&*<>[]{}|;:,.<>/?~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcd
 function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
   const [displayText, setDisplayText] = useState("");
 
+  const [started, setStarted] = useState(false);
   useEffect(() => {
+    if (!isCoarseOrSmall()) { setStarted(true); return; }
+    return whenIdle(() => setStarted(true));
+  }, []);
+  useEffect(() => {
+    if (!started) return;
     let iteration = 0;
     const maxIterations = 2;
     const speed = 18;
@@ -48,7 +55,7 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
     }, speed);
 
     return () => clearInterval(interval);
-  }, [text]);
+  }, [text, started]);
 
   return <span>{displayText || text}</span>;
 }
@@ -66,8 +73,14 @@ function InfiniteTypewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    if (!isCoarseOrSmall()) { setStarted(true); return; }
+    return whenIdle(() => setStarted(true));
+  }, []);
 
   useEffect(() => {
+    if (!started) return;
     const fullText = ROTATING_PHRASES[phraseIndex];
 
     let timeout: NodeJS.Timeout;
@@ -98,7 +111,7 @@ function InfiniteTypewriter() {
     }
 
     return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, phraseIndex]);
+  }, [currentText, isDeleting, phraseIndex, started]);
 
   return (
     <div className="flex flex-col mb-7 text-left select-none">
@@ -128,7 +141,7 @@ export default function Hero() {
     <section id="home" className="relative min-h-[94vh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden">
       {/* Ambient background light glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-[#0072b1]/15 blur-[140px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute -top-12 -left-20 w-96 h-96 bg-[#0072b1]/15 blur-[120px] rounded-full -z-10 pointer-events-none" />
+      <div className="hidden sm:block absolute -top-12 -left-20 w-96 h-96 bg-[#0072b1]/15 blur-[120px] rounded-full -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">

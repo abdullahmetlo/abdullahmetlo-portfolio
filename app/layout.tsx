@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Permanent_Marker, Caveat } from "next/font/google";
+import { Geist, Geist_Mono, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: true,
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const permanentMarker = Permanent_Marker({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-marker",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
+  preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -64,8 +64,26 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} ${caveat.variable} scroll-smooth antialiased dark`}
+      className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} scroll-smooth antialiased dark`}
     >
+      <head>
+        {/* Phone gets the small WebP hero; desktop preloads the original JPG unchanged */}
+        <link
+          rel="preload"
+          as="image"
+          media="(max-width: 767px)"
+          imageSrcSet="/profile-320.webp 320w, /profile-480.webp 480w"
+          imageSizes="160px"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          media="(min-width: 768px)"
+          href="/profile.jpg"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen bg-[#f8fafc] dark:bg-[#05070c] text-slate-900 dark:text-zinc-100 flex flex-col font-sans selection:bg-[#0072b1] selection:text-white transition-colors duration-300">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

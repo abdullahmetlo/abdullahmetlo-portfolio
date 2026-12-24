@@ -189,7 +189,7 @@ export default function Skills() {
     {
       name: "Linux",
       category: "DevOps & Tools",
-      iconSrc: "/icons/tech/linux.svg",
+      iconSrc: "/icons/tech/linux.png",
     },
     {
       name: "VS Code",

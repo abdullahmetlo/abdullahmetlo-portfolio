@@ -138,11 +138,21 @@ export default function LinkedInCard() {
                   title="Click to enlarge profile photo"
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-zinc-900 border-2 border-white dark:border-zinc-950 flex items-center justify-center relative">
-                    <img
-                      src="/profile.jpg"
-                      alt={profile.name}
-                      className="w-full h-full object-cover object-[100%_53%] scale-350 origin-[47%] transition-transform duration-300 group-hover/avatar:scale-160"
-                    />
+                    <picture className="block w-full h-full">
+                      <source
+                        media="(max-width: 767px)"
+                        type="image/webp"
+                        srcSet="/profile-320.webp 320w, /profile-480.webp 480w"
+                        sizes="160px"
+                      />
+                      <img
+                        src="/profile.jpg"
+                        alt={profile.name}
+                        width={640}
+                        height={853}
+                        decoding="async" className="w-full h-full object-cover object-[100%_53%] scale-350 origin-[47%] transition-transform duration-300 group-hover/avatar:scale-160"
+                      />
+                    </picture>
 
                     {/* Hover Overlay with Maximize Icon */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-200 flex items-center justify-center backdrop-blur-[1px]">
@@ -333,7 +343,7 @@ export default function LinkedInCard() {
                 <img
                   src="/profile.jpg"
                   alt={profile.name}
-                  className="w-full h-full object-cover object-[50%_25%] scale-140 origin-center transition-transform duration-300 group-hover/avatar:scale-190"
+                  loading="lazy" decoding="async" className="w-full h-full object-cover object-[50%_25%] scale-140 origin-center transition-transform duration-300 group-hover/avatar:scale-190"
                 />
               </div>
 

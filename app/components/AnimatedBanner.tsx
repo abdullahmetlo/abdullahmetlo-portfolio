@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, GraduationCap, Database, Code2, Cpu } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { isCoarseOrSmall, whenIdle } from "../lib/defer";
 
 export default function AnimatedBanner() {
   const { profile } = portfolioData;
@@ -46,10 +47,23 @@ export default function AnimatedBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, 3200);
-
+    const tick = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
+    // Phone/coarse: start after idle, pause in background tab. Desktop unchanged.
+    if (isCoarseOrSmall()) {
+      let timer: ReturnType<typeof setInterval> | null = null;
+      const sync = () => {
+        if (!document.hidden && timer === null) timer = setInterval(tick, 3200);
+        if (document.hidden && timer !== null) { clearInterval(timer); timer = null; }
+      };
+      const cancelIdle = whenIdle(sync);
+      document.addEventListener("visibilitychange", sync);
+      return () => {
+        cancelIdle();
+        document.removeEventListener("visibilitychange", sync);
+        if (timer !== null) clearInterval(timer);
+      };
+    }
+    const timer = setInterval(tick, 3200);
     return () => clearInterval(timer);
   }, [slides.length]);
 

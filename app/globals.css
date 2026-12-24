@@ -425,3 +425,71 @@ body {
     transition: none;
   }
 }
+
+/* Phone-only instant pass (max-width 767px; desktop untouched):
+   - no canvas paint, glass blur capped at 6px with a more opaque nav so
+     the look survives, decorative glow blurs capped at 36px
+   - below-fold sections use content-visibility so the phone skips
+     layout/paint/animation work for them until they near the viewport
+   - infinite decorative animations paused */
+@media (max-width: 767px) {
+  .interactive-bg {
+    display: none;
+  }
+  [class*="backdrop-blur"],
+  .glass-card,
+  .glass-nav,
+  .washi-tape {
+    -webkit-backdrop-filter: blur(6px) saturate(1.25) !important;
+    backdrop-filter: blur(6px) saturate(1.25) !important;
+  }
+  header {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+  .dark header {
+    background-color: rgba(5, 7, 12, 0.85) !important;
+  }
+  .blur-\[80px\],
+  .blur-\[120px\],
+  .blur-\[140px\],
+  .blur-\[150px\],
+  .blur-\[160px\],
+  .blur-\[180px\] {
+    filter: blur(36px);
+  }
+  main > section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+  .animate-pulse-glow,
+  .creepy-eye {
+    animation: none;
+  }
+}
+@media (pointer: coarse) {
+  .interactive-bg {
+    display: none;
+  }
+}
+
+/* Skeleton loading: blue-glass shimmer matching nav/modal treatment */
+.skeleton-shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(0, 114, 177, 0.1) 40%,
+    rgba(56, 189, 248, 0.28) 50%,
+    rgba(0, 114, 177, 0.1) 60%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeletonShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: rgba(0, 114, 177, 0.14);
+  }
+}

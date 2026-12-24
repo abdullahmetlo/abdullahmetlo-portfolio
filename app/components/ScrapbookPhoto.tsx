@@ -79,7 +79,6 @@ export default function ScrapbookPhoto() {
             fill
             sizes="(max-width: 640px) 340px, (max-width: 1024px) 380px, 400px"
             className="object-cover object-[center_32%] filter contrast-[1.04] brightness-[0.98] transition-transform duration-700 group-hover:scale-105"
-            priority
           />
 
           {/* Film Grain / Ambient Warm Light Overlay */}

@@ -171,7 +171,7 @@ export const portfolioData = {
       issuer: "Microsoft & LinkedIn",
       issueDate: "Jul 2024",
       credentialUrl: "https://www.linkedin.com/learning",
-      image: "/certificates/linkedin-generative-ai.png",
+      image: "/certificates/linkedin-generative-ai.jpg",
       description:
         "Specialized coursework in LLM architectures, prompt engineering, agentic workflows, and ethical AI deployment pipelines.",
       skills: ["Generative AI", "LLMs", "Prompt Engineering", "Agentic Systems", "AI Ethics"],
@@ -189,7 +189,7 @@ export const portfolioData = {
       longDescription:
         "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with Stripe payments. Course delivery, learner access control and launch readiness, with no revenue or enrolment claims.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
-      image: "/projects/eredi-preview.png",
+      image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy",
       featured: true,
       metrics: "Sole Technical Builder, Three-Person Team",
@@ -203,7 +203,7 @@ export const portfolioData = {
         "University final year project: an adaptive AI learning platform that gauges student cognitive load through real-time diagnostic testing and dynamically adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
       longDescription:
         "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to modulate problem difficulty in real-time. Built with interactive math diagnostics, personalized student feedback, comprehensive parent monitoring metrics, and reward badge gamification systems to boost learning retention.",
-      image: "/projects/tutorai-preview.png",
+      image: "/projects/tutorai-preview.webp",
       tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
       githubUrl: "https://github.com/abdullahmetlo/TutorAi",
       featured: true,
@@ -234,7 +234,7 @@ export const portfolioData = {
       longDescription:
         "Built with PHP Laravel, MySQL database schemas, and blade templating. Implemented relational data models for following and follower networks, media post feeds, interactions, secure user authentication, and responsive UI layouts.",
       tags: ["PHP", "Laravel", "MySQL", "MVC Architecture", "Linux", "REST APIs", "Social Platform"],
-      image: "/projects/elara-preview.png",
+      image: "/projects/elara-preview.webp",
       githubUrl: "https://github.com/abdullahmetlo/cs-348-web-apps",
       featured: true,
       metrics: "Full MVC Architecture on Linux & MySQL",
@@ -248,7 +248,7 @@ export const portfolioData = {
         "Modern, high-performance portfolio and interactive CV built with Next.js 15, TypeScript, and Tailwind CSS. Features LinkedIn-style interactive experience, dynamic project categorisation, certification badges, and custom dark and light theme switching.",
       longDescription:
         "Designed with an accessible, mobile-first design system utilising Tailwind CSS, Lucide icons, glassmorphism aesthetics, dynamic filtering, and interactive modals to effectively communicate data, operations and systems achievements.",
-      image: "/projects/portfolio-preview.png",
+      image: "/projects/portfolio-preview.webp",
       tags: ["Next.js 15", "TypeScript", "Tailwind CSS", "React", "Lucide Icons", "Responsive UI"],
       githubUrl: "https://github.com/abdullahmetlo/abdullahmetlo-portfolio",
       featured: true,

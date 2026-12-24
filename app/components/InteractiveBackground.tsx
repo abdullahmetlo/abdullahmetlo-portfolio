@@ -6,6 +6,15 @@ export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    // Phones have no mouse to repel stars, so the full-screen canvas
+    // rAF loop is pure battery/GPU cost there. Desktop pointers only.
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.innerWidth < 768
+    ) {
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -25,7 +34,7 @@ export default function InteractiveBackground() {
     };
 
     // Increased star particle density
-    const starCount = Math.min(Math.floor((width * height) / 4000), 260);
+    const starCount = Math.min(Math.floor((width * height) / 6000), 170);
     const stars: Array<{
       x: number;
       y: number;
@@ -206,9 +215,15 @@ export default function InteractiveBackground() {
       animationFrameId = requestAnimationFrame(render);
     };
 
+    const handleVisibility = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden) render();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
     render();
 
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
@@ -219,7 +234,7 @@ export default function InteractiveBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-90"
+      className="interactive-bg fixed inset-0 pointer-events-none z-0 opacity-90"
     />
   );
 }

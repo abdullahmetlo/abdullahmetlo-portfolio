@@ -139,7 +139,7 @@ export default function Projects() {
                       src={project.image}
                       alt={project.title}
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                     />
                     <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-xs font-semibold backdrop-blur-xs">
                       <Maximize2 className="w-4 h-4" />

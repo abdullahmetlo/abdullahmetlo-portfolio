@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import ScrapbookPhoto from "./ScrapbookPhoto";
 import SplitFlap from "./SplitFlap";
+import { isCoarseOrSmall, visibleInterval } from "../lib/defer";
 
 export default function About() {
   // Live dynamic clock and date for the header badge
@@ -60,12 +61,19 @@ export default function About() {
     };
 
     updateDateTime();
+    // Phone/coarse: tick only while About is on screen + tab visible.
+    // Desktop unchanged.
+    if (isCoarseOrSmall()) return visibleInterval("about", 1000, updateDateTime);
     const timer = setInterval(updateDateTime, 1000);
     return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
     if (watchPaused) return;
+    if (isCoarseOrSmall())
+      return visibleInterval("about", 2800, () =>
+        setWatchOffset((prev) => (prev + 1) % 3)
+      );
     const timer = setInterval(() => setWatchOffset((prev) => (prev + 1) % 3), 2800);
     return () => clearInterval(timer);
   }, [watchPaused]);
@@ -85,7 +93,7 @@ export default function About() {
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/running-south-asian-run-club.jpg" alt="Abdullah running with two others in a park with South Asian Run Club" className="w-full h-full object-cover" />
+          <img src="/polaroids/running-south-asian-run-club.jpg" alt="Abdullah running with two others in a park with South Asian Run Club" className="w-full h-full object-cover" loading="lazy" decoding="async" />
         </div>
       ),
     },
@@ -103,7 +111,7 @@ export default function About() {
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/pen-y-fan-summit.jpg" alt="Abdullah at the Pen y Fan 886m summit marker" className="w-full h-full object-cover" />
+          <img src="/polaroids/pen-y-fan-summit.jpg" alt="Abdullah at the Pen y Fan 886m summit marker" className="w-full h-full object-cover" loading="lazy" decoding="async" />
         </div>
       ),
     },
@@ -121,7 +129,7 @@ export default function About() {
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/new-york-delorean.jpg" alt="Abdullah sitting in a DeLorean in Times Square, New York" className="w-full h-full object-cover" />
+          <img src="/polaroids/new-york-delorean.jpg" alt="Abdullah sitting in a DeLorean in Times Square, New York" className="w-full h-full object-cover" loading="lazy" decoding="async" />
         </div>
       ),
     },
@@ -586,7 +594,7 @@ export default function About() {
                   >
                     <div className="aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] shadow-sm">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={show.image} alt={show.alt} className="h-full w-full object-cover" draggable={false} />
+                      <img src={show.image} alt={show.alt} className="h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" />
                     </div>
                     <h4 className="mt-2 text-xs font-bold leading-tight text-slate-900">{show.title}</h4>
                     <p className="mt-1 text-[11px] leading-snug text-slate-700">{show.subtitle}</p>
