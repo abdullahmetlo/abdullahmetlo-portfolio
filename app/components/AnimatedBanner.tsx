@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, GraduationCap, Terminal, Database, Code2, Cpu } from "lucide-react";
+import { Mail, GraduationCap, Database, Code2, Cpu } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export default function AnimatedBanner() {
@@ -19,9 +19,9 @@ export default function AnimatedBanner() {
     },
     {
       title: "Python",
-      subtitle: "Automated Web Scraping & Pipelines",
-      tag: "Python • SQL • BeautifulSoup",
-      icon: Terminal,
+      subtitle: "Adaptive AI Tutor • 20% Better Adaptability in Pilot",
+      tag: "Reinforcement Learning • BART • Django",
+      icon: Cpu,
       gradient: "from-sky-200 via-cyan-100 to-sky-300",
       accent: "#0284c7",
     },
@@ -154,7 +154,7 @@ export default function AnimatedBanner() {
               <span>{current.tag}</span>
             </div>
 
-            {/* Main Title (Rotating: Abdullah Metlo -> Python -> Data Analysis -> Developer) */}
+            {/* Main rotating banner title */}
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-md">
               <span className={`bg-gradient-to-r ${current.gradient} bg-clip-text text-transparent`}>
                 {current.title}

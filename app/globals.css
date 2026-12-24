@@ -407,3 +407,52 @@ body {
     animation: none;
   }
 }
+
+/* CV pop-out modal */
+@keyframes cvModalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cvModalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cv-modal-backdrop {
+  animation: cvModalBackdropIn 0.22s ease-out both;
+}
+
+.cv-modal-panel {
+  animation: cvModalPanelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center bottom;
+}
+
+.cv-modal-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity 0.18s ease-in;
+}
+
+.cv-modal-panel.is-closing {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.18s ease-in, transform 0.18s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-modal-backdrop,
+  .cv-modal-panel {
+    animation: none;
+  }
+
+  .cv-modal-backdrop.is-closing,
+  .cv-modal-panel.is-closing {
+    transition: none;
+  }
+}

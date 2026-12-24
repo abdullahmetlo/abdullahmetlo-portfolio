@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import ViewCvButton from "./ViewCvButton";
 
 const ASCII_RAMP = "........:::=+xX#0369";
 
@@ -110,6 +111,8 @@ export default function Footer() {
             >
               Email
             </a>
+            <span className="text-slate-300 dark:text-zinc-700">•</span>
+            <ViewCvButton className="inline-flex items-center gap-1.5 rounded-full border border-[#0072b1]/35 bg-white/70 px-3 py-1.5 font-semibold text-[#0072b1] shadow-sm transition-all hover:border-[#0072b1] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 dark:hover:bg-white/10" />
           </div>
 
           {/* Copyright & Back to Top */}
@@ -131,7 +134,7 @@ export default function Footer() {
           <div
             ref={animatedRef}
             onPointerMove={handlePointerMove}
-            className="animated-footer relative mt-12 h-[320px] overflow-hidden rounded-t-[2rem] border border-b-0 border-sky-300/50 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.28),transparent_55%),linear-gradient(180deg,rgba(224,242,254,0.9),rgba(186,230,253,0.55)_55%,rgba(0,114,177,0.18))] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-sky-500/20 dark:bg-[radial-gradient(circle_at_50%_0%,rgba(2,132,199,0.38),transparent_58%),linear-gradient(180deg,rgba(2,20,38,0.96),rgba(3,37,65,0.92)_58%,rgba(0,114,177,0.32))] sm:h-[380px]"
+            className="animated-footer relative mt-12 h-[320px] overflow-hidden rounded-t-[2rem] border border-b-0 border-sky-300/50 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.28),transparent_55%),linear-gradient(180deg,rgba(224,242,254,0.9),rgba(186,230,253,0.55)_55%,rgba(0,114,177,0.18))] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] [container-type:inline-size] dark:border-sky-500/20 dark:bg-[radial-gradient(circle_at_50%_0%,rgba(2,132,199,0.38),transparent_58%),linear-gradient(180deg,rgba(2,20,38,0.96),rgba(3,37,65,0.92)_58%,rgba(0,114,177,0.32))] sm:h-[380px]"
           >
             <div
               aria-hidden="true"
@@ -172,15 +175,18 @@ export default function Footer() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 flex translate-y-[16%] justify-center whitespace-nowrap px-2 text-center font-black uppercase leading-[0.78] tracking-[-0.055em]"
+              className="absolute inset-x-0 bottom-0 box-border flex w-full translate-y-[48%] justify-center whitespace-nowrap px-[2.5%] text-center font-black uppercase leading-[0.78] tracking-[-0.06em]"
               style={{
-                transform: `translate3d(${parallaxX * 6}px, 16%, 0)`,
+                // No horizontal parallax: shifting sideways would clip the
+                // first/last letters. 48% keeps roughly the top half of
+                // the name visible above the panel's bottom edge.
+                transform: "translate3d(0, 48%, 0)",
               }}
             >
               {heading.split("").map((letter, index) => (
                 <span
                   key={`${letter}-${index}`}
-                  className={`animated-footer-letter bg-gradient-to-b from-sky-400 via-[#0072b1] to-indigo-700 bg-clip-text text-[clamp(3.4rem,11.5vw,10.5rem)] text-transparent drop-shadow-[0_10px_24px_rgba(0,114,177,0.22)] dark:from-sky-200 dark:via-sky-500 dark:to-blue-800 ${
+                  className={`animated-footer-letter bg-gradient-to-b from-sky-400 via-[#0072b1] to-indigo-700 bg-clip-text text-[clamp(1.75rem,10cqw,7.75rem)] text-transparent drop-shadow-[0_10px_24px_rgba(0,114,177,0.22)] dark:from-sky-200 dark:via-sky-500 dark:to-blue-800 ${
                     revealed ? "is-revealed" : ""
                   }`}
                   style={{ animationDelay: `${index * 45}ms` }}

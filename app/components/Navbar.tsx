@@ -6,6 +6,7 @@ import { portfolioData } from "../data/portfolioData";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import CreepyGetInTouchButton from "./CreepyGetInTouchButton";
+import ViewCvButton from "./ViewCvButton";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -135,6 +136,7 @@ export default function Navbar() {
             >
               <Linkedin className="w-4 h-4" />
             </a>
+            <ViewCvButton className="inline-flex items-center gap-1.5 rounded-full border border-[#0072b1]/40 bg-white/55 px-3.5 py-2 text-xs font-semibold text-[#0072b1] shadow-sm backdrop-blur-xl transition-all hover:border-[#0072b1] hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 dark:hover:bg-white/10" />
             <CreepyGetInTouchButton />
           </div>
 
@@ -187,14 +189,20 @@ export default function Navbar() {
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>
-              <a
-                href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="inline-flex items-center gap-1.5 bg-[#0072b1] text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm"
-              >
-                <span>Contact</span>
-                <Mail className="w-3.5 h-3.5" />
-              </a>
+              <div className="flex items-center gap-2">
+                <ViewCvButton
+                  onOpen={() => setIsOpen(false)}
+                  className="inline-flex items-center gap-1.5 border border-[#0072b1]/40 bg-white/70 text-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
+                />
+                <a
+                  href="#contact"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex items-center gap-1.5 bg-[#0072b1] text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm"
+                >
+                  <span>Contact</span>
+                  <Mail className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </nav>
         </div>
