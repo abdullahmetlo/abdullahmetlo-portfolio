@@ -6,6 +6,7 @@ import {
   Check,
   Download,
   FileText,
+  Maximize2,
   Printer,
   Share2,
   X,
@@ -170,6 +171,16 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                   title="Abdullah Metlo CV preview"
                   className="h-full w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800"
                 />
+                <a
+                  href={CV_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/55 text-slate-600 shadow-[0_10px_24px_rgba(2,32,54,0.18),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl transition-all hover:border-[#0072b1]/50 hover:bg-white/85 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-white/10 dark:bg-zinc-950/50 dark:text-zinc-300 dark:hover:text-sky-300 sm:right-6 sm:top-6"
+                  aria-label="View CV fullscreen"
+                  title="View CV fullscreen"
+                >
+                  <Maximize2 className="h-5 w-5" aria-hidden="true" />
+                </a>
               </div>
 
               <footer className="border-t border-white/50 bg-white/45 backdrop-blur-xl backdrop-saturate-150 px-3 py-3 dark:border-white/10 dark:bg-white/5 sm:px-6 sm:py-4">
