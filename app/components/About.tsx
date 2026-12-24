@@ -3,12 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Home,
-  Search,
-  Play,
-  Bookmark,
-  User,
-  Star,
   Check,
   X,
   Compass,
@@ -32,9 +26,9 @@ export default function About() {
 
   // Polaroid Carousel state
   const [polaroidIndex, setPolaroidIndex] = useState(0);
-  // Watchlist streaming-card state
-  const [watchIndex, setWatchIndex] = useState(0);
-  const [watchTab, setWatchTab] = useState("Trending");
+  // Watchlist auto-shuffle state
+  const [watchOffset, setWatchOffset] = useState(0);
+  const [watchPaused, setWatchPaused] = useState(false);
   const [direction, setDirection] = useState(0);
 
   useEffect(() => {
@@ -62,6 +56,12 @@ export default function About() {
     const timer = setInterval(updateDateTime, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (watchPaused) return;
+    const timer = setInterval(() => setWatchOffset((prev) => (prev + 1) % 3), 2800);
+    return () => clearInterval(timer);
+  }, [watchPaused]);
 
   const polaroids = [
     {
@@ -164,77 +164,24 @@ export default function About() {
   const watchlist = [
     {
       title: "Game of Thrones",
-      shortTitle: "GAME\nOF\nTHRONES",
-      note: "Epic worldbuilding & strategy",
-      year: 2011,
-      genre: "Drama",
-      rating: "9.2",
-      runtime: "57m",
-      posterClass: "from-[#2a1a08] via-[#57401a] to-[#0d0a06]",
-      accentClass: "bg-amber-500/40",
-      titleClass: "font-serif tracking-[0.18em] text-amber-100",
-      tag: "TV-MA",
+      subtitle: "Still the standard for prestige TV",
+      image: "/watchlist/game-of-thrones.webp",
+      alt: "Game of Thrones poster",
     },
     {
       title: "Mr. Robot",
-      shortTitle: "mr.\nrobot_",
-      note: "Cybersecurity & terminal realism",
-      year: 2015,
-      genre: "Thriller",
-      rating: "8.5",
-      runtime: "49m",
-      posterClass: "from-[#02120c] via-[#063d2a] to-[#010604]",
-      accentClass: "bg-emerald-500/40",
-      titleClass: "font-mono lowercase tracking-tight text-emerald-300",
-      tag: "TV-MA",
+      subtitle: "Closest thing to how hacking actually feels",
+      image: "/watchlist/mr-robot.webp",
+      alt: "Mr. Robot poster",
     },
     {
       title: "Solo Leveling",
-      shortTitle: "SOLO\nLEVELING",
-      note: "Peak progression & hype",
-      year: 2024,
-      genre: "Anime",
-      rating: "8.3",
-      runtime: "24m",
-      posterClass: "from-[#160a33] via-[#4c1d95] to-[#070313]",
-      accentClass: "bg-violet-500/40",
-      titleClass: "font-black italic tracking-wide text-violet-100",
-      tag: "ANIME",
+      subtitle: "The power-up arc done right",
+      image: "/watchlist/solo-leveling.jpg",
+      alt: "Solo Leveling poster",
     },
   ];
-
-  const watchTabs = ["Trending", "New releases", "Top rated"];
-  const activeShow = watchlist[watchIndex];
-  const prevShowIndex = (watchIndex - 1 + watchlist.length) % watchlist.length;
-  const nextShowIndex = (watchIndex + 1) % watchlist.length;
-  const forYouOrder =
-    watchTab === "New releases"
-      ? [...watchlist].sort((a, b) => b.year - a.year)
-      : watchTab === "Top rated"
-        ? [...watchlist].sort((a, b) => Number(b.rating) - Number(a.rating))
-        : watchlist;
-
-  const selectWatchTab = (tab: string) => {
-    setWatchTab(tab);
-    if (tab === "New releases") setWatchIndex(2);
-    else setWatchIndex(0);
-  };
-
-  const renderPoster = (show: (typeof watchlist)[number], textSize: string) => (
-    <div className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${show.posterClass} p-3`}>
-      <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/15 blur-xl" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-      <span className="relative self-start rounded-full bg-black/45 px-1.5 py-0.5 text-[8px] font-bold tracking-widest text-white/90">
-        {show.tag}
-      </span>
-      <span className={`relative whitespace-pre-line leading-[1.05] ${textSize} ${show.titleClass}`}>
-        {show.shortTitle}
-      </span>
-      <span className="relative text-[8px] font-mono uppercase tracking-[0.2em] text-white/60">
-        {show.year} · {show.genre}
-      </span>
-    </div>
-  );
+  const orderedWatchlist = watchlist.map((_, i) => watchlist[(i + watchOffset) % watchlist.length]);
 
   return (
     <section id="about" className="py-24 relative overflow-hidden select-none">
@@ -614,168 +561,43 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* 4. WATCHLIST (dark movie-streaming app card) */}
+            {/* 4. WATCHLIST (simple scrapbook card, auto-shuffling) */}
             <motion.div
+              drag
+              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
+              dragElastic={0.15}
+              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: -1.5 }}
-              className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#050708] text-white shadow-[0_20px_45px_-12px_rgba(0,0,0,0.65)]"
+              onMouseEnter={() => setWatchPaused(true)}
+              onMouseLeave={() => setWatchPaused(false)}
+              className="relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
             >
-              {/* Blurred tint from the active poster */}
-              <div className={`pointer-events-none absolute -top-16 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full blur-3xl transition-colors duration-500 ${activeShow.accentClass}`} />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/50" />
-
-              <div className="relative px-5 pb-4 pt-5">
-                {/* Header */}
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/45">Watchlist</p>
-                    <h3 className="text-lg font-extrabold tracking-tight">Must watch</h3>
-                  </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/10">
-                    <Search className="h-4 w-4 text-white/85" />
-                  </span>
-                </div>
-
-                {/* Category tabs */}
-                <div className="mt-4 flex gap-1.5" role="tablist" aria-label="Watchlist categories">
-                  {watchTabs.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      role="tab"
-                      aria-selected={watchTab === tab}
-                      onClick={() => selectWatchTab(tab)}
-                      className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors ${
-                        watchTab === tab
-                          ? "bg-white text-black"
-                          : "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Fanned poster carousel */}
-                <div className="relative mt-5 flex items-center justify-center" style={{ perspective: "800px" }}>
-                  <button
-                    type="button"
-                    onClick={() => setWatchIndex(prevShowIndex)}
-                    aria-label={`Show ${watchlist[prevShowIndex].title}`}
-                    className="absolute left-0 z-0 aspect-[2/3] w-24 cursor-pointer overflow-hidden rounded-2xl opacity-55 saturate-50 ring-1 ring-white/15 transition hover:opacity-80 sm:w-28"
-                    style={{ transform: "rotate(-9deg) translateX(18%) scale(0.88)" }}
+              <div className="washi-tape washi-tape-yellow w-20 -top-3 left-8 rotate-[-3deg]" />
+              <div className="flex items-center justify-between border-b border-[#e2d8c3] pb-3 mb-4 mt-1">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-900">
+                  WATCHLIST
+                </h3>
+                <span className="text-[10px] font-mono font-bold text-slate-700 bg-[#ebdcc2] px-2 py-0.5 rounded-xs border border-[#ded4bd]">
+                  MUST WATCH
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                {orderedWatchlist.map((show) => (
+                  <motion.div
+                    key={show.title}
+                    layout
+                    transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                    className="min-w-0"
                   >
-                    {renderPoster(watchlist[prevShowIndex], "text-[13px]")}
-                  </button>
-
-                  <AnimatePresence mode="wait">
-                    <motion.button
-                      key={activeShow.title}
-                      type="button"
-                      onClick={() => setWatchIndex(nextShowIndex)}
-                      aria-label={`${activeShow.title}, tap for next`}
-                      initial={{ opacity: 0, scale: 0.94, rotateY: 12 }}
-                      animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                      exit={{ opacity: 0, scale: 0.94, rotateY: -12 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="relative z-10 aspect-[2/3] w-36 cursor-pointer overflow-hidden rounded-2xl shadow-[0_24px_45px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/25 sm:w-40"
-                    >
-                      {renderPoster(activeShow, "text-[22px]")}
-                      <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-black shadow-lg">
-                        <Play className="ml-0.5 h-4 w-4 fill-black" />
-                      </span>
-                    </motion.button>
-                  </AnimatePresence>
-
-                  <button
-                    type="button"
-                    onClick={() => setWatchIndex(nextShowIndex)}
-                    aria-label={`Show ${watchlist[nextShowIndex].title}`}
-                    className="absolute right-0 z-0 aspect-[2/3] w-24 cursor-pointer overflow-hidden rounded-2xl opacity-55 saturate-50 ring-1 ring-white/15 transition hover:opacity-80 sm:w-28"
-                    style={{ transform: "rotate(9deg) translateX(-18%) scale(0.88)" }}
-                  >
-                    {renderPoster(watchlist[nextShowIndex], "text-[13px]")}
-                  </button>
-                </div>
-
-                {/* Active title + metadata pills */}
-                <div className="mt-5 text-center">
-                  <p className="text-[11px] font-mono tracking-[0.25em] text-white/45">{activeShow.year}</p>
-                  <h4 className="mt-1 text-xl font-extrabold tracking-tight">{activeShow.title}</h4>
-                  <p className="mt-1 text-xs text-white/55">{activeShow.note}</p>
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-semibold">
-                    <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/85 ring-1 ring-white/10">{activeShow.genre}</span>
-                    <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/85 ring-1 ring-white/10">
-                      <Clock className="h-3 w-3" /> {activeShow.runtime}
-                    </span>
-                    <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-black">
-                      <Star className="h-3 w-3 fill-black" /> {activeShow.rating}
-                    </span>
-                  </div>
-
-                  {/* Dots */}
-                  <div className="mt-4 flex items-center justify-center gap-1.5">
-                    {watchlist.map((show, i) => (
-                      <button
-                        key={show.title}
-                        type="button"
-                        onClick={() => setWatchIndex(i)}
-                        aria-label={`Show ${show.title}`}
-                        className={`h-1.5 cursor-pointer rounded-full transition-all ${watchIndex === i ? "w-6 bg-white" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* For you row */}
-                <div className="mt-5 border-t border-white/10 pt-4">
-                  <div className="flex items-center justify-between">
-                    <h5 className="text-sm font-extrabold tracking-tight">For you</h5>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">{watchTab}</span>
-                  </div>
-                  <div className="mt-3 grid grid-cols-3 gap-3">
-                    {forYouOrder.map((show) => {
-                      const i = watchlist.indexOf(show);
-                      return (
-                        <button
-                          key={show.title}
-                          type="button"
-                          onClick={() => setWatchIndex(i)}
-                          className="group cursor-pointer text-left"
-                          aria-label={`Show ${show.title}`}
-                        >
-                          <span className={`block aspect-[2/3] overflow-hidden rounded-xl ring-1 transition group-hover:ring-white/50 ${watchIndex === i ? "ring-white/70" : "ring-white/15"}`}>
-                            {renderPoster(show, "text-[11px]")}
-                          </span>
-                          <span className="mt-1.5 block truncate text-[11px] font-bold leading-tight text-white/90">{show.title}</span>
-                          <span className="mt-0.5 flex items-center gap-1 text-[10px] text-white/50">
-                            <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
-                            {show.rating} · {show.year}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Bottom nav */}
-                <div className="mt-5 flex items-center justify-between rounded-full bg-white/[0.07] px-5 py-2.5 ring-1 ring-white/10">
-                  {[
-                    { icon: Home, label: "Home", active: false },
-                    { icon: Search, label: "Search", active: false },
-                    { icon: Play, label: "Watch", active: true },
-                    { icon: Bookmark, label: "Saved", active: false },
-                    { icon: User, label: "Profile", active: false },
-                  ].map(({ icon: Icon, label, active }) => (
-                    <span
-                      key={label}
-                      title={label}
-                      className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? "bg-white text-black" : "text-white/55"}`}
-                    >
-                      <Icon className={`h-4 w-4 ${active ? "fill-black" : ""}`} />
-                    </span>
-                  ))}
-                </div>
+                    <div className="aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] shadow-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={show.image} alt={show.alt} className="h-full w-full object-cover" draggable={false} />
+                    </div>
+                    <h4 className="mt-2 text-xs font-bold leading-tight text-slate-900">{show.title}</h4>
+                    <p className="mt-1 text-[11px] leading-snug text-slate-700">{show.subtitle}</p>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
 
