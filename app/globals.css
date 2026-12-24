@@ -350,40 +350,6 @@ body {
 }
 
 
-/* Animated footer heading reveal */
-@keyframes animatedFooterLetterIn {
-  from {
-    opacity: 0;
-    transform: translateY(0.55em) rotate(2deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0deg);
-  }
-}
-
-.animated-footer-letter {
-  display: inline-block;
-  /* Visible by default so the name can never vanish if the reveal
-     observer misses; the is-revealed animation (backwards fill)
-     still hides each letter until its delay elapses. */
-  opacity: 1;
-}
-
-.animated-footer-letter.is-revealed {
-  animation: animatedFooterLetterIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animated-footer *,
-  .animated-footer-letter {
-    animation: none !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
-}
-
 /* Split-flap timestamp tiles (adapted from beUI split-flap) */
 @keyframes splitFlapIn {
   0% {
