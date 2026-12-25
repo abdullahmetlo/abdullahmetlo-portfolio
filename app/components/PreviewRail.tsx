@@ -15,6 +15,7 @@ const ITEMS = [
   { id: "certifications", label: "Certifications", description: "AWS, Cisco, Power BI and Generative AI credentials." },
   { id: "skills", label: "Skills", description: "SQL, Power BI, Excel and the full tech stack." },
   { id: "projects", label: "Projects", description: "Eredi Academy, ELARA, Tutor AI and more." },
+  { id: "faq", label: "FAQ", description: "Roles, location, start date, sponsorship and strongest tools." },
   { id: "contact", label: "Contact", description: "Send a message or connect on LinkedIn." },
 ] as const;
 

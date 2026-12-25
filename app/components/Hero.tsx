@@ -115,10 +115,40 @@ function InfiniteTypewriter() {
 
   return (
     <div className="flex flex-col mb-7 text-left select-none">
-      {/* Decrypted "Hello World!!" Line */}
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0072b1]/10 dark:bg-sky-950/60 border border-[#0072b1]/25 dark:border-sky-800/40 text-[#0072b1] dark:text-sky-400 text-xs sm:text-sm font-mono font-bold w-fit mb-3 shadow-sm">
-        <span className="inline-block w-2 h-2 rounded-full bg-[#0072b1] dark:bg-sky-400 animate-pulse" />
-        <DecryptedHelloWorld text="Hello World!!" />
+      {/* "Hello, world!" as a taped scrapbook note, not a status pill */}
+      <div
+        aria-label="Hello, world!"
+        className="group relative ml-1 mb-5 w-fit -rotate-2 transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none"
+      >
+        {/* Tape strip */}
+        <span
+          aria-hidden="true"
+          className="absolute -top-2.5 left-1/2 z-10 h-4 w-14 -translate-x-1/2 -rotate-3 border-x border-dashed border-sky-300/70 bg-sky-200/60 backdrop-blur-[2px] dark:border-sky-400/30 dark:bg-sky-400/20"
+        />
+        <div className="rounded-[4px] border border-slate-300/80 bg-[#fffdf4]/90 px-4 pb-2 pt-3 shadow-[3px_3px_0_rgba(0,114,177,0.28)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.07] dark:shadow-[3px_3px_0_rgba(56,189,248,0.35)]">
+          <span
+            aria-hidden="true"
+            className="font-[family-name:var(--font-marker)] text-base tracking-wide text-slate-800 dark:text-zinc-100 sm:text-lg"
+          >
+            <DecryptedHelloWorld text="Hello, world!" />{" "}
+            <span className="text-[#0072b1] dark:text-sky-400">— Abdullah</span>
+          </span>
+          {/* Hand-drawn style underline */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 160 6"
+            preserveAspectRatio="none"
+            className="mt-0.5 h-1.5 w-full text-[#0072b1]/70 dark:text-sky-400/70"
+          >
+            <path
+              d="M2 4 C 40 1.5, 80 5, 118 3 S 152 2.5, 158 3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
       </div>
 
       {/* Main Dynamic Headline: "I am [rotating text]" */}
