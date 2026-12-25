@@ -83,7 +83,7 @@ export default function About() {
       id: "running",
       title: "Running",
       subtitle: "South Asian Run Club",
-      desc: "Community running sessions, member engagement and group coordination with South Asian Run Club.",
+      desc: "Committee member running monthly South Asian Run Club events for 30-100 attendees, supporting charity events raising up to £5,000 as a club.",
       caption: "South Asian Run Club",
       tag: "RUNNING",
       badge: "SARC",

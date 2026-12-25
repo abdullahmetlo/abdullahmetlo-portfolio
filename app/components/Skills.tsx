@@ -205,6 +205,15 @@ export default function Skills() {
     { name: "Laravel", category: "Backend", iconSrc: "/icons/tech/laravel.svg" },
     { name: "PHP", category: "Backend", iconSrc: "/icons/tech/php.svg" },
     { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg" },
+    { name: "Tableau", category: "Data & ML", iconSrc: "/icons/tech/tableau.svg" },
+    { name: "dbt", category: "Data & ML", iconSrc: "/icons/tech/dbt.svg" },
+    { name: "BigQuery", category: "Data & ML", iconSrc: "/icons/tech/googlebigquery.svg" },
+    { name: "HubSpot", category: "DevOps & Tools", iconSrc: "/icons/tech/hubspot.svg" },
+    { name: "Notion", category: "DevOps & Tools", iconSrc: "/icons/tech/notion.svg", isMonochrome: true },
+    { name: "Figma", category: "Frontend", iconSrc: "/icons/tech/figma.svg" },
+    { name: "Miro", category: "DevOps & Tools", iconSrc: "/icons/tech/miro.svg" },
+    { name: "JUnit", category: "Backend", iconSrc: "/icons/tech/junit5.svg" },
+    { name: "Premiere Pro", category: "DevOps & Tools", iconSrc: "/icons/tech/adobepremierepro.svg" },
   ];
 
   const filteredTech =
@@ -275,6 +284,13 @@ export default function Skills() {
             </div>
           ))}
         </div>
+
+        <p className="mt-8 text-center text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+          Very strong: SQL, Python, Excel, Git and GitHub. Strong: Power BI, HubSpot, AWS,
+          Notion, Figma, Miro, MySQL and TypeScript. Working knowledge: Tableau, dbt,
+          BigQuery, Docker, REST APIs and Postman. Exposure only: GA4, Jira, Confluence,
+          Snowflake, Airflow, Salesforce and Looker.
+        </p>
 
       </div>
     </section>

@@ -44,14 +44,14 @@ export const portfolioData = {
     fullName: "ABDULLAH METLO",
     pronouns: "He/Him",
     headline:
-      "Computer Science Graduate experienced in data analysis, e-commerce operations and systems.",
+      "Computer Science Graduate experienced in data analysis, business operations and systems.",
     pitch:
-      "CS Graduate from Swansea University working across data analysis, e-commerce operations and systems, with full-stack web applications, automated web-scraping scripts, and adaptive machine learning systems as proof.",
+      "CS Graduate from Swansea University working across data analysis, operations and systems: pricing and demand forecasting, dashboards used weekly by 15 colleagues, and automation that cut a manual report from 4 hours to 30 minutes.",
     location: "London, UK",
     educationOrg: "Swansea University",
     educationDegree: "BSc (Hons) in Computer Science",
     currentRole: "Data, Operations & Systems Analyst",
-    currentOrg: "Data, E-Commerce Operations & Systems",
+    currentOrg: "Data, Operations & Systems",
     connectionsCount: "500+",
     followersCount: "1.5k",
     openToWorkRoles: [
@@ -80,13 +80,21 @@ export const portfolioData = {
         "Support multi-channel catalogue and stock controls across marketplaces and the direct storefront, including listing creation, taxonomy and attribute tuning.",
         "Use SQL, spreadsheets and CSV reconciliation for operational data checks and reporting, alongside SEO and Generative Engine Optimisation (GEO) work on product listings.",
         "Help with storefront quality checks on a Next.js, React, Tailwind CSS, Supabase and Cloudflare stack, and with customer and supplier communications and escalations.",
+        "Produce 5-10 weekly stock and product reports and Power BI and Excel dashboards used by 15 marketing, stock and management colleagues for markdown and reorder decisions.",
+        "Review pricing on 100-200 products monthly across a 100-150 supplier base, modelling contribution margin on fully loaded cost and forecasting seasonal and everyday demand.",
+        "Automated a manual report with SQL and Python, cutting production time from 4 hours to 30 minutes, and standardised supplier data, reducing reporting errors by 35% and stockouts by 15%.",
+        "Run HubSpot supplier pipelines, follow-up tasks and campaign tracking, and triage 20-50 tickets weekly in Notion and Fellow, resolving 95% within 24 hours.",
       ],
       metrics: [
         "30,000 Active SKUs",
         "20,000 Orders per Week",
         "Multi-Channel Marketplaces",
+        "Dashboards Used Weekly by 15 Colleagues",
+        "Report Automation: 4 Hours to 30 Minutes",
+        "35% Fewer Reporting Errors",
+        "15% Fewer Stockouts",
       ],
-      skills: ["SQL", "Excel", "SEO / GEO", "Marketplace Operations", "Next.js", "Supabase", "Agile / Scrum"],
+      skills: ["SQL", "Python", "Excel", "Power BI", "HubSpot", "Notion", "Forecasting", "SEO / GEO", "Next.js", "Supabase", "Agile / Scrum"],
     },
     {
       id: "exp-2",
@@ -100,10 +108,12 @@ export const portfolioData = {
         "Parent enquiries and registrations rose by 25% following the redesign and live chat integration, with 100-200 local visitors in the measurement window.",
         "Built the platform alongside the tech team, with changes reviewed and signed off by the tech team manager.",
         "Added an interactive chatbot answering school hours, curriculum and services questions, with a structured contact form routing enquiries to customer service.",
+        "Agreed requirements with non-technical staff, published articles through a custom-built CMS, and ran keyword research, accessibility and mobile usability testing.",
+        "Measured enquiries before and after launch and handled post-launch support queries weekly to almost every other day.",
       ],
       metrics: [
         "25% Enquiry & Registration Lift",
-        "100-200 Local Visitors",
+        "Around 200 Local Visitors",
       ],
       skills: ["Next.js", "React", "Tailwind CSS", "Supabase", "Chatbot", "Responsive UI"],
     },
@@ -119,12 +129,30 @@ export const portfolioData = {
         "Built React and Bootstrap search and filtering on Python and Node REST APIs with MongoDB, including Google Maps API integration.",
         "Scraped and structured 400+ listings with BeautifulSoup to populate the directory.",
         "Worked with Docker on AWS (S3, ECS) and GitHub Actions as part of the team deployment workflow.",
+        "Built QR purchase verification and before-and-after photo quality checks, contributed to analytics, monitoring and frontend and backend build in a roughly 10-person team.",
+        "Demonstrated the service to local businesses, bringing in roughly 30 partner businesses, using Git branches, pull requests and code reviews before merges.",
       ],
       metrics: [
         "400+ Listings Scraped",
         "London & San Francisco Scope",
+        "Roughly 30 Partner Businesses Brought In",
       ],
       skills: ["React", "Python", "Node.js", "MongoDB", "REST APIs", "Docker", "AWS"],
+    },
+    {
+      id: "exp-4",
+      role: "Student Ambassador & Representative",
+      company: "Swansea University",
+      location: "Swansea, UK",
+      period: "Nov 2021 - Jun 2025",
+      summary:
+        "Open days, outreach and cohort feedback for prospective and current students.",
+      bulletPoints: [
+        "Helped plan and run open days for 80-100 visitors, leading groups of 15-30 students by department and briefing students and parents on schedules, lectures and next steps.",
+        "Collected student feedback and reported it to senior staff for action, alongside welcoming and supporting visitors throughout the day.",
+      ],
+      metrics: ["80-100 Open-Day Visitors", "Groups of 15-30 Students"],
+      skills: ["Stakeholder Engagement", "Event Operations", "Feedback Reporting"],
     },
   ] as ExperienceItem[],
 
@@ -187,7 +215,7 @@ export const portfolioData = {
       description:
         "Online training and exam-preparation platform for the Saudi market, covering CompTIA Security+ and Network+, AWS Solutions Architect, PMI PMP, Cisco CCNA and BIM/Revit. Sole technical builder in a three-person team.",
       longDescription:
-        "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with Stripe payments. Course delivery, learner access control and launch readiness, with no revenue or enrolment claims.",
+        "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with hosting and DNS managed directly. Designed user roles and permissions and is building a custom learning management system so platform data stays within the company under Saudi data-protection requirements.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
       image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy",
@@ -202,12 +230,12 @@ export const portfolioData = {
       description:
         "University final year project: an adaptive AI learning platform that gauges student cognitive load through real-time diagnostic testing and dynamically adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
       longDescription:
-        "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to modulate problem difficulty in real-time. Built with interactive math diagnostics, personalized student feedback, comprehensive parent monitoring metrics, and reward badge gamification systems to boost learning retention.",
+        "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to modulate problem difficulty in real-time. Piloted with five real students aged 7-21, measuring before-and-after learning improvement, with design decisions and changes documented throughout the dissertation.",
       image: "/projects/tutorai-preview.webp",
       tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
       githubUrl: "https://github.com/abdullahmetlo/TutorAi",
       featured: true,
-      metrics: "Dynamic Cognitive Load Adaptation & Gamification",
+      metrics: "20% Better Adaptability in Pilot, Five Students Aged 7-21",
       accentColor: "from-[#0072b1] to-sky-500",
     },
     {

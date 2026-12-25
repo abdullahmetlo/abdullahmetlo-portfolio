@@ -24,9 +24,9 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "cv" / "Abdullah_Metlo_CV.pdf"
-BLUE = colors.HexColor("#0072B1")
-DARK = colors.HexColor("#17202A")
-GREY = colors.HexColor("#475569")
+BLUE = colors.HexColor("#000000")
+DARK = colors.HexColor("#000000")
+GREY = colors.HexColor("#000000")
 
 
 def style(name, **kwargs):
@@ -159,10 +159,10 @@ story = [
     Paragraph("Data, Operations &amp; Systems Analyst", ROLE),
     Paragraph(
         "London, UK | "
-        '<link href="mailto:abdullahmetlo@gmail.com" color="#0563C1"><u>Email</u></link> | '
-        '<link href="https://linkedin.com/in/abdullahmetlo" color="#0563C1"><u>LinkedIn</u></link> | '
-        '<link href="https://github.com/abdullahmetlo" color="#0563C1"><u>GitHub</u></link> | '
-        '<link href="https://abdullahmetlo.com" color="#0563C1"><u>Portfolio</u></link>',
+        '<link href="mailto:abdullahmetlo@gmail.com" color="#000000"><u>abdullahmetlo@gmail.com</u></link> | '
+        '<link href="https://linkedin.com/in/abdullahmetlo" color="#000000"><u>linkedin.com/in/abdullahmetlo</u></link> | '
+        '<link href="https://github.com/abdullahmetlo" color="#000000"><u>github.com/abdullahmetlo</u></link> | '
+        '<link href="https://abdullahmetlo.com" color="#000000"><u>abdullahmetlo.com</u></link>',
         CONTACT,
     ),
     Paragraph("Nationality: British", CONTACT),
@@ -174,8 +174,9 @@ story.append(
         "Computer Science graduate from Swansea University with commercial experience across "
         "data analysis, business operations and systems. Works in a small team supporting "
         "30,000 active SKUs and 20,000 weekly orders across major marketplaces and a direct "
-        "storefront. Brings SQL, Python, Power BI and full-stack delivery experience, with "
-        "full UK right to work and immediate availability.",
+        "storefront, producing weekly dashboards used by 15 colleagues and automating a "
+        "manual report from 4 hours to 30 minutes. Brings very strong SQL, Python and "
+        "Excel, strong Power BI, and full UK right to work with immediate availability.",
         BODY,
     )
 )
@@ -190,13 +191,15 @@ story.extend(
             SKILLS,
         ),
         Paragraph(
-            "<b>Data and reporting:</b> SQL, PostgreSQL, Python, Power BI, Excel, "
-            "CSV reconciliation, data quality checks, dashboard reporting",
+            "<b>Data and reporting:</b> SQL, Python and Excel (very strong; pivot tables, "
+            "XLOOKUP, Power Query, DAX), Power BI (strong), Tableau, dbt and BigQuery "
+            "(working knowledge), PostgreSQL, data quality checks, dashboard reporting",
             SKILLS,
         ),
         Paragraph(
-            "<b>Systems and delivery:</b> Next.js, React, TypeScript, Node.js, Django, "
-            "Laravel, REST APIs, Supabase, Cloudflare, Docker, AWS, GitHub Actions, Agile Scrum",
+            "<b>Systems and delivery:</b> HubSpot, Notion, Figma, Miro, MySQL, TypeScript, "
+            "AWS and Git/GitHub (strong to very strong); Next.js, React, Node.js, Django, "
+            "Laravel, REST APIs, Supabase, Cloudflare, Docker, Agile Scrum",
             SKILLS,
         ),
     ]
@@ -211,9 +214,10 @@ story.append(
         "Jun 2025 - Present",
         [
             "Supports multi-channel operations for 30,000 active SKUs and 20,000 weekly orders across Amazon, eBay, Etsy, Depop, Vinted and a direct storefront.",
-            "Uses SQL, spreadsheets and CSV reconciliation to check catalogue, stock and order data, then reports operational issues for director and manager review.",
-            "Coordinates listing creation, taxonomy and attribute updates, with search optimisation work that keeps product information accurate across every sales channel.",
-            "Carries out storefront quality checks across Next.js, React, Tailwind CSS, Supabase and Cloudflare, alongside customer and supplier communication and escalations.",
+            "Produces 5-10 weekly stock and product reports and Power BI and Excel dashboards used by 15 marketing, stock and management colleagues for markdown and reorder decisions.",
+            "Reviews pricing on 100-200 products monthly across a 100-150 supplier base, modelling contribution margin on fully loaded cost and forecasting seasonal and everyday demand.",
+            "Automated a manual report with SQL and Python, cutting production time from 4 hours to 30 minutes; standardised supplier data, reducing reporting errors by 35% and stockouts by 15%.",
+            "Runs HubSpot supplier pipelines and campaign tracking, and triages 20-50 tickets weekly in Notion and Fellow, resolving 95% within 24 hours.",
         ],
     )
 )
@@ -226,7 +230,7 @@ story.append(
         [
             "Built a Montessori and daycare information platform from scratch, covering programme details, admissions guidance and parent enquiry routing for local families.",
             "Added a chatbot and structured contact form that routed enquiries to customer service, supporting a 25% lift in enquiries and registrations.",
-            "Worked alongside the tech team on responsive pages and enquiry data quality, with changes reviewed and signed off by the tech team manager.",
+            "Agreed requirements with non-technical staff, published through a custom-built CMS, ran keyword research and accessibility testing, and handled support queries weekly to almost every other day for around 200 local visitors.",
         ],
     )
 )
@@ -238,8 +242,8 @@ story.append(
         "Jan 2023 - Aug 2023",
         [
             "Built React and Bootstrap search and filtering connected to Python and Node REST APIs, MongoDB and Google Maps API for London and San Francisco listings.",
-            "Structured 400+ directory listings with BeautifulSoup and helped resolve category, feature persistence and image orientation data quality issues in the team workflow.",
-            "Worked with Docker on AWS S3 and ECS, plus GitHub Actions, as part of a small startup team with shared ownership of board work.",
+            "Cleaned and standardised 400+ listings with BeautifulSoup, built QR purchase verification and before-and-after photo quality checks, and contributed to analytics and monitoring.",
+            "Demonstrated the service to local businesses, bringing in roughly 30 partner businesses in a roughly 10-person team, using Git branches, pull requests, code reviews, Docker on AWS and GitHub Actions.",
         ],
     )
 )
@@ -250,8 +254,8 @@ story.append(
         "Swansea, UK",
         "Nov 2021 - Jun 2025",
         [
-            "Represented the university at open days, campus tours and outreach events, mentoring prospective students on courses, admissions and university life.",
-            "Gathered cohort feedback across 80+ students and worked with academic staff to improve timetabling, events and academic support for current students.",
+            "Helped plan and run open days for 80-100 visitors, leading groups of 15-30 students by department and briefing students and parents on schedules, lectures and next steps.",
+            "Collected student feedback and reported it to senior staff for action, alongside welcoming and supporting visitors throughout the day.",
         ],
     )
 )
@@ -260,7 +264,7 @@ story.append(
     project(
         "Community and Volunteering",
         [
-            "Committee member for South Asian Run Club, supporting community sessions, member engagement and group coordination for runners with mixed experience levels.",
+            "Committee member in a roughly 12-person South Asian Run Club team running monthly events for 30-100 attendees, supporting charity events raising up to £5,000 as a club.",
             "Volunteered with Mind, Sane and Time for Change on a dementia and mental health awareness documentary and public education stand that raised £250.",
             "Coached under-12 football with Forrest United, leading stretching and drills, preparing equipment and acting as linesman during youth matches.",
         ],
@@ -273,7 +277,7 @@ story.append(
         "Eredi Academy",
         [
             "Sole technical builder in a three-person team for an online exam preparation platform covering CompTIA, AWS, PMI PMP, Cisco CCNA and BIM/Revit tracks.",
-            "Built the platform with Next.js 16, React 19, Tailwind CSS, Supabase PostgreSQL with Row-Level Security, Cloudflare Workers and Stripe payment processing.",
+            "Built the platform with Next.js 16, React 19, Tailwind CSS and Supabase PostgreSQL, designing user roles, permissions and Row-Level Security, managing deployment, hosting and DNS, and building a custom learning management system under Saudi data-protection requirements.",
         ],
     )
 )
@@ -282,7 +286,7 @@ story.append(
         "Tutor AI",
         [
             "Final-year adaptive learning system built with Python and Django, using reinforcement learning and a BART transformer to adjust difficulty by learner cognitive load.",
-            "Pilot testing showed a 20% improvement in adaptability accuracy over the baseline, with diagnostic responses guiding the next study material presented.",
+            "Piloted with five real students aged 7-21, showing a 20% improvement in adaptability accuracy and measured before-and-after learning improvement, documented throughout the dissertation.",
         ],
     )
 )
@@ -342,7 +346,7 @@ story.extend(
         Spacer(1, 2),
         Paragraph(
             "Portfolio: "
-            '<link href="https://abdullahmetlo.com" color="#0563C1"><u>abdullahmetlo.com</u></link>',
+            '<link href="https://abdullahmetlo.com" color="#000000"><u>abdullahmetlo.com</u></link>',
             SMALL,
         ),
     ]
