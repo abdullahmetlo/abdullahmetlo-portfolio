@@ -256,10 +256,6 @@ export default function About() {
 
             {/* 1. INTRO CARD (Warm Paper Sticky Note with Marker Arrow Callout) */}
             <motion.div
-              drag
-              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
-              dragElastic={0.15}
-              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: -2 }}
               className="relative w-full cursor-grab"
@@ -314,10 +310,6 @@ export default function About() {
 
             {/* 2. POLAROID CAROUSEL (Comic Burst Badges & Irregular Cutouts) */}
             <motion.div
-              drag
-              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
-              dragElastic={0.15}
-              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: 1.5 }}
               className="relative paper-bg-warm border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
@@ -468,10 +460,6 @@ export default function About() {
 
             {/* 3. FOOD & BITES (Warm Paper Tag with Comic Stamp & Marker Checkmarks) */}
             <motion.div
-              drag
-              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
-              dragElastic={0.15}
-              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: 2 }}
               className="relative paper-bg-warm paper-crease-v3 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
@@ -565,10 +553,6 @@ export default function About() {
 
             {/* 4. WATCHLIST (simple scrapbook card, auto-shuffling) */}
             <motion.div
-              drag
-              dragConstraints={{ left: -15, right: 15, top: -15, bottom: 15 }}
-              dragElastic={0.15}
-              whileDrag={{ scale: 1.02, zIndex: 40, cursor: "grabbing" }}
               whileHover={{ rotate: 0, scale: 1.01 }}
               initial={{ rotate: -1.5 }}
               onMouseEnter={() => setWatchPaused(true)}

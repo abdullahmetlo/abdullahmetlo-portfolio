@@ -9,10 +9,6 @@ export default function ScrapbookPhoto() {
 
   return (
     <motion.div
-      drag
-      dragConstraints={{ left: -20, right: 20, top: -20, bottom: 20 }}
-      dragElastic={0.2}
-      whileDrag={{ scale: 1.03, zIndex: 40, cursor: "grabbing" }}
       whileHover={{ scale: 1.02, rotate: 0 }}
       initial={{ rotate: 1.5 }}
       animate={{ rotate: isHovered ? 0 : 1.5 }}
