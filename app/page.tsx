@@ -24,6 +24,9 @@ const Certifications = dynamic(() => import("./components/Certifications"), {
 const Projects = dynamic(() => import("./components/Projects"), {
   loading: () => <SectionSkeleton label="Projects" />,
 });
+const Faq = dynamic(() => import("./components/Faq"), {
+  loading: () => <SectionSkeleton label="FAQ" />,
+});
 const Contact = dynamic(() => import("./components/Contact"), {
   loading: () => <SectionSkeleton variant="form" label="Contact" />,
 });
@@ -58,6 +61,7 @@ export default function Home() {
         <Certifications />
         <Skills />
         <Projects />
+        <Faq />
         <Contact />
       </main>
 
