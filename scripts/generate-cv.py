@@ -12,6 +12,14 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+# Arial default (Abdullah, 25 Dec 2026). Liberation Sans is the metric-compatible
+# Arial substitute installed on this VM, registered under the Arial name.
+pdfmetrics.registerFont(TTFont("Arial", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("Arial-Bold", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"))
+pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-Bold", italic="Arial", boldItalic="Arial-Bold")
 from reportlab.platypus import (
     HRFlowable,
     KeepTogether,
@@ -31,7 +39,7 @@ GREY = colors.HexColor("#000000")
 
 def style(name, **kwargs):
     defaults = {
-        "fontName": "Helvetica",
+        "fontName": "Arial",
         "fontSize": 10.5,
         "leading": 14,
         "textColor": DARK,
@@ -42,10 +50,10 @@ def style(name, **kwargs):
     return ParagraphStyle(name, **defaults)
 
 
-NAME = style("Name", fontName="Helvetica-Bold", fontSize=22, leading=25, alignment=TA_CENTER)
+NAME = style("Name", fontName="Arial-Bold", fontSize=22, leading=25, alignment=TA_CENTER)
 ROLE = style(
     "Role",
-    fontName="Helvetica-Bold",
+    fontName="Arial-Bold",
     fontSize=11.5,
     leading=15,
     textColor=BLUE,
@@ -55,7 +63,7 @@ ROLE = style(
 CONTACT = style("Contact", fontSize=9.8, leading=13, alignment=TA_CENTER, spaceBefore=3)
 HEADING = style(
     "Heading",
-    fontName="Helvetica-Bold",
+    fontName="Arial-Bold",
     fontSize=12,
     leading=15,
     textColor=BLUE,
@@ -67,7 +75,7 @@ BODY = style("Body", alignment=TA_LEFT, spaceAfter=4)
 SKILLS = style("Skills", leading=14.5, spaceAfter=3)
 JOB = style(
     "Job",
-    fontName="Helvetica-Bold",
+    fontName="Arial-Bold",
     fontSize=10.8,
     leading=14,
     spaceBefore=7,
@@ -76,7 +84,7 @@ JOB = style(
 )
 JOB_CELL = style(
     "JobCell",
-    fontName="Helvetica-Bold",
+    fontName="Arial-Bold",
     fontSize=10.8,
     leading=14,
     keepWithNext=True,
@@ -102,6 +110,7 @@ BULLET = style(
     leftIndent=13,
     firstLineIndent=0,
     bulletIndent=4,
+    bulletFontName="Arial",
     spaceAfter=3,
 )
 SMALL = style("Small", fontSize=10, leading=13.5, textColor=GREY, spaceAfter=3)
@@ -128,6 +137,7 @@ def titled_row(left_html, dates=None):
             [
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("FONTNAME", (0, 0), (-1, -1), "Arial"),
                 ("TOPPADDING", (0, 0), (-1, -1), 0),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -357,6 +367,8 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     document = SimpleDocTemplate(
         str(OUTPUT),
+        initialFontName='Arial',
+        initialFontSize=10.5,
         pagesize=A4,
         rightMargin=1 * cm,
         leftMargin=1 * cm,

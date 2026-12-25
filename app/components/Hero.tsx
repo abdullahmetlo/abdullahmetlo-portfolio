@@ -166,33 +166,6 @@ export default function Hero() {
             {/* Dynamic Infinite Typewriter Headline */}
             <InfiniteTypewriter />
 
-            {/* Availability badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-950/60 border border-emerald-500/30 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-bold w-fit mb-5 shadow-sm">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Available to start immediately · London
-            </div>
-
-            {/* Metrics strip */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2 max-w-xl">
-              {[
-                "30,000 SKUs",
-                "20,000 orders per week",
-                "Dashboards used weekly by 15 colleagues",
-                "Report automation: 4 hours to 30 minutes",
-                "35% fewer reporting errors",
-                "25% enquiry and registration lift",
-              ].map((metric) => (
-                <span
-                  key={metric}
-                  className="px-3 py-1.5 rounded-full bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-zinc-200 shadow-2xs"
-                >
-                  {metric}
-                </span>
-              ))}
-            </div>
-
-
-
           </motion.div>
         </div>
       </div>

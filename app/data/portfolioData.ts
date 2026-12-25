@@ -76,24 +76,13 @@ export const portfolioData = {
       summary:
         "Shared team role at a small UK e-commerce retailer with 30,000 active SKUs and 20,000 orders per week across Amazon, eBay, Etsy, Depop, Vinted and a direct storefront.",
       bulletPoints: [
-        "Work as part of a small team under director and manager review, in weekly Scrum sprints, across sourcing, stock, listings and order operations for gifts, souvenirs, toys, clothing and kitchenware.",
-        "Support multi-channel catalogue and stock controls across marketplaces and the direct storefront, including listing creation, taxonomy and attribute tuning.",
-        "Use SQL, spreadsheets and CSV reconciliation for operational data checks and reporting, alongside SEO and Generative Engine Optimisation (GEO) work on product listings.",
-        "Help with storefront quality checks on a Next.js, React, Tailwind CSS, Supabase and Cloudflare stack, and with customer and supplier communications and escalations.",
+        "Work in a small team under director and manager review, in weekly Scrum sprints, across sourcing, stock, listings and order operations for 30,000 SKUs and 20,000 orders per week.",
         "Produce 5-10 weekly stock and product reports and Power BI and Excel dashboards used by 15 marketing, stock and management colleagues for markdown and reorder decisions.",
         "Review pricing on 100-200 products monthly across a 100-150 supplier base, modelling contribution margin on fully loaded cost and forecasting seasonal and everyday demand.",
         "Automated a manual report with SQL and Python, cutting production time from 4 hours to 30 minutes, and standardised supplier data, reducing reporting errors by 35% and stockouts by 15%.",
-        "Run HubSpot supplier pipelines, follow-up tasks and campaign tracking, and triage 20-50 tickets weekly in Notion and Fellow, resolving 95% within 24 hours.",
+        "Run HubSpot supplier pipelines and campaign tracking, triage 20-50 tickets weekly in Notion and Fellow resolving 95% within 24 hours, and help with storefront quality checks and listing SEO.",
       ],
-      metrics: [
-        "30,000 Active SKUs",
-        "20,000 Orders per Week",
-        "Multi-Channel Marketplaces",
-        "Dashboards Used Weekly by 15 Colleagues",
-        "Report Automation: 4 Hours to 30 Minutes",
-        "35% Fewer Reporting Errors",
-        "15% Fewer Stockouts",
-      ],
+      metrics: [],
       skills: ["SQL", "Python", "Excel", "Power BI", "HubSpot", "Notion", "Forecasting", "SEO / GEO", "Next.js", "Supabase", "Agile / Scrum"],
     },
     {
