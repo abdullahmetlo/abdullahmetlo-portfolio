@@ -130,8 +130,7 @@ function InfiniteTypewriter() {
             aria-hidden="true"
             className="font-[family-name:var(--font-marker)] text-base tracking-wide text-slate-800 dark:text-zinc-100 sm:text-lg"
           >
-            <DecryptedHelloWorld text="Hello, world!" />{" "}
-            <span className="text-[#0072b1] dark:text-sky-400">— Abdullah</span>
+            <DecryptedHelloWorld text="Hello, world!" />
           </span>
           {/* Hand-drawn style underline */}
           <svg
