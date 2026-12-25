@@ -16,15 +16,38 @@ export default function Faq() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">Frequently asked questions</h2>
         <div className="space-y-3">
-          {faqs.map((f, i) => (
-            <div key={f.q} className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/70 dark:bg-white/5 backdrop-blur">
-              <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-slate-900 dark:text-white">
-                {f.q}
-                <ChevronDown className={`w-5 h-5 shrink-0 text-[#0072b1] transition-transform ${open === i ? "rotate-180" : ""}`} />
-              </button>
-              {open === i && <p className="px-5 pb-5 text-slate-600 dark:text-zinc-400">{f.a}</p>}
-            </div>
-          ))}
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={f.q}
+                className={`relative overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
+                  isOpen
+                    ? "border-[#0072b1]/50 bg-gradient-to-br from-[#0072b1]/15 via-white/60 to-white/30 shadow-[0_18px_45px_-18px_rgba(0,114,177,0.55)] dark:from-[#0072b1]/25 dark:via-white/10 dark:to-white/[0.03]"
+                    : "border-slate-200/80 bg-white/55 hover:border-[#0072b1]/35 hover:bg-white/75 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07]"
+                }`}
+              >
+                <span aria-hidden className={`absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#00a6e6] to-[#0072b1] transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0"}`} />
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 pl-6 text-left font-semibold text-slate-900 dark:text-white"
+                >
+                  {f.q}
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? "rotate-180 border-[#0072b1]/40 bg-[#0072b1] text-white shadow-[0_8px_20px_-8px_rgba(0,114,177,0.9)]" : "border-slate-300/70 bg-white/50 text-[#0072b1] dark:border-white/15 dark:bg-white/5"}`}>
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </button>
+                <div className={`grid transition-all duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <div className="overflow-hidden">
+                    <div className="mx-3 mb-3 ml-4 rounded-xl border border-white/60 bg-white/55 px-4 py-3.5 shadow-inner backdrop-blur-md dark:border-white/10 dark:bg-black/25">
+                      <p className="leading-relaxed text-slate-700 dark:text-zinc-200">{f.a}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
