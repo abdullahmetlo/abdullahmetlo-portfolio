@@ -6,12 +6,13 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v3";
+const KEY = "hero-card-intro-v4";
 const BLACK_MS = 300;
-const REVEAL_MS = 950;
-const HOLD_MS = 950;
-const RETURN_MS = 850;
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const REVEAL_MS = 1100;
+const HOLD_MS = 4000;
+const RETURN_MS = 1400;
+const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+const RETURN_EASE = "cubic-bezier(0.22, 0.61, 0.21, 1)";
 
 export default function HeroIntroZoom({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -122,7 +123,7 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
                 ? `translate(${box.dx}px, ${box.dy}px) scale(${cardScale})`
                 : "translate(0px, 0px) scale(1)",
               opacity: phase === "black" ? 0 : 1,
-              transition: `transform ${duration}ms ${EASE}, opacity ${REVEAL_MS}ms ease, filter ${duration}ms ease`,
+              transition: `transform ${duration}ms ${phase === "return" ? RETURN_EASE : EASE}, opacity ${duration}ms ease, filter ${duration}ms ease`,
               filter: revealed
                 ? "drop-shadow(0 24px 60px rgba(0,114,177,0.45)) saturate(1.08)"
                 : "drop-shadow(0 0 0 rgba(0,114,177,0))",
