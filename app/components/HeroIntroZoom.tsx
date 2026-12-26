@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v4";
+const KEY = "hero-card-intro-v5";
 const BLACK_MS = 300;
 const REVEAL_MS = 1100;
 const HOLD_MS = 4000;
@@ -25,10 +25,11 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
 
   const finish = useCallback((instant = false) => {
     clear();
+    document.documentElement.classList.add("intro-returning");
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
-    if (instant) { setPhase("done"); setBox(null); return; }
+    if (instant) { document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); return; }
     setPhase("return");
-    timers.current.push(window.setTimeout(() => { setPhase("done"); setBox(null); }, RETURN_MS));
+    timers.current.push(window.setTimeout(() => { document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); }, RETURN_MS));
   }, []);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
         dy: vh / 2 - (rect.top + rect.height / 2),
         scale,
       });
-      setPhase("black");
+      document.documentElement.classList.add("intro-active"); setPhase("black");
       timers.current.push(window.setTimeout(() => setPhase("reveal"), BLACK_MS));
       timers.current.push(window.setTimeout(() => setPhase("hold"), BLACK_MS + REVEAL_MS));
       timers.current.push(window.setTimeout(() => finish(), BLACK_MS + REVEAL_MS + HOLD_MS));
@@ -97,19 +98,19 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
             aria-hidden="true"
             className="absolute inset-0"
             style={{
-              opacity: revealed ? 1 : 0,
+              opacity: phase === "return" ? 0 : 1,
               transition: `opacity ${duration}ms ease, backdrop-filter ${duration}ms ease`,
               backdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
               WebkitBackdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
-              background: "radial-gradient(110% 110% at 50% 42%, rgba(0,114,177,0.28), rgba(2,16,32,0.55) 72%)",
+              background: "radial-gradient(110% 110% at 50% 42%, rgba(0,114,177,0.22), rgba(0,0,0,0.96) 72%)",
             }}
           />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-black"
             style={{
-              opacity: phase === "black" ? 1 : 0,
-              transition: `opacity ${REVEAL_MS}ms ease`,
+              opacity: phase === "return" ? 0 : 0.97,
+              transition: `opacity ${phase === "return" ? RETURN_MS : 200}ms ease`,
               pointerEvents: "none",
             }}
           />

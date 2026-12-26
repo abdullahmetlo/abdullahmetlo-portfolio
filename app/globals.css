@@ -499,3 +499,8 @@ body {
 @keyframes watchFade{from{opacity:.4}to{opacity:1}}
 .watch-fade{animation:watchFade .45s ease-out both}
 @media (prefers-reduced-motion:reduce){.tilt-card{transition:none}.polaroid-in-right,.polaroid-in-left,.watch-fade{animation:none!important}}
+
+/* Hero intro: hero copy hidden/paused behind opaque overlay, quick 0.4s fade back (1s shorter) */
+.intro-active .hero-copy{opacity:0!important;visibility:hidden}
+.intro-active.intro-returning .hero-copy{opacity:1!important;visibility:visible;transition:opacity .4s ease}
+.intro-active .hero-enter-left,.intro-active .hero-enter-right{animation-play-state:paused}

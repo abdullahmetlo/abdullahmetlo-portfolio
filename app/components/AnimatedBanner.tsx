@@ -47,7 +47,7 @@ export default function AnimatedBanner() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tick = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
+    const tick = () => { if (!document.documentElement.classList.contains("intro-active")) setCurrentIndex((prev) => (prev + 1) % slides.length); };
     // Phone/coarse: start after idle, pause in background tab. Desktop unchanged.
     if (isCoarseOrSmall()) {
       let timer: ReturnType<typeof setInterval> | null = null;

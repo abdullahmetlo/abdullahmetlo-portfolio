@@ -21,8 +21,13 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
 
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    if (!isCoarseOrSmall()) { setStarted(true); return; }
-    return whenIdle(() => setStarted(true));
+    const go = () => { if (!isCoarseOrSmall()) { setStarted(true); return; } whenIdle(() => setStarted(true)); };
+    if (document.documentElement.classList.contains("intro-active")) {
+      const on = () => go();
+      window.addEventListener("hero-intro-done", on, { once: true });
+      return () => window.removeEventListener("hero-intro-done", on);
+    }
+    go();
   }, []);
   useEffect(() => {
     if (!started) return;
@@ -75,8 +80,13 @@ function InfiniteTypewriter() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    if (!isCoarseOrSmall()) { setStarted(true); return; }
-    return whenIdle(() => setStarted(true));
+    const go = () => { setPhraseIndex(0); setCurrentText(""); setIsDeleting(false); if (!isCoarseOrSmall()) { setStarted(true); return; } whenIdle(() => setStarted(true)); };
+    if (document.documentElement.classList.contains("intro-active")) {
+      const on = () => go();
+      window.addEventListener("hero-intro-done", on, { once: true });
+      return () => window.removeEventListener("hero-intro-done", on);
+    }
+    go();
   }, []);
 
   useEffect(() => {
@@ -151,7 +161,7 @@ function InfiniteTypewriter() {
       </div>
 
       {/* Main Dynamic Headline: "I am [rotating text]" */}
-      <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] min-h-[90px] sm:min-h-[115px] flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] min-h-[138px] sm:min-h-[150px] xl:min-h-[180px] w-full max-w-[42rem] flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span>I am</span>
         <span className="text-[#0072b1] dark:text-sky-400 font-extrabold">
           {currentText}
@@ -181,7 +191,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Decrypted Hello World & Infinite Rotating Typewriter */}
-          <div className="hero-enter-right lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="hero-copy hero-enter-right lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Dynamic Infinite Typewriter Headline */}
             <InfiniteTypewriter />
 
