@@ -525,7 +525,8 @@ body {
 .contact-success-track{stroke:rgba(0,114,177,.18);stroke-width:3}
 .contact-success-circle{stroke:#0072b1;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:center;animation:contactSuccessCircle .75s cubic-bezier(.65,0,.35,1) both}
 .dark .contact-success-circle{stroke:#38bdf8}
-.contact-success-tick{stroke:#10b981;stroke-width:5;stroke-dasharray:44;stroke-dashoffset:0;animation:contactSuccessTick .45s cubic-bezier(.65,0,.35,1) .62s both}
+.contact-success-tick{stroke:#0072b1;stroke-width:5;stroke-dasharray:44;stroke-dashoffset:0;animation:contactSuccessTick .45s cubic-bezier(.65,0,.35,1) .62s both}
+.dark .contact-success-tick{stroke:#38bdf8}
 .contact-success-copy{animation:contactSuccessCopy .45s ease-out .75s both}
 @keyframes contactSuccessCircle{from{stroke-dashoffset:214}to{stroke-dashoffset:0}}
 @keyframes contactSuccessTick{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}

@@ -186,19 +186,13 @@ export default function Contact() {
                       />
                     </svg>
                   </div>
-                  <span className="contact-success-copy text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
-                    HTTP 200 OK
-                  </span>
                   <h4
                     ref={successHeadingRef}
                     tabIndex={-1}
-                    className="contact-success-copy text-xl font-bold text-slate-900 dark:text-white mb-2 focus:outline-none"
+                    className="contact-success-copy text-xl font-bold text-slate-900 dark:text-white mb-6 focus:outline-none"
                   >
                     Message Received!
                   </h4>
-                  <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-sm mb-6">
-                    {statusMessage?.text || "Thank you for contacting me. I will review your message and reply promptly."}
-                  </p>
                   <button
                     onClick={() => {
                       setSubmitted(false);
