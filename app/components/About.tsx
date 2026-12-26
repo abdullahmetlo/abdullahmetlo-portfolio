@@ -9,61 +9,19 @@ import {
   ChevronLeft,
   ChevronRight,
   Pin,
-  Clock,
-  Calendar,
   Layers,
 } from "lucide-react";
 import Image from "next/image";
 import ScrapbookPhoto from "./ScrapbookPhoto";
-import SplitFlap from "./SplitFlap";
 import { visibleInterval } from "../lib/defer";
 
 export default function About() {
-  // Live dynamic clock and date for the header badge
-  const [currentDateTime, setCurrentDateTime] = useState({
-    dateStr: "",
-    timeStr: "",
-  });
-
   // Polaroid Carousel state
   const [polaroidIndex, setPolaroidIndex] = useState(0);
   // Watchlist auto-shuffle state
   const [watchOffset, setWatchOffset] = useState(0);
   const [watchPaused, setWatchPaused] = useState(false);
   const [direction, setDirection] = useState(0);
-
-  useEffect(() => {
-    const updateDateTime = () => {
-      const now = new Date();
-      // Live London time, whatever timezone the visitor is in
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }).formatToParts(now);
-      const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-      const dateFormatted =
-        `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}`.toUpperCase();
-      const timeFormatted = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/London",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(now);
-
-      setCurrentDateTime({
-        dateStr: dateFormatted,
-        timeStr: timeFormatted,
-      });
-    };
-
-    updateDateTime();
-    // Tick only while About is on screen + tab visible (all devices).
-    return visibleInterval("about", 1000, updateDateTime);
-  }, []);
 
   useEffect(() => {
     if (watchPaused) return;
@@ -198,37 +156,6 @@ export default function About() {
             </p>
           </div>
 
-          {/* Live Date & Time Stamp Card (Warm Paper with Dog-Ear Crease v4 & Doodle Star) */}
-          <div style={{ "--tilt": "-1.5deg" } as React.CSSProperties} className="tilt-card self-start md:self-auto paper-bg-warm paper-crease-v4 border border-[#e2d8c3] p-3.5 rounded-xs shadow-[0_4px_16px_rgba(0,0,0,0.08)] relative">
-            <div className="washi-tape washi-tape-yellow w-16 -top-2.5 right-4 rotate-[-3deg]" />
-
-            {/* Sharpie doodle star on timestamp */}
-            <div className="absolute -top-3 -left-3 font-[family-name:var(--font-marker)] text-amber-500 text-sm rotate-[-12deg] pointer-events-none">
-              ★ LIVE
-            </div>
-
-            <div className="flex flex-col gap-2 text-xs font-mono">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-3.5 h-3.5 shrink-0 text-amber-700" />
-                <SplitFlap
-                  value={currentDateTime.dateStr || "--- -- --- ----"}
-                  label={currentDateTime.dateStr ? `Date in London: ${currentDateTime.dateStr}` : "Date in London"}
-                  tileClassName="h-6 w-[1.15rem] text-xs"
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 shrink-0 text-[#0072b1]" />
-                <SplitFlap
-                  value={currentDateTime.timeStr || "--:--:--"}
-                  label={currentDateTime.timeStr ? `Time in London: ${currentDateTime.timeStr}` : "Time in London"}
-                  tileClassName="h-8 w-[1.5rem] text-base"
-                />
-                <span className="ml-1 text-[10px] font-bold uppercase tracking-widest text-[#0072b1]">
-                  London
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* ======================================================== */}

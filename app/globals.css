@@ -350,33 +350,6 @@ body {
 }
 
 
-/* Split-flap timestamp tiles (adapted from beUI split-flap) */
-@keyframes splitFlapIn {
-  0% {
-    transform: perspective(240px) rotateX(-88deg);
-    filter: brightness(0.55);
-  }
-  55% {
-    transform: perspective(240px) rotateX(14deg);
-    filter: brightness(1.12);
-  }
-  100% {
-    transform: perspective(240px) rotateX(0deg);
-    filter: brightness(1);
-  }
-}
-
-.split-flap-tile {
-  transform-origin: center;
-  animation: splitFlapIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .split-flap-tile {
-    animation: none;
-  }
-}
-
 /* CV pop-out modal */
 @keyframes cvModalBackdropIn {
   from { opacity: 0; }
