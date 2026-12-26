@@ -6,10 +6,10 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v6";
+const KEY = "hero-card-intro-v7";
 const BLACK_MS = 300;
 const REVEAL_MS = 1100;
-const HOLD_MS = 3000;
+const HOLD_MS = 2000;
 const RETURN_MS = 1400;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const RETURN_EASE = "cubic-bezier(0.22, 0.61, 0.21, 1)";
@@ -50,7 +50,7 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
       if (!rect.width || !rect.height) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const scale = Math.min((vw * 0.86) / rect.width, (vh * 0.78) / rect.height, 1.18);
+      const scale = Math.min((vw * 0.76) / rect.width, (vh * 0.69) / rect.height, 1.04);
       setBox({
         left: rect.left, top: rect.top, width: rect.width,
         dx: vw / 2 - (rect.left + rect.width / 2),
@@ -114,6 +114,21 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
               pointerEvents: "none",
             }}
           />
+          <p
+            aria-hidden="true"
+            className="absolute left-0 right-0 text-center text-white/90 font-light tracking-[0.18em] uppercase text-sm sm:text-base px-6"
+            style={{
+              top: "max(4vh, 28px)",
+              opacity: revealed ? 1 : 0,
+              transform: revealed ? "translateY(0)" : "translateY(10px)",
+              transition: `opacity ${duration}ms ease, transform ${duration}ms ${EASE}`,
+              textShadow: "0 2px 24px rgba(0,114,177,0.55)",
+              pointerEvents: "none",
+              willChange: "opacity, transform",
+            }}
+          >
+            Welcome to Abdullah&rsquo;s Portfolio
+          </p>
           <div
             aria-hidden="true"
             style={{

@@ -37,7 +37,7 @@ export default function GlobalError({
 
             {/* Smooth Expanding Text Container */}
             <div className="flex items-baseline overflow-hidden font-mono tracking-tight text-sm sm:text-base">
-              <span className={`overflow-hidden whitespace-nowrap text-zinc-300 font-semibold inline-block transition-all duration-350 motion-reduce:transition-none ${isLogoHovered ? "w-[7.6rem] opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-2.5"}`}>ABDULLAH&nbsp;</span>
+              <span className={`overflow-hidden whitespace-nowrap text-zinc-300 font-semibold inline-block transition-all duration-350 motion-reduce:transition-none ${isLogoHovered ? "max-w-[9ch] opacity-100 translate-x-0" : "max-w-0 opacity-0 -translate-x-2.5"}`}>ABDULLAH&nbsp;</span>
               <span className="text-sky-400 font-bold tracking-wider">
                 METLO
               </span>

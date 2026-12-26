@@ -67,7 +67,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} scroll-smooth antialiased dark`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(new URLSearchParams(location.search).has('intro')||!sessionStorage.getItem('hero-card-intro-v6')))document.documentElement.classList.add('intro-active')}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(new URLSearchParams(location.search).has('intro')||!sessionStorage.getItem('hero-card-intro-v7')))document.documentElement.classList.add('intro-active')}catch(e){}" }} />
         {/* Phone gets the small WebP hero; desktop preloads the full-size WebP (same 640x853 resolution) */}
         <link
           rel="preload"
