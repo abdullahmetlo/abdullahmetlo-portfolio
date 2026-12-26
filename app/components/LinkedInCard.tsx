@@ -162,14 +162,14 @@ export default function LinkedInCard() {
               </div>
 
               {/* University & Role Indicators */}
-              <div className="flex flex-col items-end text-right gap-1 pb-1">
-                <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-zinc-300 font-medium">
+              <div className="flex min-w-0 flex-1 flex-col items-end text-right gap-1 pb-1 self-start mt-[4.5rem] sm:self-end sm:mt-0">
+                <div className="flex max-w-full items-center justify-end gap-1.5 text-xs text-slate-700 dark:text-zinc-300 font-medium">
                   <Building2 className="w-3.5 h-3.5 text-[#0072b1] dark:text-sky-400 shrink-0" />
                   <span className="min-w-0 break-words text-right text-[11px] leading-snug">
                     {profile.educationOrg}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 font-normal">
+                <div className="flex max-w-full items-center justify-end gap-1.5 text-xs text-slate-500 dark:text-zinc-400 font-normal">
                   <GraduationCap className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-400 shrink-0" />
                   <span className="min-w-0 break-words text-right text-[11px] leading-snug">
                     {profile.educationDegree}
