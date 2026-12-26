@@ -52,7 +52,7 @@ export const portfolioData = {
     educationDegree: "BSc (Hons) in Computer Science",
     currentRole: "Data, Operations & Systems Analyst",
     currentOrg: "Data, Operations & Systems",
-    connectionsCount: "500+",
+    connectionsCount: "LinkedIn",
     followersCount: "1.5k",
     openToWorkRoles: [
       "Data Analyst",
@@ -63,7 +63,6 @@ export const portfolioData = {
     email: "abdullahmetlo@gmail.com",
     github: "https://github.com/abdullahmetlo",
     linkedin: "https://www.linkedin.com/in/abdullahmetlo/",
-    twitter: "https://twitter.com",
   },
 
   experience: [
@@ -154,7 +153,7 @@ export const portfolioData = {
       credentialUrl: "https://aws.amazon.com/verification",
       image: "/certificates/aws-cloud-practitioner.webp",
       description:
-        "Training in AWS Cloud fundamentals, core infrastructure services, security best practices, architectural principles, and cloud economics.",
+        "AWS Cloud Practitioner Essentials training covering cloud fundamentals, core services, security and cloud economics.",
       skills: ["AWS Cloud", "EC2", "S3", "IAM", "Cloud Security", "Cloud Architecture"],
       iconType: "aws",
     },
@@ -166,7 +165,7 @@ export const portfolioData = {
       credentialUrl: "https://www.credly.com/org/cisco",
       image: "/certificates/cisco-data-science.webp",
       description:
-        "Comprehensive training in foundational data analysis, statistical methods, pipeline transformation, and exploratory modelling.",
+        "Foundational data analysis with Python, covering statistics, data preparation and exploratory analysis.",
       skills: ["Data Analysis", "Python", "Statistical Modelling", "Data Transformation", "Pipelines"],
       iconType: "cisco",
     },
@@ -178,7 +177,7 @@ export const portfolioData = {
       credentialUrl: "https://forage.com",
       image: "/certificates/santander-power-bi.webp",
       description:
-        "Engineered interactive executive dashboards, DAX queries, star schema data modelling, and business intelligence metrics.",
+        "Power BI training in data modelling, DAX and building interactive dashboards for reporting.",
       skills: ["Power BI", "DAX", "Data Modelling", "Business Intelligence", "KPI Dashboards"],
       iconType: "data",
     },
@@ -190,8 +189,8 @@ export const portfolioData = {
       credentialUrl: "https://www.linkedin.com/learning",
       image: "/certificates/linkedin-generative-ai.webp",
       description:
-        "Specialized coursework in LLM architectures, prompt engineering, agentic workflows, and ethical AI deployment pipelines.",
-      skills: ["Generative AI", "LLMs", "Prompt Engineering", "Agentic Systems", "AI Ethics"],
+        "Coursework on generative AI basics, prompt writing and responsible use of AI tools.",
+      skills: ["Generative AI", "Prompt Writing", "Responsible AI"],
       iconType: "ai",
     },
   ] as Certification[],
@@ -204,7 +203,7 @@ export const portfolioData = {
       description:
         "Online training and exam-preparation platform for the Saudi market, covering CompTIA Security+ and Network+, AWS Solutions Architect, PMI PMP, Cisco CCNA and BIM/Revit. Sole technical builder in a three-person team.",
       longDescription:
-        "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with hosting and DNS managed directly. Designed user roles and permissions and is building a custom learning management system so platform data stays within the company under Saudi data-protection requirements.",
+        "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with hosting and DNS managed directly. Designed user roles and permissions, and building a custom learning management system so platform data stays within the company under Saudi data-protection requirements.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
       image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy/",
@@ -217,11 +216,11 @@ export const portfolioData = {
       title: "TutorAi: Adaptive Learning System",
       category: "Machine Learning",
       description:
-        "University final year project: an adaptive AI learning platform that gauges student cognitive load through diagnostic testing during each session and adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
+        "University final year project: an adaptive AI tutoring system that adjusts problem difficulty based on student responses and cognitive load.",
       longDescription:
         "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to adjust problem difficulty as students answer. Piloted with five real students aged 7-21, measuring before-and-after learning improvement, with design decisions and changes documented throughout the dissertation.",
       image: "/projects/tutorai-preview.webp",
-      tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
+      tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Django", "Reinforcement Learning", "BART"],
       githubUrl: "https://github.com/abdullahmetlo/TutorAi",
       featured: true,
       metrics: "20% Better Adaptability in Pilot, Five Students Aged 7-21",
@@ -247,9 +246,9 @@ export const portfolioData = {
       title: "ELARA: Social Media Application",
       category: "Full-Stack",
       description:
-        "Social media web application built with Laravel on Linux, featuring user authentication, profiles, posting, comments, likes and seeded relational test data.",
+        "Social media web application built with Laravel on Linux, featuring user authentication, profiles, posting and seeded relational test data.",
       longDescription:
-        "Built with PHP Laravel, MySQL database schemas, and blade templating. Implemented relational data models for following and follower networks, media post feeds, interactions, secure user authentication, and responsive UI layouts.",
+        "Built with PHP Laravel, MySQL database schemas, and blade templating. Implemented relational data models, post feeds, secure user authentication and responsive UI layouts.",
       tags: ["PHP", "Laravel", "MySQL", "MVC Architecture", "Linux", "REST APIs", "Social Platform"],
       image: "/projects/elara-preview.webp",
       githubUrl: "https://github.com/abdullahmetlo/cs-348-web-apps",
@@ -262,14 +261,14 @@ export const portfolioData = {
       title: "Personal Portfolio & Resume Platform",
       category: "Full-Stack",
       description:
-        "Modern, high-performance portfolio and interactive CV built with Next.js 15, TypeScript, and Tailwind CSS. Features LinkedIn-style interactive experience, dynamic project categorisation, certification badges, and custom dark and light theme switching.",
+        "Modern, high-performance portfolio and interactive CV built with Next.js, TypeScript, and Tailwind CSS. Features LinkedIn-style interactive experience, dynamic project categorisation, certification badges, and custom dark and light theme switching.",
       longDescription:
         "Designed with an accessible, mobile-first design system utilising Tailwind CSS, Lucide icons, glassmorphism aesthetics, dynamic filtering, and interactive modals to effectively communicate data, operations and systems achievements.",
       image: "/projects/portfolio-preview.webp",
-      tags: ["Next.js 15", "TypeScript", "Tailwind CSS", "React", "Lucide Icons", "Responsive UI"],
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Lucide Icons", "Responsive UI"],
       githubUrl: "https://github.com/abdullahmetlo/abdullahmetlo-portfolio",
       featured: true,
-      metrics: "Interactive Next.js 15 & Tailwind Architecture",
+      metrics: "Interactive Next.js & Tailwind Architecture",
       accentColor: "from-[#0072b1] to-sky-500",
     },
   ] as Project[],

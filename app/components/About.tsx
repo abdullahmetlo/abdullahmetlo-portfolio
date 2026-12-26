@@ -185,8 +185,8 @@ export default function About() {
 
                 {/* Main Intro Text with Marker Highlighter Highlight */}
                 <p className="text-slate-800 font-sans text-sm sm:text-base leading-relaxed font-medium">
-                  Hi! I&apos;m <strong className="text-[#0072b1] font-bold">Abdullah</strong>, a data, operations and systems analyst who loves building{" "}
-                  <span className="relative inline-block px-1 bg-amber-200/80 rounded-xs font-semibold">creative web experiences</span>, solving tricky problems, and experimenting with cool tech.
+                  Hi! I&apos;m <strong className="text-[#0072b1] font-bold">Abdullah</strong>, a data, operations and systems analyst who works with{" "}
+                  <span className="relative inline-block px-1 bg-amber-200/80 rounded-xs font-semibold">SQL, Python and dashboards</span>, and builds systems that make messy operations clearer.
                 </p>
 
                 {/* Red Pen Cheeky Annotation with Blue Sharpie Curved Arrow */}
@@ -194,7 +194,7 @@ export default function About() {
                   <div className="text-xs font-mono text-rose-700 bg-rose-100/60 p-2.5 rounded-xs border border-rose-200 flex items-start gap-2">
                     <Pin className="w-4 h-4 text-rose-600 fill-rose-600/30" />
                     <span className="italic leading-snug">
-                      &quot;has been kicked out of slack channels for using the word &apos;y&apos;all&apos;&quot;
+                      Swansea Computer Science graduate, based in London. Into research analytics, football, coding, running and street photography.
                     </span>
                   </div>
 
@@ -208,7 +208,7 @@ export default function About() {
                         strokeLinecap="round"
                       />
                     </svg>
-                    <span>true story lol 💀</span>
+                    <span>that&apos;s me</span>
                   </div>
                 </div>
               </div>
@@ -389,8 +389,8 @@ export default function About() {
 
                   <div className="space-y-1.5">
                     {[
-                      { name: "Burgers", desc: "Smashed patty, melted cheddar, brioche" },
-                      { name: "Chocolate", desc: "Dark single-origin cacao" },
+                      { name: "Pizza", desc: "Proper crust, melted cheese" },
+                      { name: "Chocolate", desc: "A good milk chocolate" },
                       { name: "Good Coffee", desc: "Fresh espresso & pour-over" },
                     ].map((like) => (
                       <div

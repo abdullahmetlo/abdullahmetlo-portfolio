@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 const faqs = [
-  { q: "What roles are you looking for?", a: "Roles across data and business analysis, operations and systems, digital and e-commerce, and technical and product support." },
+  { q: "What roles are you looking for?", a: "Roles across data and business analysis, operations and systems, and technical and product support." },
   { q: "Where are you based?", a: "London, UK. I can work hybrid or on-site in Greater London, or remote in the UK." },
   { q: "When can you start?", a: "Immediately." },
   { q: "Do you need sponsorship?", a: "No. I hold a British passport and have full right to work in the UK." },

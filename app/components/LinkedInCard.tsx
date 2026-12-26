@@ -190,7 +190,7 @@ export default function LinkedInCard() {
                 rel="noopener noreferrer"
                 className="hover:underline cursor-pointer"
               >
-                {profile.connectionsCount} connections
+                View LinkedIn profile
               </a>
             </div>
 

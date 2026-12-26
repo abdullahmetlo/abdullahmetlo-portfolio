@@ -250,6 +250,18 @@ export default function Certifications() {
                 <div className="mb-2 text-[11px] font-mono text-slate-600 dark:text-zinc-400 font-medium">
                   <span>Skills</span>
                 </div>
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onTouchStart={(e) => e.stopPropagation()}
+                  className="mb-3 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#0072b1] px-4 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-[#005a8c]"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open certificate</span>
+                </a>
                 <div className="flex flex-wrap gap-1.5">
                   {cert.skills.map((skill, sIdx) => (
                     <span
@@ -320,13 +332,15 @@ export default function Certifications() {
                   </span>
                 ))}
               </div>
-              <button
-                onClick={() => window.open(selectedCert.image, "_blank")}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0072b1] hover:bg-[#005a8c] text-white text-xs font-semibold shadow-md transition-colors cursor-pointer self-start sm:self-auto"
+              <a
+                href={selectedCert.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0072b1] hover:bg-[#005a8c] text-white text-xs font-semibold shadow-md transition-colors cursor-pointer self-start sm:self-auto"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Open</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
