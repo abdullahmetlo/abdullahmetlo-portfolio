@@ -6,10 +6,10 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v5";
+const KEY = "hero-card-intro-v6";
 const BLACK_MS = 300;
 const REVEAL_MS = 1100;
-const HOLD_MS = 4000;
+const HOLD_MS = 3000;
 const RETURN_MS = 1400;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const RETURN_EASE = "cubic-bezier(0.22, 0.61, 0.21, 1)";
@@ -27,8 +27,8 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
     clear();
     document.documentElement.classList.add("intro-returning");
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
-    if (instant) { document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); return; }
-    setPhase("return");
+    if (instant) { window.dispatchEvent(new Event("hero-intro-returning")); document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); return; }
+    window.dispatchEvent(new Event("hero-intro-returning")); setPhase("return");
     timers.current.push(window.setTimeout(() => { document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); }, RETURN_MS));
   }, []);
 
@@ -99,7 +99,7 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
             className="absolute inset-0"
             style={{
               opacity: phase === "return" ? 0 : 1,
-              transition: `opacity ${duration}ms ease, backdrop-filter ${duration}ms ease`,
+              transition: `opacity ${duration}ms ease`, willChange: "opacity",
               backdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
               WebkitBackdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
               background: "radial-gradient(110% 110% at 50% 42%, rgba(0,114,177,0.22), rgba(0,0,0,0.96) 72%)",
@@ -124,7 +124,7 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
                 ? `translate(${box.dx}px, ${box.dy}px) scale(${cardScale})`
                 : "translate(0px, 0px) scale(1)",
               opacity: phase === "black" ? 0 : 1,
-              transition: `transform ${duration}ms ${phase === "return" ? RETURN_EASE : EASE}, opacity ${duration}ms ease, filter ${duration}ms ease`,
+              transition: `transform ${duration}ms ${phase === "return" ? RETURN_EASE : EASE}, opacity ${duration}ms ease`,
               filter: revealed
                 ? "drop-shadow(0 24px 60px rgba(0,114,177,0.45)) saturate(1.08)"
                 : "drop-shadow(0 0 0 rgba(0,114,177,0))",

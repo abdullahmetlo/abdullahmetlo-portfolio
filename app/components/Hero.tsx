@@ -11,7 +11,6 @@ import {
 import LinkedInCard from "./LinkedInCard";
 import HeroIntroZoom from "./HeroIntroZoom";
 import { portfolioData } from "../data/portfolioData";
-import { isCoarseOrSmall, whenIdle } from "../lib/defer";
 
 const GLYPHS = "!@#$%^&*<>[]{}|;:,.<>/?~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
@@ -21,11 +20,11 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
 
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    const go = () => { if (!isCoarseOrSmall()) { setStarted(true); return; } whenIdle(() => setStarted(true)); };
+    const go = () => setStarted(true);
     if (document.documentElement.classList.contains("intro-active")) {
       const on = () => go();
-      window.addEventListener("hero-intro-done", on, { once: true });
-      return () => window.removeEventListener("hero-intro-done", on);
+      window.addEventListener("hero-intro-returning", on, { once: true });
+      return () => window.removeEventListener("hero-intro-returning", on);
     }
     go();
   }, []);
@@ -33,7 +32,7 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
     if (!started) return;
     let iteration = 0;
     const maxIterations = 2;
-    const speed = 18;
+    const speed = 30;
 
     const interval = setInterval(() => {
       const solvedLength = Math.floor(iteration / maxIterations);
@@ -80,11 +79,11 @@ function InfiniteTypewriter() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [started, setStarted] = useState(false);
   useEffect(() => {
-    const go = () => { setPhraseIndex(0); setCurrentText(""); setIsDeleting(false); if (!isCoarseOrSmall()) { setStarted(true); return; } whenIdle(() => setStarted(true)); };
+    const go = () => { setPhraseIndex(0); setCurrentText(""); setIsDeleting(false); setStarted(true); };
     if (document.documentElement.classList.contains("intro-active")) {
       const on = () => go();
-      window.addEventListener("hero-intro-done", on, { once: true });
-      return () => window.removeEventListener("hero-intro-done", on);
+      window.addEventListener("hero-intro-returning", on, { once: true });
+      return () => window.removeEventListener("hero-intro-returning", on);
     }
     go();
   }, []);
