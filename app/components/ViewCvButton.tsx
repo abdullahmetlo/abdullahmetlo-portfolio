@@ -8,12 +8,21 @@ import {
   FileText,
   Maximize2,
   Minimize2,
+  Minus,
+  Plus,
   Printer,
+  RotateCcw,
   Share2,
   X,
 } from "lucide-react";
 
 const CV_PATH = "/cv/Abdullah_Metlo_CV.pdf";
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 1.25;
+
+const clampZoom = (value: number) =>
+  Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(value * 100) / 100));
 
 type ViewCvButtonProps = {
   className?: string;
@@ -25,10 +34,32 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   const [isClosing, setIsClosing] = useState(false);
   const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
   const [isExpanded, setIsExpanded] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [baseSize, setBaseSize] = useState<{ width: number; height: number } | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const zoomRef = useRef(1);
+
+  // Zoom around the centre of the visible area so the part being read
+  // stays in view; the sizer div gives the scroll container its pan area.
+  const applyZoom = useCallback((next: number) => {
+    const clamped = clampZoom(next);
+    const viewport = viewportRef.current;
+    const previous = zoomRef.current;
+    if (clamped === previous) return;
+    zoomRef.current = clamped;
+    setZoom(clamped);
+    if (!viewport) return;
+    const centreX = (viewport.scrollLeft + viewport.clientWidth / 2) / previous;
+    const centreY = (viewport.scrollTop + viewport.clientHeight / 2) / previous;
+    requestAnimationFrame(() => {
+      viewport.scrollLeft = centreX * clamped - viewport.clientWidth / 2;
+      viewport.scrollTop = centreY * clamped - viewport.clientHeight / 2;
+    });
+  }, []);
 
   const close = useCallback(() => {
     setIsClosing(true);
@@ -37,6 +68,8 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
       setIsClosing(false);
       setShareState("idle");
       setIsExpanded(false);
+      zoomRef.current = 1;
+      setZoom(1);
     }, 180);
   }, []);
 
@@ -49,6 +82,9 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
+      else if (event.key === "+" || event.key === "=") applyZoom(zoomRef.current * ZOOM_STEP);
+      else if (event.key === "-" || event.key === "_") applyZoom(zoomRef.current / ZOOM_STEP);
+      else if (event.key === "0") applyZoom(1);
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -57,7 +93,71 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
       window.removeEventListener("keydown", onKeyDown);
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     };
-  }, [close, isOpen]);
+  }, [applyZoom, close, isOpen]);
+
+  // Measure the un-zoomed viewport so the iframe keeps a fixed layout size
+  // and only its transform scale changes (no PDF relayout while zooming).
+  useEffect(() => {
+    if (!isOpen) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const measure = () =>
+      setBaseSize({ width: viewport.clientWidth, height: viewport.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [isOpen, isExpanded]);
+
+  // Ctrl/cmd-wheel (also trackpad pinch) and two-finger touch pinch.
+  // Events over the PDF itself go to the native viewer, which zooms
+  // internally; these handlers cover the surrounding viewport area,
+  // and the +/- buttons work everywhere.
+  useEffect(() => {
+    if (!isOpen) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      applyZoom(zoomRef.current * Math.exp(-event.deltaY * 0.0015));
+    };
+
+    let pinchStartDistance = 0;
+    let pinchStartZoom = 1;
+    const touchDistance = (touches: TouchList) =>
+      Math.hypot(
+        touches[0].clientX - touches[1].clientX,
+        touches[0].clientY - touches[1].clientY,
+      );
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return;
+      pinchStartDistance = touchDistance(event.touches);
+      pinchStartZoom = zoomRef.current;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length !== 2 || pinchStartDistance === 0) return;
+      event.preventDefault();
+      applyZoom(pinchStartZoom * (touchDistance(event.touches) / pinchStartDistance));
+    };
+    const onTouchEnd = () => {
+      pinchStartDistance = 0;
+    };
+
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+    viewport.addEventListener("touchend", onTouchEnd);
+    viewport.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      viewport.removeEventListener("wheel", onWheel);
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchmove", onTouchMove);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [applyZoom, isOpen]);
 
   const open = () => {
     onOpen?.();
@@ -187,12 +287,86 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
               </header>
 
               <div className={`relative min-h-0 flex-1 bg-gradient-to-br from-sky-100/70 via-white/30 to-[#0072b1]/15 dark:from-sky-500/10 dark:via-white/5 dark:to-[#0072b1]/20 ${isExpanded ? "p-0 sm:p-0" : "p-2 sm:p-4"}`}>
-                <iframe
-                  ref={frameRef}
-                  src={`${CV_PATH}#toolbar=0&navpanes=0&view=FitH`}
-                  title="Abdullah Metlo CV preview"
-                  className="h-full w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800"
-                />
+                <div
+                  ref={viewportRef}
+                  className="h-full w-full overflow-auto overscroll-contain"
+                  style={{ touchAction: "pan-x pan-y" }}
+                >
+                  <div
+                    style={
+                      baseSize
+                        ? {
+                            width: baseSize.width * zoom,
+                            height: baseSize.height * zoom,
+                            marginInline: zoom < 1 ? "auto" : undefined,
+                          }
+                        : { width: "100%", height: "100%" }
+                    }
+                  >
+                    <iframe
+                      ref={frameRef}
+                      src={`${CV_PATH}#toolbar=0&navpanes=0&view=FitH`}
+                      title="Abdullah Metlo CV preview"
+                      className="block rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800"
+                      style={
+                        baseSize
+                          ? {
+                              width: baseSize.width,
+                              height: baseSize.height,
+                              transform: `scale(${zoom})`,
+                              transformOrigin: "top left",
+                            }
+                          : { width: "100%", height: "100%" }
+                      }
+                    />
+                  </div>
+                </div>
+                <div
+                  className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/60 bg-white/70 p-1 shadow-[0_10px_24px_rgba(2,32,54,0.18),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/60"
+                  role="group"
+                  aria-label="CV zoom controls"
+                >
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(zoom / ZOOM_STEP)}
+                    disabled={zoom <= MIN_ZOOM}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-all hover:bg-white/90 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] disabled:cursor-not-allowed disabled:opacity-40 dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-sky-300"
+                    aria-label="Zoom out CV"
+                    title="Zoom out"
+                  >
+                    <Minus className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(1)}
+                    className="inline-flex h-11 min-w-16 items-center justify-center rounded-full px-2 text-sm font-semibold tabular-nums text-slate-700 transition-all hover:bg-white/90 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-sky-300"
+                    aria-label={`CV zoom ${Math.round(zoom * 100)} percent. Reset zoom`}
+                    aria-live="polite"
+                    title="Reset zoom to 100%"
+                  >
+                    {Math.round(zoom * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(zoom * ZOOM_STEP)}
+                    disabled={zoom >= MAX_ZOOM}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-all hover:bg-white/90 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] disabled:cursor-not-allowed disabled:opacity-40 dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-sky-300"
+                    aria-label="Zoom in CV"
+                    title="Zoom in"
+                  >
+                    <Plus className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(1)}
+                    disabled={zoom === 1}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition-all hover:bg-white/90 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] disabled:cursor-not-allowed disabled:opacity-40 dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-sky-300"
+                    aria-label="Reset CV zoom"
+                    title="Reset zoom"
+                  >
+                    <RotateCcw className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={toggleExpanded}
