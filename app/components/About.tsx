@@ -184,7 +184,7 @@ export default function About() {
                   <div className="text-xs font-mono text-rose-700 bg-rose-100/60 p-2.5 rounded-xs border border-rose-200 flex items-start gap-2">
                     <Pin className="w-4 h-4 text-rose-600 fill-rose-600/30" />
                     <span className="italic leading-snug">
-                      Swansea Computer Science graduate, based in London. Into research analytics, football, coding, running and street photography.
+                      Once got kicked out of a Slack channel for saying y&apos;all too much. True story lol.
                     </span>
                   </div>
 

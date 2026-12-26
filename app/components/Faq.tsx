@@ -7,7 +7,21 @@ const faqs = [
   { q: "When can you start?", a: "Immediately." },
   { q: "Do you need sponsorship?", a: "No. I hold a British passport and have full right to work in the UK." },
   { q: "What are your strongest tools?", a: "SQL, Python, Excel and Git/GitHub, with strong Power BI and HubSpot." },
-  { q: "How can I contact you?", a: "Use the contact form below, email abdullahmetlo@gmail.com, or message me on LinkedIn." },
+  {
+    q: "How can I contact you?",
+    a: (
+      <>
+        Use the contact form below, email{" "}
+        <a
+          href="mailto:abdullahmetlo@gmail.com"
+          className="font-semibold text-[#0072b1] underline decoration-[#0072b1]/40 underline-offset-2 transition hover:decoration-[#0072b1] dark:text-sky-400 dark:decoration-sky-400/40 dark:hover:decoration-sky-400"
+        >
+          abdullahmetlo@gmail.com
+        </a>
+        , or message me on LinkedIn.
+      </>
+    ),
+  },
 ];
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
