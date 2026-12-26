@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v7";
+const KEY = "hero-card-intro-v8";
 const BLACK_MS = 300;
 const REVEAL_MS = 1100;
 const HOLD_MS = 2000;
@@ -116,9 +116,9 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
           />
           <p
             aria-hidden="true"
-            className="absolute left-0 right-0 text-center text-white/90 font-light tracking-[0.18em] uppercase text-sm sm:text-base px-6"
+            className="absolute left-0 right-0 text-center text-white font-light tracking-[0.14em] uppercase text-[clamp(1.65rem,6vw,3.5rem)] leading-tight px-6"
             style={{
-              top: "max(4vh, 28px)",
+              top: "max(3.5vh, 24px)",
               opacity: revealed ? 1 : 0,
               transform: revealed ? "translateY(0)" : "translateY(10px)",
               transition: `opacity ${duration}ms ease, transform ${duration}ms ${EASE}`,
