@@ -517,3 +517,22 @@ body {
 .intro-active .hero-enter-left,.intro-done .hero-enter-left{animation:none}
 .intro-active .hero-enter-right{animation-play-state:paused}
 .intro-active.intro-returning .hero-enter-right{animation-play-state:running}
+
+/* Contact form success: circle draws closed, tick draws, small bounce */
+.contact-success-mark{transform-origin:center;animation:contactSuccessBounce .55s cubic-bezier(.34,1.56,.64,1) .95s both}
+.contact-success-fill{fill:rgba(0,114,177,.10);opacity:0;animation:contactSuccessFill .45s ease-out .55s both}
+.dark .contact-success-fill{fill:rgba(0,114,177,.22)}
+.contact-success-track{stroke:rgba(0,114,177,.18);stroke-width:3}
+.contact-success-circle{stroke:#0072b1;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:center;animation:contactSuccessCircle .75s cubic-bezier(.65,0,.35,1) both}
+.dark .contact-success-circle{stroke:#38bdf8}
+.contact-success-tick{stroke:#10b981;stroke-width:5;stroke-dasharray:44;stroke-dashoffset:0;animation:contactSuccessTick .45s cubic-bezier(.65,0,.35,1) .62s both}
+.contact-success-copy{animation:contactSuccessCopy .45s ease-out .75s both}
+@keyframes contactSuccessCircle{from{stroke-dashoffset:214}to{stroke-dashoffset:0}}
+@keyframes contactSuccessTick{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+@keyframes contactSuccessFill{from{opacity:0}to{opacity:1}}
+@keyframes contactSuccessBounce{0%{transform:scale(1)}35%{transform:scale(1.09)}65%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes contactSuccessCopy{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .contact-success-mark,.contact-success-fill,.contact-success-circle,.contact-success-tick,.contact-success-copy{animation:none!important}
+ .contact-success-fill{opacity:1}
+}

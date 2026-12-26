@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mail, MapPin, Send, MessageSquare, CheckCircle2, AlertCircle, RefreshCw, Linkedin, Github } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Mail, MapPin, Send, MessageSquare, AlertCircle, RefreshCw, Linkedin, Github } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 interface StatusMessage {
@@ -22,6 +22,11 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<StatusMessage | null>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (submitted) successHeadingRef.current?.focus();
+  }, [submitted]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,14 +168,34 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <div className="bg-white/85 dark:bg-zinc-950/85 border border-slate-200/90 dark:border-zinc-800/90 rounded-2xl p-6 sm:p-8 shadow-lg dark:shadow-xl dark:shadow-black/80">
               {submitted ? (
-                <div className="py-12 flex flex-col items-center justify-center text-center">
-                  <div className="w-14 h-14 rounded-full bg-[#0072b1]/10 dark:bg-[#0072b1]/20 text-[#0072b1] dark:text-sky-400 flex items-center justify-center mb-4 border border-[#0072b1]/30 dark:border-[#0072b1]/40">
-                    <CheckCircle2 className="w-8 h-8" />
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="py-12 flex flex-col items-center justify-center text-center"
+                >
+                  <div className="contact-success-mark mb-4" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none">
+                      <circle cx="40" cy="40" r="34" className="contact-success-fill" />
+                      <circle cx="40" cy="40" r="34" className="contact-success-track" />
+                      <circle cx="40" cy="40" r="34" className="contact-success-circle" />
+                      <path
+                        d="M26 41.5 L36 51 L55 30"
+                        className="contact-success-tick"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </div>
-                  <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
+                  <span className="contact-success-copy text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
                     HTTP 200 OK
                   </span>
-                  <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Message Received!</h4>
+                  <h4
+                    ref={successHeadingRef}
+                    tabIndex={-1}
+                    className="contact-success-copy text-xl font-bold text-slate-900 dark:text-white mb-2 focus:outline-none"
+                  >
+                    Message Received!
+                  </h4>
                   <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-sm mb-6">
                     {statusMessage?.text || "Thank you for contacting me. I will review your message and reply promptly."}
                   </p>
