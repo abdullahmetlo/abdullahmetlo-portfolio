@@ -45,9 +45,6 @@ export default function Projects() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0072b1]/10 text-[#0072b1] dark:text-sky-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
-              Portfolio & Engineering Works
-            </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Featured Systems & Applications
             </h2>

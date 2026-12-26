@@ -9,6 +9,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import LinkedInCard from "./LinkedInCard";
+import HeroIntroZoom from "./HeroIntroZoom";
 import { portfolioData } from "../data/portfolioData";
 import { isCoarseOrSmall, whenIdle } from "../lib/defer";
 
@@ -176,7 +177,7 @@ export default function Hero() {
 
           {/* Left Column: Floating LinkedIn Profile Card */}
           <div className="hero-enter-left lg:col-span-5 flex justify-center lg:justify-start">
-            <LinkedInCard />
+            <HeroIntroZoom><LinkedInCard /></HeroIntroZoom>
           </div>
 
           {/* Right Column: Decrypted Hello World & Infinite Rotating Typewriter */}
