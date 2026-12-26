@@ -57,17 +57,54 @@ export default function Skills() {
 
   const categories = ["All", "Frontend", "Backend", "Data & ML", "DevOps & Tools"];
 
-  // Industry-prioritized tech stack order using authentic official Devicon SVG icons
+  // Ordered by importance (tool grades), least important at the bottom; all icons kept
   const techStack: TechItem[] = [
+    { name: "SQL", category: "Data & ML", iconSrc: "/icons/tech/sql.svg" },
     {
       name: "Python",
       category: "Backend",
       iconSrc: "/icons/tech/python.svg",
     },
+    { name: "Excel", category: "Data & ML", iconSrc: "/icons/tech/excel.svg" },
+    {
+      name: "Git",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/git.svg",
+    },
+    {
+      name: "GitHub",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/github.svg",
+      isMonochrome: true,
+    },
+    { name: "Power BI", category: "Data & ML", iconSrc: "/icons/tech/powerbi.svg" },
+    { name: "HubSpot", category: "DevOps & Tools", iconSrc: "/icons/tech/hubspot.svg" },
+    {
+      name: "AWS",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/aws.svg",
+    },
+    { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg" },
     {
       name: "TypeScript",
       category: "Frontend",
       iconSrc: "/icons/tech/typescript.svg",
+    },
+    { name: "Notion", category: "DevOps & Tools", iconSrc: "/icons/tech/notion.svg", isMonochrome: true },
+    { name: "Figma", category: "Frontend", iconSrc: "/icons/tech/figma.svg" },
+    { name: "Miro", category: "DevOps & Tools", iconSrc: "/icons/tech/miro.svg" },
+    { name: "Tableau", category: "Data & ML", iconSrc: "/icons/tech/tableau.svg" },
+    { name: "dbt", category: "Data & ML", iconSrc: "/icons/tech/dbt.svg" },
+    { name: "BigQuery", category: "Data & ML", iconSrc: "/icons/tech/googlebigquery.svg" },
+    {
+      name: "Docker",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/docker.svg",
+    },
+    {
+      name: "Postman",
+      category: "DevOps & Tools",
+      iconSrc: "/icons/tech/postman.svg",
     },
     {
       name: "React",
@@ -89,16 +126,6 @@ export default function Skills() {
       name: "PostgreSQL",
       category: "Backend",
       iconSrc: "/icons/tech/postgresql.svg",
-    },
-    {
-      name: "Docker",
-      category: "DevOps & Tools",
-      iconSrc: "/icons/tech/docker.svg",
-    },
-    {
-      name: "AWS",
-      category: "DevOps & Tools",
-      iconSrc: "/icons/tech/aws.svg",
     },
     {
       name: "PyTorch",
@@ -136,17 +163,6 @@ export default function Skills() {
       iconSrc: "/icons/tech/tailwindcss.svg",
     },
     {
-      name: "Git",
-      category: "DevOps & Tools",
-      iconSrc: "/icons/tech/git.svg",
-    },
-    {
-      name: "GitHub",
-      category: "DevOps & Tools",
-      iconSrc: "/icons/tech/github.svg",
-      isMonochrome: true,
-    },
-    {
       name: "MongoDB",
       category: "Backend",
       iconSrc: "/icons/tech/mongodb.svg",
@@ -172,11 +188,6 @@ export default function Skills() {
       iconSrc: "/icons/tech/firebase.svg",
     },
     {
-      name: "Postman",
-      category: "DevOps & Tools",
-      iconSrc: "/icons/tech/postman.svg",
-    },
-    {
       name: "GraphQL",
       category: "Backend",
       iconSrc: "/icons/tech/graphql.svg",
@@ -196,22 +207,11 @@ export default function Skills() {
       category: "DevOps & Tools",
       iconSrc: "/icons/tech/vscode.svg",
     },
-    { name: "SQL", category: "Data & ML", iconSrc: "/icons/tech/sql.svg" },
-    { name: "Power BI", category: "Data & ML", iconSrc: "/icons/tech/powerbi.svg" },
-    { name: "Excel", category: "Data & ML", iconSrc: "/icons/tech/excel.svg" },
     { name: "Supabase", category: "Backend", iconSrc: "/icons/tech/supabase.svg" },
     { name: "Cloudflare", category: "DevOps & Tools", iconSrc: "/icons/tech/cloudflare.svg" },
     { name: "BeautifulSoup", category: "Data & ML", iconSrc: "/icons/tech/beautifulsoup.svg" },
     { name: "Laravel", category: "Backend", iconSrc: "/icons/tech/laravel.svg" },
     { name: "PHP", category: "Backend", iconSrc: "/icons/tech/php.svg" },
-    { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg" },
-    { name: "Tableau", category: "Data & ML", iconSrc: "/icons/tech/tableau.svg" },
-    { name: "dbt", category: "Data & ML", iconSrc: "/icons/tech/dbt.svg" },
-    { name: "BigQuery", category: "Data & ML", iconSrc: "/icons/tech/googlebigquery.svg" },
-    { name: "HubSpot", category: "DevOps & Tools", iconSrc: "/icons/tech/hubspot.svg" },
-    { name: "Notion", category: "DevOps & Tools", iconSrc: "/icons/tech/notion.svg", isMonochrome: true },
-    { name: "Figma", category: "Frontend", iconSrc: "/icons/tech/figma.svg" },
-    { name: "Miro", category: "DevOps & Tools", iconSrc: "/icons/tech/miro.svg" },
     { name: "JUnit", category: "Backend", iconSrc: "/icons/tech/junit5.svg" },
     { name: "Premiere Pro", category: "DevOps & Tools", iconSrc: "/icons/tech/adobepremierepro.svg" },
   ];
@@ -285,13 +285,6 @@ export default function Skills() {
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-center text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-          Very strong: SQL, Python, Excel, Git and GitHub. Strong: Power BI, HubSpot, AWS,
-          Notion, Figma, Miro, MySQL and TypeScript. Working knowledge: Tableau, dbt,
-          BigQuery, Docker, REST APIs and Postman. Exposure only: GA4, Jira, Confluence,
-          Snowflake, Airflow, Salesforce and Looker.
-        </p>
 
       </div>
     </section>

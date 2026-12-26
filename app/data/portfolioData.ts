@@ -207,7 +207,7 @@ export const portfolioData = {
         "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with hosting and DNS managed directly. Designed user roles and permissions and is building a custom learning management system so platform data stays within the company under Saudi data-protection requirements.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
       image: "/projects/eredi-preview.webp",
-      liveUrl: "https://eredi.academy",
+      liveUrl: "https://eredi.academy/",
       featured: true,
       metrics: "Sole Technical Builder, Three-Person Team",
       accentColor: "from-[#0072b1] to-sky-500",
@@ -217,9 +217,9 @@ export const portfolioData = {
       title: "TutorAi: Adaptive Learning System",
       category: "Machine Learning",
       description:
-        "University final year project: an adaptive AI learning platform that gauges student cognitive load through real-time diagnostic testing and dynamically adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
+        "University final year project: an adaptive AI learning platform that gauges student cognitive load through diagnostic testing during each session and adjusts curriculum difficulty. Features cognitive strain tracking, personalized summaries, parent analytics, and engagement gamification.",
       longDescription:
-        "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to modulate problem difficulty in real-time. Piloted with five real students aged 7-21, measuring before-and-after learning improvement, with design decisions and changes documented throughout the dissertation.",
+        "Engineered an intelligent tutoring system that evaluates cognitive load, hint usage, and response patterns to adjust problem difficulty as students answer. Piloted with five real students aged 7-21, measuring before-and-after learning improvement, with design decisions and changes documented throughout the dissertation.",
       image: "/projects/tutorai-preview.webp",
       tags: ["AI / Machine Learning", "Adaptive Learning", "Python", "Parent Analytics", "Gamification", "EdTech"],
       githubUrl: "https://github.com/abdullahmetlo/TutorAi",

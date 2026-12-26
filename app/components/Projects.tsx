@@ -89,6 +89,18 @@ export default function Projects() {
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#0072b1] dark:group-hover:text-sky-400 transition-colors">
                       {project.title}
                     </h3>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 break-all font-mono text-xs font-semibold text-[#0072b1] underline decoration-[#0072b1]/40 underline-offset-4 transition-colors hover:text-sky-600 hover:decoration-sky-600 dark:text-sky-400 dark:decoration-sky-400/40 dark:hover:text-sky-300 dark:hover:decoration-sky-300"
+                        aria-label={`Visit ${project.title} at ${project.liveUrl}`}
+                      >
+                        <span>{project.liveUrl}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                    )}
                   </div>
 
                   {/* Links */}
