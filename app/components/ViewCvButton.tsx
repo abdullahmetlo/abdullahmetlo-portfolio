@@ -35,9 +35,10 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
   const [isExpanded, setIsExpanded] = useState(false);
   const [zoom, setZoom] = useState(1);
-  const [baseSize, setBaseSize] = useState<{ width: number; height: number } | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const [renderError, setRenderError] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const frameRef = useRef<HTMLIFrameElement>(null);
+  const pagesRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -95,19 +96,73 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
     };
   }, [applyZoom, close, isOpen]);
 
-  // Measure the un-zoomed viewport so the iframe keeps a fixed layout size
-  // and only its transform scale changes (no PDF relayout while zooming).
+  // Render PDF pages to canvas with pdf.js (lazy chunk, only on open).
+  // iOS Safari renders a PDF iframe at its own page width and clips the
+  // right edge regardless of iframe size/FitH, so scaling the iframe
+  // could never un-clip it. Canvas pages fit the container width at
+  // 100%, centre below 100%, and pan only above 100%.
   useEffect(() => {
     if (!isOpen) return;
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const measure = () =>
-      setBaseSize({ width: viewport.clientWidth, height: viewport.clientHeight });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, [isOpen, isExpanded]);
+    let cancelled = false;
+    let renderTimer: number | undefined;
+    const tasks: { cancel: () => void }[] = [];
+
+    const render = async () => {
+      try {
+        const pdfjs = await import("pdfjs-dist");
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+          "pdfjs-dist/build/pdf.worker.min.mjs",
+          import.meta.url,
+        ).toString();
+        const doc = await pdfjs.getDocument(CV_PATH).promise;
+        if (cancelled) return;
+        setPageCount(doc.numPages);
+        const container = pagesRef.current;
+        const viewport = viewportRef.current;
+        if (!container || !viewport) return;
+        const cssWidth = Math.max(280, viewport.clientWidth * zoomRef.current);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        for (let n = 1; n <= doc.numPages; n++) {
+          const page = await doc.getPage(n);
+          if (cancelled) return;
+          const base = page.getViewport({ scale: 1 });
+          const scale = (cssWidth / base.width) * dpr;
+          const pageViewport = page.getViewport({ scale });
+          let canvas = container.children[n - 1] as HTMLCanvasElement | undefined;
+          if (!canvas) {
+            canvas = document.createElement("canvas");
+            canvas.className =
+              "block h-auto w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800";
+            canvas.setAttribute("role", "img");
+            canvas.setAttribute("aria-label", `Abdullah Metlo CV page ${n}`);
+            container.appendChild(canvas);
+          }
+          canvas.width = Math.floor(pageViewport.width);
+          canvas.height = Math.floor(pageViewport.height);
+          const context = canvas.getContext("2d");
+          if (!context) continue;
+          const task = page.render({ canvasContext: context, viewport: pageViewport });
+          tasks.push(task);
+          await task.promise.catch(() => undefined);
+        }
+      } catch {
+        if (!cancelled) setRenderError(true);
+      }
+    };
+
+    renderTimer = window.setTimeout(render, 120);
+    const onResize = () => {
+      window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(render, 200);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(renderTimer);
+      window.removeEventListener("resize", onResize);
+      tasks.forEach((task) => task.cancel());
+    };
+  }, [isOpen, isExpanded, zoom]);
 
   // Ctrl/cmd-wheel (also trackpad pinch) and two-finger touch pinch.
   // Events over the PDF itself go to the native viewer, which zooms
@@ -193,14 +248,7 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   };
 
   const print = () => {
-    try {
-      const frameWindow = frameRef.current?.contentWindow;
-      if (!frameWindow) throw new Error("CV preview is not ready");
-      frameWindow.focus();
-      frameWindow.print();
-    } catch {
-      window.open(CV_PATH, "_blank", "noopener,noreferrer");
-    }
+    window.open(CV_PATH, "_blank", "noopener,noreferrer");
   };
 
   const toggleExpanded = async () => {
@@ -292,34 +340,29 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                   className="h-full w-full overflow-auto overscroll-contain"
                   style={{ touchAction: "pan-x pan-y" }}
                 >
-                  <div
-                    style={
-                      baseSize
-                        ? {
-                            width: baseSize.width * zoom,
-                            height: baseSize.height * zoom,
-                            marginInline: zoom < 1 ? "auto" : undefined,
-                          }
-                        : { width: "100%", height: "100%" }
-                    }
-                  >
-                    <iframe
-                      ref={frameRef}
-                      src={`${CV_PATH}#toolbar=0&navpanes=0&view=FitH`}
-                      title="Abdullah Metlo CV preview"
-                      className="block rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800"
-                      style={
-                        baseSize
-                          ? {
-                              width: baseSize.width,
-                              height: baseSize.height,
-                              transform: `scale(${zoom})`,
-                              transformOrigin: "top left",
-                            }
-                          : { width: "100%", height: "100%" }
+                  {renderError ? (
+                    <div className="flex h-full items-center justify-center p-6 text-center">
+                      <a
+                        href={CV_PATH}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-xl bg-[#0072b1] px-5 py-3 text-sm font-semibold text-white"
+                      >
+                        Open CV PDF
+                      </a>
+                    </div>
+                  ) : (
+                    <div
+                      ref={pagesRef}
+                      className="mx-auto flex flex-col gap-3"
+                      style={{ width: `${zoom * 100}%` }}
+                      aria-label={
+                        pageCount
+                          ? `Abdullah Metlo CV preview, ${pageCount} pages`
+                          : "Loading CV preview"
                       }
                     />
-                  </div>
+                  )}
                 </div>
                 <div
                   className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/60 bg-white/70 p-1 shadow-[0_10px_24px_rgba(2,32,54,0.18),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/60"
