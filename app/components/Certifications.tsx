@@ -34,22 +34,56 @@ export default function Certifications() {
   const lastXRef = useRef(0);
   const lastTimeRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
+  // Once the user drives the carousel themselves, auto-swipe stops
+  // for good so it can never yank them back to the first card.
+  const userDrivenRef = useRef(false);
 
-  // Card width varies by breakpoint; measure it (plus the 24px gap)
-  // instead of assuming 360px, which misaligned every step on mobile.
-  const stepWidth = () => {
-    const first = carouselRef.current?.firstElementChild as HTMLElement | null;
-    return first ? first.offsetWidth + 24 : 384;
-  };
+  // Reachable resting positions, one per card. The last card's
+  // start can sit beyond maxScroll (wide screens show most cards
+  // at once), so clamp it to maxScroll: that is the position where
+  // the 4th card is fully in view. Stepping between these targets
+  // (instead of a fixed step) is what lets Next actually reach the
+  // last card instead of snapping back to an earlier one.
+  const snapTargets = useCallback((): number[] => {
+    const el = carouselRef.current;
+    if (!el) return [0];
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const elRect = el.getBoundingClientRect();
+    const targets = Array.from(el.children).map((child) => {
+      const pos =
+        (child as HTMLElement).getBoundingClientRect().left -
+        elRect.left +
+        el.scrollLeft;
+      return Math.max(0, Math.min(maxScroll, Math.round(pos)));
+    });
+    return Array.from(new Set(targets)).sort((a, b) => a - b);
+  }, []);
 
-  // Smooth scroll helper: always land exactly on a card boundary
+  const nearestTargetIndex = useCallback(
+    (targets: number[], scrollLeft: number) =>
+      targets.reduce(
+        (best, target, i) =>
+          Math.abs(target - scrollLeft) < Math.abs(targets[best] - scrollLeft)
+            ? i
+            : best,
+        0
+      ),
+    []
+  );
+
+  // Smooth scroll helper: move one card from the nearest resting
+  // position, clamped to the reachable targets.
   const scroll = (direction: "left" | "right") => {
     const el = carouselRef.current;
     if (!el) return;
-    const step = stepWidth();
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    const target = Math.round(el.scrollLeft / step) * step + (direction === "left" ? -step : step);
-    el.scrollTo({ left: Math.max(0, Math.min(maxScroll, target)), behavior: "smooth" });
+    userDrivenRef.current = true;
+    const targets = snapTargets();
+    const current = nearestTargetIndex(targets, el.scrollLeft);
+    const next = Math.max(
+      0,
+      Math.min(targets.length - 1, current + (direction === "left" ? -1 : 1))
+    );
+    el.scrollTo({ left: targets[next], behavior: "smooth" });
   };
 
   // Continuous gentle auto-swipe
@@ -58,19 +92,14 @@ export default function Certifications() {
 
     // Pause auto-swipe while the section is off-screen or tab hidden.
     return visibleInterval("certifications", 4500, () => {
-      if (!carouselRef.current) return;
+      if (!carouselRef.current || userDrivenRef.current) return;
       const el = carouselRef.current;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-
-      if (el.scrollLeft >= maxScroll - 15) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        const step = stepWidth();
-        const target = Math.round(el.scrollLeft / step) * step + step;
-        el.scrollTo({ left: Math.min(maxScroll, target), behavior: "smooth" });
-      }
+      const targets = snapTargets();
+      const current = nearestTargetIndex(targets, el.scrollLeft);
+      const next = current >= targets.length - 1 ? 0 : current + 1;
+      el.scrollTo({ left: targets[next], behavior: "smooth" });
     });
-  }, [isHovered, isDragging, selectedCert]);
+  }, [isHovered, isDragging, selectedCert, snapTargets, nearestTargetIndex]);
 
   // Window-level mouse up / move for seamless, glitch-free dragging
   useEffect(() => {
@@ -110,10 +139,8 @@ export default function Certifications() {
           if (!el || Math.abs(currentVelocity) < 0.5) {
             if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
             if (el) {
-              const first = el.firstElementChild as HTMLElement | null;
-              const step = first ? first.offsetWidth + 24 : 384;
-              const maxScroll = el.scrollWidth - el.clientWidth;
-              const target = Math.max(0, Math.min(maxScroll, Math.round(el.scrollLeft / step) * step));
+              const targets = snapTargets();
+              const target = targets[nearestTargetIndex(targets, el.scrollLeft)];
               el.scrollTo({ left: target, behavior: "smooth" });
             }
             window.setTimeout(() => setIsGliding(false), 350);
@@ -135,11 +162,12 @@ export default function Certifications() {
       window.removeEventListener("mouseup", handleGlobalMouseUp);
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
-  }, []);
+  }, [snapTargets, nearestTargetIndex]);
 
   // Mouse Down on Carousel
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!carouselRef.current) return;
+    userDrivenRef.current = true;
     if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     setIsGliding(false);
 
@@ -204,7 +232,7 @@ export default function Certifications() {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onMouseDown={handleMouseDown}
-          onTouchStart={() => setIsHovered(true)}
+          onTouchStart={() => { userDrivenRef.current = true; setIsHovered(true); }}
           onTouchEnd={() => setIsHovered(false)}
           className={`flex gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none ${isDragging || isGliding
             ? "cursor-grabbing select-none"
@@ -212,10 +240,10 @@ export default function Certifications() {
             }`}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {certifications.map((cert: Certification) => (
+          {certifications.map((cert: Certification, certIndex: number) => (
             <div
               key={cert.id}
-              className="w-[320px] sm:w-[360px] shrink-0 bg-white/90 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 hover:border-[#0072b1]/60 dark:hover:border-[#0072b1]/60 rounded-2xl p-5 sm:p-6 shadow-lg dark:shadow-xl dark:shadow-black/80 flex flex-col justify-between snap-start group transition-all duration-300 relative overflow-hidden"
+              className={`w-[320px] sm:w-[360px] shrink-0 bg-white/90 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 hover:border-[#0072b1]/60 dark:hover:border-[#0072b1]/60 rounded-2xl p-5 sm:p-6 shadow-lg dark:shadow-xl dark:shadow-black/80 flex flex-col justify-between ${certIndex === certifications.length - 1 ? "snap-end" : "snap-start"} group transition-all duration-300 relative overflow-hidden`}
             >
               {/* Top Accent Gradient Line */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0072b1] via-sky-400 to-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />

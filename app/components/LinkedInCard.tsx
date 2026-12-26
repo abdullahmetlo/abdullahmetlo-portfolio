@@ -22,6 +22,8 @@ export default function LinkedInCard() {
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
 
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -56,6 +58,33 @@ export default function LinkedInCard() {
     }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isPhotoModalOpen]);
+
+  // Close "More options" menu on Escape (returning focus to its
+  // button) or on a click/tap outside it.
+  useEffect(() => {
+    if (!showMoreMenu) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowMoreMenu(false);
+        moreButtonRef.current?.focus();
+      }
+    };
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (
+        !moreMenuRef.current?.contains(target) &&
+        !moreButtonRef.current?.contains(target)
+      ) {
+        setShowMoreMenu(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [showMoreMenu]);
 
   return (
     <>
@@ -221,7 +250,10 @@ export default function LinkedInCard() {
               {/* More Menu Dropdown */}
               <div className="relative">
                 <button
+                  ref={moreButtonRef}
                   onClick={() => setShowMoreMenu(!showMoreMenu)}
+                  aria-haspopup="menu"
+                  aria-expanded={showMoreMenu}
                   className="p-2 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors"
                   aria-label="More options"
                 >
@@ -229,7 +261,7 @@ export default function LinkedInCard() {
                 </button>
 
                 {showMoreMenu && (
-                  <div className="absolute right-0 bottom-full mb-2 w-48 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl py-1.5 z-40 text-xs">
+                  <div ref={moreMenuRef} role="menu" className="absolute right-0 bottom-full mb-2 w-48 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl py-1.5 z-40 text-xs">
                     <a
                       href={profile.linkedin}
                       target="_blank"

@@ -19,7 +19,7 @@ export default function Footer() {
                 {portfolioData.profile.name}
               </div>
               <div className="break-words text-xs leading-relaxed text-slate-500 dark:text-zinc-500 font-mono">
-                BSc Computer Science • {portfolioData.profile.location}
+                {`BSc Computer Science • ${portfolioData.profile.location}`}
               </div>
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function Footer() {
           {/* Copyright & Back to Top */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs leading-relaxed text-slate-500 dark:text-zinc-500 md:justify-end">
             <span>
-              © {new Date().getFullYear()} {portfolioData.profile.name}.
+              {`© ${new Date().getFullYear()} ${portfolioData.profile.name}.`}
             </span>
             <a
               href="#home"

@@ -125,8 +125,8 @@ export default function About() {
               <span>✦ SCRAPBOOK DUMP ✦</span>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none relative inline-block">
-              Get to{" "}
+            <h2 aria-label="Get to know me" className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none relative inline-block">
+              {"Get to "}
               <span className="text-[#0072b1] dark:text-sky-400 italic font-serif">know me</span>
 
               {/* Cyan Sharpie Marker Hand-Drawn Underline Under Title */}
@@ -175,7 +175,7 @@ export default function About() {
 
                 {/* Main Intro Text with Marker Highlighter Highlight */}
                 <p className="text-slate-800 font-sans text-sm sm:text-base leading-relaxed font-medium">
-                  Hi! I&apos;m <strong className="text-[#0072b1] font-bold">Abdullah</strong>, a data, operations and systems analyst who works with{" "}
+                  {"Hi! I'm "}<strong className="text-[#0072b1] font-bold">Abdullah</strong>{", a data, operations and systems analyst who works with "}
                   <span className="relative inline-block px-1 bg-amber-200/80 rounded-xs font-semibold">SQL, Python and dashboards</span>, and builds systems that make messy operations clearer.
                 </p>
 

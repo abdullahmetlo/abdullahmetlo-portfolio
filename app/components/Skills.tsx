@@ -9,6 +9,9 @@ interface TechItem {
   category: "Frontend" | "Backend" | "Data & ML" | "DevOps & Tools";
   iconSrc: string;
   isMonochrome?: boolean;
+  // Dark brand artwork that disappears on dark tiles; shown on a
+  // light chip in dark mode instead of distorting it with filters.
+  lightBackdrop?: boolean;
 }
 
 export default function Skills() {
@@ -83,8 +86,9 @@ export default function Skills() {
       name: "AWS",
       category: "DevOps & Tools",
       iconSrc: "/icons/tech/aws.svg",
+      lightBackdrop: true,
     },
-    { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg" },
+    { name: "MySQL", category: "Backend", iconSrc: "/icons/tech/mysql.svg", lightBackdrop: true },
     {
       name: "TypeScript",
       category: "Frontend",
@@ -141,11 +145,13 @@ export default function Skills() {
       name: "Pandas",
       category: "Data & ML",
       iconSrc: "/icons/tech/pandas.svg",
+      lightBackdrop: true,
     },
     {
       name: "Django",
       category: "Backend",
       iconSrc: "/icons/tech/django.svg",
+      lightBackdrop: true,
     },
     {
       name: "FastAPI",
@@ -211,7 +217,7 @@ export default function Skills() {
     { name: "Cloudflare", category: "DevOps & Tools", iconSrc: "/icons/tech/cloudflare.svg" },
     { name: "BeautifulSoup", category: "Data & ML", iconSrc: "/icons/tech/beautifulsoup.svg" },
     { name: "Laravel", category: "Backend", iconSrc: "/icons/tech/laravel.svg" },
-    { name: "PHP", category: "Backend", iconSrc: "/icons/tech/php.svg" },
+    { name: "PHP", category: "Backend", iconSrc: "/icons/tech/php.svg", lightBackdrop: true },
     { name: "JUnit", category: "Backend", iconSrc: "/icons/tech/junit5.svg" },
     { name: "Premiere Pro", category: "DevOps & Tools", iconSrc: "/icons/tech/adobepremierepro.svg" },
   ];
@@ -265,7 +271,7 @@ export default function Skills() {
               className={`skills-stagger-item ${gridInView ? "is-visible" : ""} bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#0072b1]/50 dark:hover:border-sky-400/50 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-center shadow-2xs hover:shadow-md transition-all duration-150 hover:-translate-y-0.5 group`}
             >
               {/* Official Vector Brand Logo */}
-              <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center mb-1.5 transition-transform duration-150 group-hover:scale-110 relative">
+              <div className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center mb-1.5 transition-transform duration-150 group-hover:scale-110 relative ${tech.lightBackdrop ? "dark:bg-white/95 dark:rounded-lg dark:p-1 dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35)]" : ""}`}>
                 <Image
                   src={tech.iconSrc}
                   alt={`${tech.name} logo`}
@@ -279,7 +285,7 @@ export default function Skills() {
               </div>
 
               {/* Clean Tech Name */}
-              <span className="w-full min-w-0 break-words text-[11px] font-bold leading-tight text-slate-800 transition-colors group-hover:text-[#0072b1] dark:text-zinc-200 dark:group-hover:text-sky-400 sm:text-xs">
+              <span className={`w-full min-w-0 whitespace-nowrap font-bold leading-tight tracking-tight text-slate-800 transition-colors group-hover:text-[#0072b1] dark:text-zinc-200 dark:group-hover:text-sky-400 ${tech.name.length > 11 ? "text-[10px] sm:text-[11px]" : "text-[11px] sm:text-xs"}`}>
                 {tech.name}
               </span>
             </div>
