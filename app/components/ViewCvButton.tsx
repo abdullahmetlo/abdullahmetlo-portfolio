@@ -7,6 +7,7 @@ import {
   Download,
   FileText,
   Maximize2,
+  Minimize2,
   Printer,
   Share2,
   X,
@@ -23,8 +24,10 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
+  const [isExpanded, setIsExpanded] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
   const close = useCallback(() => {
@@ -33,6 +36,7 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
       setIsOpen(false);
       setIsClosing(false);
       setShareState("idle");
+      setIsExpanded(false);
     }, 180);
   }, []);
 
@@ -99,6 +103,23 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
     }
   };
 
+  const toggleExpanded = async () => {
+    const next = !isExpanded;
+    setIsExpanded(next);
+    // Native fullscreen where supported (desktop/Android). iOS Safari does
+    // not support element fullscreen, so the expanded 100dvh layout above
+    // is the reliable fallback and always applies.
+    try {
+      if (next && panelRef.current?.requestFullscreen) {
+        await panelRef.current.requestFullscreen();
+      } else if (!next && document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Fallback layout already applied.
+    }
+  };
+
   const actionClass =
     "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#0072b1] focus:ring-offset-2 dark:focus:ring-offset-zinc-950 sm:flex-none sm:px-4";
   const secondaryActionClass =
@@ -120,7 +141,7 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
       {isOpen &&
         createPortal(
           <div
-            className={`cv-modal-backdrop fixed inset-0 z-[100] flex items-end justify-center bg-[#022036]/55 p-0 backdrop-blur-xl backdrop-saturate-150 dark:bg-black/65 sm:items-center sm:p-6 ${
+            className={`cv-modal-backdrop fixed inset-0 z-[100] flex items-end justify-center bg-[#022036]/55 backdrop-blur-xl backdrop-saturate-150 dark:bg-black/65 ${isExpanded ? "p-0 sm:items-stretch sm:p-0" : "p-0 sm:items-center sm:p-6"} ${
               isClosing ? "is-closing" : ""
             }`}
             role="presentation"
@@ -129,10 +150,11 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
             }}
           >
             <section
+              ref={panelRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="cv-modal-title"
-              className={`cv-modal-panel flex h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[1.75rem] border border-white/60 bg-white/55 shadow-[0_32px_100px_rgba(2,32,54,0.45),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/50 dark:shadow-[0_32px_100px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)] sm:h-[min(92dvh,980px)] sm:rounded-[1.75rem] ${
+              className={`cv-modal-panel flex w-full flex-col overflow-hidden border border-white/60 bg-white/55 shadow-[0_32px_100px_rgba(2,32,54,0.45),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/50 dark:shadow-[0_32px_100px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)] ${isExpanded ? "h-[100dvh] max-w-none rounded-none sm:h-[100dvh] sm:rounded-none" : "h-[94dvh] max-w-5xl rounded-t-[1.75rem] sm:h-[min(92dvh,980px)] sm:rounded-[1.75rem]"} ${
                 isClosing ? "is-closing" : ""
               }`}
             >
@@ -164,23 +186,27 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                 </button>
               </header>
 
-              <div className="relative min-h-0 flex-1 bg-gradient-to-br from-sky-100/70 via-white/30 to-[#0072b1]/15 p-2 dark:from-sky-500/10 dark:via-white/5 dark:to-[#0072b1]/20 sm:p-4">
+              <div className={`relative min-h-0 flex-1 bg-gradient-to-br from-sky-100/70 via-white/30 to-[#0072b1]/15 dark:from-sky-500/10 dark:via-white/5 dark:to-[#0072b1]/20 ${isExpanded ? "p-0 sm:p-0" : "p-2 sm:p-4"}`}>
                 <iframe
                   ref={frameRef}
                   src={`${CV_PATH}#toolbar=0&navpanes=0&view=FitH`}
                   title="Abdullah Metlo CV preview"
                   className="h-full w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800"
                 />
-                <a
-                  href={CV_PATH}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/55 text-slate-600 shadow-[0_10px_24px_rgba(2,32,54,0.18),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl transition-all hover:border-[#0072b1]/50 hover:bg-white/85 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-white/10 dark:bg-zinc-950/50 dark:text-zinc-300 dark:hover:text-sky-300 sm:right-6 sm:top-6"
-                  aria-label="View CV fullscreen"
-                  title="View CV fullscreen"
+                <button
+                  type="button"
+                  onClick={toggleExpanded}
+                  aria-pressed={isExpanded}
+                  className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/70 text-slate-700 shadow-[0_10px_24px_rgba(2,32,54,0.18),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl transition-all hover:border-[#0072b1]/50 hover:bg-white/90 hover:text-[#0072b1] focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-white/10 dark:bg-zinc-950/60 dark:text-zinc-200 dark:hover:text-sky-300 sm:right-6 sm:top-6"
+                  aria-label={isExpanded ? "Exit CV fullscreen" : "View CV fullscreen"}
+                  title={isExpanded ? "Exit fullscreen" : "View CV fullscreen"}
                 >
-                  <Maximize2 className="h-5 w-5" aria-hidden="true" />
-                </a>
+                  {isExpanded ? (
+                    <Minimize2 className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <Maximize2 className="h-5 w-5" aria-hidden="true" />
+                  )}
+                </button>
               </div>
 
               <footer className="border-t border-white/50 bg-white/45 backdrop-blur-xl backdrop-saturate-150 px-3 py-3 dark:border-white/10 dark:bg-white/5 sm:px-6 sm:py-4">

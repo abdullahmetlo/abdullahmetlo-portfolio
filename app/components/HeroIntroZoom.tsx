@@ -3,12 +3,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-type Phase = "idle" | "zoom" | "hold" | "return" | "done";
+type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v2";
-const ZOOM_MS = 750;
-const HOLD_MS = 1400;
+const KEY = "hero-card-intro-v3";
+const BLACK_MS = 300;
+const REVEAL_MS = 950;
+const HOLD_MS = 950;
+const RETURN_MS = 850;
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export default function HeroIntroZoom({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,17 +19,15 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
   const started = useRef(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [box, setBox] = useState<Box | null>(null);
-  const [big, setBig] = useState(false);
 
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
   const finish = useCallback((instant = false) => {
     clear();
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
-    if (instant) { setPhase("done"); setBox(null); setBig(false); return; }
+    if (instant) { setPhase("done"); setBox(null); return; }
     setPhase("return");
-    setBig(false);
-    timers.current.push(window.setTimeout(() => { setPhase("done"); setBox(null); }, ZOOM_MS));
+    timers.current.push(window.setTimeout(() => { setPhase("done"); setBox(null); }, RETURN_MS));
   }, []);
 
   useEffect(() => {
@@ -47,27 +48,23 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
       if (!rect.width || !rect.height) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const scale = Math.max(
-        Math.min((vw * 0.97) / rect.width, (vh * 0.94) / rect.height),
-        Math.min(1.5, (vh * 0.96) / rect.height),
-      );
+      const scale = Math.min((vw * 0.86) / rect.width, (vh * 0.78) / rect.height, 1.18);
       setBox({
         left: rect.left, top: rect.top, width: rect.width,
         dx: vw / 2 - (rect.left + rect.width / 2),
         dy: vh / 2 - (rect.top + rect.height / 2),
         scale,
       });
-      setPhase("zoom");
-      // Next frame so the small state paints before transitioning big.
-      requestAnimationFrame(() => requestAnimationFrame(() => setBig(true)));
-      timers.current.push(window.setTimeout(() => setPhase("hold"), ZOOM_MS));
-      timers.current.push(window.setTimeout(() => finish(), ZOOM_MS + HOLD_MS));
+      setPhase("black");
+      timers.current.push(window.setTimeout(() => setPhase("reveal"), BLACK_MS));
+      timers.current.push(window.setTimeout(() => setPhase("hold"), BLACK_MS + REVEAL_MS));
+      timers.current.push(window.setTimeout(() => finish(), BLACK_MS + REVEAL_MS + HOLD_MS));
     };
-    timers.current.push(window.setTimeout(attempt, 350));
+    timers.current.push(window.setTimeout(attempt, 120));
     return clear;
   }, [finish]);
 
-  const active = phase === "zoom" || phase === "hold" || phase === "return";
+  const active = phase !== "idle" && phase !== "done";
 
   useEffect(() => {
     if (!active) return;
@@ -83,6 +80,11 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
     };
   }, [active, finish]);
 
+  const centred = phase === "black" || phase === "reveal" || phase === "hold";
+  const revealed = phase === "reveal" || phase === "hold";
+  const cardScale = !box ? 1 : phase === "black" ? box.scale * 0.82 : revealed ? box.scale : 1;
+  const duration = phase === "return" ? RETURN_MS : REVEAL_MS;
+
   return (
     <>
       <div ref={ref} className="relative w-full" style={{ visibility: active ? "hidden" : undefined }}>
@@ -94,26 +96,37 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
             aria-hidden="true"
             className="absolute inset-0"
             style={{
-              opacity: big ? 1 : 0,
-              transition: `opacity ${ZOOM_MS}ms ease, backdrop-filter ${ZOOM_MS}ms ease`,
-              backdropFilter: big ? "blur(14px) saturate(1.4)" : "blur(0px)",
-              WebkitBackdropFilter: big ? "blur(14px) saturate(1.4)" : "blur(0px)",
-              background: "radial-gradient(120% 120% at 50% 40%, rgba(0,114,177,0.45), rgba(2,20,40,0.78) 70%)",
+              opacity: revealed ? 1 : 0,
+              transition: `opacity ${duration}ms ease, backdrop-filter ${duration}ms ease`,
+              backdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
+              WebkitBackdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
+              background: "radial-gradient(110% 110% at 50% 42%, rgba(0,114,177,0.28), rgba(2,16,32,0.55) 72%)",
             }}
           />
           <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-black"
+            style={{
+              opacity: phase === "black" ? 1 : 0,
+              transition: `opacity ${REVEAL_MS}ms ease`,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            aria-hidden="true"
             style={{
               position: "fixed",
               left: box.left, top: box.top, width: box.width,
               transformOrigin: "center center",
-              transform: big
-                ? `translate(${box.dx}px, ${box.dy}px) scale(${box.scale})`
+              transform: centred
+                ? `translate(${box.dx}px, ${box.dy}px) scale(${cardScale})`
                 : "translate(0px, 0px) scale(1)",
-              transition: `transform ${ZOOM_MS}ms cubic-bezier(0.22, 1, 0.36, 1), filter ${ZOOM_MS}ms ease`,
-              filter: big
-                ? "drop-shadow(0 30px 80px rgba(0,114,177,0.55)) saturate(1.15)"
+              opacity: phase === "black" ? 0 : 1,
+              transition: `transform ${duration}ms ${EASE}, opacity ${REVEAL_MS}ms ease, filter ${duration}ms ease`,
+              filter: revealed
+                ? "drop-shadow(0 24px 60px rgba(0,114,177,0.45)) saturate(1.08)"
                 : "drop-shadow(0 0 0 rgba(0,114,177,0))",
-              willChange: "transform",
+              willChange: "transform, opacity",
               pointerEvents: "none",
             }}
           >
