@@ -26,6 +26,16 @@
   --font-mono: var(--font-geist-mono), monospace;
 }
 
+@layer base {
+  html, body { overflow-x: clip; }
+  button { white-space: nowrap; }
+  :focus-visible { outline: 2px solid #0072b1; outline-offset: 2px; }
+  code, pre, kbd, samp { font-feature-settings: "zero" 1; }
+  blockquote { hanging-punctuation: first last; }
+  mark { padding-inline: 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .text-xs, .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-weight: 500; }
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -18,7 +18,7 @@ export default function GlobalError({
 
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#05070c] text-zinc-100 flex flex-col items-center justify-center p-4 font-sans antialiased relative overflow-hidden">
+      <body className="min-h-svh bg-[#05070c] text-zinc-100 flex flex-col items-center justify-center p-4 font-sans antialiased relative overflow-hidden">
         {/* Top Middle Logo with expanding hover animation */}
         <header className="absolute top-0 left-0 right-0 py-6 flex justify-center items-center z-20">
           <a
