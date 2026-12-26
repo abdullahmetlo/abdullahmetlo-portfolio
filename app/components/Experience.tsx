@@ -10,9 +10,7 @@ import { portfolioData, ExperienceItem } from "../data/portfolioData";
 
 export default function Experience() {
   const { experience } = portfolioData;
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({
-    "exp-1": true, // Default first item open
-  });
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (id: string) => {
     setExpandedItems((prev) => ({

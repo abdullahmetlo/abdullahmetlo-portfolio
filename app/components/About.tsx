@@ -150,10 +150,6 @@ export default function About() {
               </svg>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-zinc-400 font-mono flex items-center gap-2">
-              <span>A curated collage of interests, snapshots and stories.</span>
-
-            </p>
           </div>
 
         </div>
