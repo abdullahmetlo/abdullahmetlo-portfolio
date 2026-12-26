@@ -65,11 +65,12 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
 }
 
 const ROTATING_PHRASES: string[] = [
-  "a Data, Operations & Systems Analyst",
-  "a Clean Code Advocate",
+  "a Data Analyst",
+  "a Systems Analyst",
+  "a Clean Coder",
   "an Avid Reader",
   "a Gamer",
-  "your next data and operations hire",
+  "your next hire",
 ];
 
 // Infinite Typewriter Hook Component
@@ -160,13 +161,13 @@ function InfiniteTypewriter() {
       </div>
 
       {/* Main Dynamic Headline: "I am [rotating text]" */}
-      <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] min-h-[138px] sm:min-h-[150px] xl:min-h-[180px] w-full max-w-[42rem] flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span>I am</span>
-        <span className="text-[#0072b1] dark:text-sky-400 font-extrabold">
+      <h1 className="text-[clamp(1.25rem,6.8vw,1.875rem)] sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] min-h-[2.25rem] sm:min-h-[2.7rem] xl:min-h-[3.6rem] w-full max-w-full flex flex-nowrap items-baseline gap-x-2 sm:gap-x-3 whitespace-nowrap">
+        <span className="shrink-0">I am</span>
+        <span className="text-[#0072b1] dark:text-sky-400 font-extrabold whitespace-nowrap">
           {currentText}
+          {/* Blinking Typewriter Cursor, inline so it never orphans */}
+          <span className="inline-block w-1 sm:w-1.5 h-[0.85em] ml-1.5 bg-[#0072b1] dark:bg-sky-400 animate-pulse align-middle rounded-full" />
         </span>
-        {/* Blinking Typewriter Cursor */}
-        <span className="inline-block w-1 sm:w-1.5 h-7 sm:h-9 ml-0.5 bg-[#0072b1] dark:bg-sky-400 animate-pulse align-middle rounded-full" />
       </h1>
     </div>
   );

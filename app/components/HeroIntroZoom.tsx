@@ -6,10 +6,10 @@ import { createPortal } from "react-dom";
 type Phase = "idle" | "black" | "reveal" | "hold" | "return" | "done";
 type Box = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
 
-const KEY = "hero-card-intro-v9";
+const KEY = "hero-card-intro-v10";
 const BLACK_MS = 300;
 const REVEAL_MS = 1100;
-const HOLD_MS = 2000;
+const HOLD_MS = 1000;
 const RETURN_MS = 1400;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const RETURN_EASE = "cubic-bezier(0.22, 0.61, 0.21, 1)";
