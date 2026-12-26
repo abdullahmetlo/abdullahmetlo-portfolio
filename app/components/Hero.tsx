@@ -65,9 +65,9 @@ function DecryptedHelloWorld({ text = "Hello World!!" }: { text?: string }) {
 }
 
 const ROTATING_PHRASES: string[] = [
-  "a Data Analyst",
-  "a Systems Analyst",
-  "a Clean Coder",
+  "an Analyst",
+  "a Developer",
+  "a Clean Code Advocate",
   "an Avid Reader",
   "a Gamer",
   "your next hire",
