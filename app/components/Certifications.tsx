@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { portfolioData, Certification } from "../data/portfolioData";
+import { visibleInterval } from "../lib/defer";
 
 export default function Certifications() {
   const { certifications } = portfolioData;
@@ -48,7 +49,8 @@ export default function Certifications() {
   useEffect(() => {
     if (isHovered || isDragging || selectedCert) return;
 
-    const interval = setInterval(() => {
+    // Pause auto-swipe while the section is off-screen or tab hidden.
+    return visibleInterval("certifications", 4500, () => {
       if (!carouselRef.current) return;
       const el = carouselRef.current;
       const maxScroll = el.scrollWidth - el.clientWidth;
@@ -59,9 +61,7 @@ export default function Certifications() {
         const cardWidth = 360 + 24;
         el.scrollBy({ left: cardWidth, behavior: "smooth" });
       }
-    }, 4500);
-
-    return () => clearInterval(interval);
+    });
   }, [isHovered, isDragging, selectedCert]);
 
   // Window-level mouse up / move for seamless, glitch-free dragging

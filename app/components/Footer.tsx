@@ -1,14 +1,9 @@
-"use client";
-
 import React from "react";
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import ViewCvButton from "./ViewCvButton";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className="border-t border-slate-200 dark:border-zinc-900 bg-slate-100/90 dark:bg-black/90 py-12 text-slate-600 dark:text-zinc-400 relative z-10 transition-colors duration-300">
@@ -64,13 +59,13 @@ export default function Footer() {
             <span>
               © {new Date().getFullYear()} {portfolioData.profile.name}.
             </span>
-            <button
-              onClick={scrollToTop}
+            <a
+              href="#home"
               className="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors shadow-sm dark:shadow-none"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

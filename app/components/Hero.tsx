@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import {
   ChevronDown,
   ArrowRight,
@@ -176,35 +175,21 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
           {/* Left Column: Floating LinkedIn Profile Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-5 flex justify-center lg:justify-start"
-          >
+          <div className="hero-enter-left lg:col-span-5 flex justify-center lg:justify-start">
             <LinkedInCard />
-          </motion.div>
+          </div>
 
           {/* Right Column: Decrypted Hello World & Infinite Rotating Typewriter */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
-          >
+          <div className="hero-enter-right lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Dynamic Infinite Typewriter Headline */}
             <InfiniteTypewriter />
 
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Floating Scroll-Down Indicator Button */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20"
+      <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20"
       >
         <a
           href="#about"
@@ -215,15 +200,12 @@ export default function Hero() {
           className="group flex flex-col items-center gap-1.5 focus:outline-none"
           aria-label="Scroll to About section"
         >
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md border border-slate-200/90 dark:border-zinc-800/90 text-slate-500 dark:text-zinc-400 group-hover:text-[#0072b1] dark:group-hover:text-sky-400 group-hover:border-[#0072b1]/50 dark:group-hover:border-sky-400/50 shadow-md shadow-slate-200/50 dark:shadow-black/60 flex items-center justify-center transition-colors"
+          <div className="scroll-bounce w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md border border-slate-200/90 dark:border-zinc-800/90 text-slate-500 dark:text-zinc-400 group-hover:text-[#0072b1] dark:group-hover:text-sky-400 group-hover:border-[#0072b1]/50 dark:group-hover:border-sky-400/50 shadow-md shadow-slate-200/50 dark:shadow-black/60 flex items-center justify-center transition-colors"
           >
             <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-y-0.5 transition-transform" />
-          </motion.div>
+          </div>
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

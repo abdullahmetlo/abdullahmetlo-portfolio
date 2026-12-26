@@ -222,7 +222,7 @@ export default function Skills() {
       : techStack.filter((t) => t.category === activeCategory);
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden">
+    <section className="py-20 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0072b1]/10 dark:bg-[#0072b1]/15 blur-[150px] rounded-full pointer-events-none -z-10" />
 
@@ -274,6 +274,7 @@ export default function Skills() {
                   className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${tech.isMonochrome ? "dark:invert" : ""
                     }`}
                   unoptimized
+                  loading="lazy"
                 />
               </div>
 

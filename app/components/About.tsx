@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
   X,
@@ -14,9 +13,10 @@ import {
   Calendar,
   Layers,
 } from "lucide-react";
+import Image from "next/image";
 import ScrapbookPhoto from "./ScrapbookPhoto";
 import SplitFlap from "./SplitFlap";
-import { isCoarseOrSmall, visibleInterval } from "../lib/defer";
+import { visibleInterval } from "../lib/defer";
 
 export default function About() {
   // Live dynamic clock and date for the header badge
@@ -61,21 +61,15 @@ export default function About() {
     };
 
     updateDateTime();
-    // Phone/coarse: tick only while About is on screen + tab visible.
-    // Desktop unchanged.
-    if (isCoarseOrSmall()) return visibleInterval("about", 1000, updateDateTime);
-    const timer = setInterval(updateDateTime, 1000);
-    return () => clearInterval(timer);
+    // Tick only while About is on screen + tab visible (all devices).
+    return visibleInterval("about", 1000, updateDateTime);
   }, []);
 
   useEffect(() => {
     if (watchPaused) return;
-    if (isCoarseOrSmall())
-      return visibleInterval("about", 2800, () =>
-        setWatchOffset((prev) => (prev + 1) % 3)
-      );
-    const timer = setInterval(() => setWatchOffset((prev) => (prev + 1) % 3), 2800);
-    return () => clearInterval(timer);
+    return visibleInterval("about", 2800, () =>
+      setWatchOffset((prev) => (prev + 1) % 3)
+    );
   }, [watchPaused]);
 
   const polaroids = [
@@ -92,8 +86,7 @@ export default function About() {
       accentColor: "#0284c7",
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/running-south-asian-run-club.jpg" alt="Abdullah running with two others in a park with South Asian Run Club" className="w-full h-full object-cover" loading="lazy" decoding="async" />
+          <Image src="/polaroids/running-south-asian-run-club.webp" alt="Abdullah running with two others in a park with South Asian Run Club" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
     },
@@ -110,8 +103,7 @@ export default function About() {
       accentColor: "#d97706",
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/pen-y-fan-summit.jpg" alt="Abdullah at the Pen y Fan 886m summit marker" className="w-full h-full object-cover" loading="lazy" decoding="async" />
+          <Image src="/polaroids/pen-y-fan-summit.webp" alt="Abdullah at the Pen y Fan 886m summit marker" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
     },
@@ -128,8 +120,7 @@ export default function About() {
       accentColor: "#4f46e5",
       visualGraphic: (
         <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/polaroids/new-york-delorean.jpg" alt="Abdullah sitting in a DeLorean in Times Square, New York" className="w-full h-full object-cover" loading="lazy" decoding="async" />
+          <Image src="/polaroids/new-york-delorean.webp" alt="Abdullah sitting in a DeLorean in Times Square, New York" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
     },
@@ -161,14 +152,14 @@ export default function About() {
     {
       title: "Solo Leveling",
       subtitle: "The power-up arc done right",
-      image: "/watchlist/solo-leveling.jpg",
+      image: "/watchlist/solo-leveling.webp",
       alt: "Solo Leveling poster",
     },
   ];
   const orderedWatchlist = watchlist.map((_, i) => watchlist[(i + watchOffset) % watchlist.length]);
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden select-none">
+    <section className="py-24 relative overflow-hidden select-none">
       {/* Background Ambient Glows */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#0072b1]/10 dark:bg-[#0072b1]/20 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-0 w-96 h-20 bg-sky-500/10 dark:bg-[#0072b1]/15 blur-[140px] rounded-full pointer-events-none -z-10" />
@@ -208,11 +199,7 @@ export default function About() {
           </div>
 
           {/* Live Date & Time Stamp Card (Warm Paper with Dog-Ear Crease v4 & Doodle Star) */}
-          <motion.div
-            whileHover={{ scale: 1.03, rotate: 0 }}
-            initial={{ rotate: -1.5 }}
-            className="self-start md:self-auto paper-bg-warm paper-crease-v4 border border-[#e2d8c3] p-3.5 rounded-xs shadow-[0_4px_16px_rgba(0,0,0,0.08)] relative"
-          >
+          <div style={{ "--tilt": "-1.5deg" } as React.CSSProperties} className="tilt-card self-start md:self-auto paper-bg-warm paper-crease-v4 border border-[#e2d8c3] p-3.5 rounded-xs shadow-[0_4px_16px_rgba(0,0,0,0.08)] relative">
             <div className="washi-tape washi-tape-yellow w-16 -top-2.5 right-4 rotate-[-3deg]" />
 
             {/* Sharpie doodle star on timestamp */}
@@ -241,7 +228,7 @@ export default function About() {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* ======================================================== */}
@@ -255,11 +242,7 @@ export default function About() {
           <div className="lg:col-span-4 flex flex-col gap-8">
 
             {/* 1. INTRO CARD (Warm Paper Sticky Note with Marker Arrow Callout) */}
-            <motion.div
-              whileHover={{ rotate: 0, scale: 1.01 }}
-              initial={{ rotate: -2 }}
-              className="relative w-full cursor-grab"
-            >
+            <div style={{ "--tilt": "-2deg" } as React.CSSProperties} className="tilt-card relative w-full cursor-grab">
               {/* Yellow Masking Tape at Top */}
               <div className="washi-tape washi-tape-yellow w-24 -top-3 left-8 rotate-[-2deg]" />
 
@@ -306,14 +289,10 @@ export default function About() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* 2. POLAROID CAROUSEL (Comic Burst Badges & Irregular Cutouts) */}
-            <motion.div
-              whileHover={{ rotate: 0, scale: 1.01 }}
-              initial={{ rotate: 1.5 }}
-              className="relative paper-bg-warm border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
-            >
+            <div style={{ "--tilt": "1.5deg" } as React.CSSProperties} className="tilt-card relative paper-bg-warm border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800">
               {/* Paper Clip Top Right */}
               <div className="absolute -top-3.5 right-8 z-20 pointer-events-none">
                 <svg width="22" height="32" viewBox="0 0 22 32" fill="none">
@@ -348,15 +327,8 @@ export default function About() {
                 className="relative cursor-pointer transition-transform hover:scale-[1.01]"
                 title="Click to next slide"
               >
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.div
-                    key={polaroids[polaroidIndex].id}
-                    custom={direction}
-                    initial={{ opacity: 0, x: direction > 0 ? 30 : -30, rotate: direction > 0 ? 4 : -4 }}
-                    animate={{ opacity: 1, x: 0, rotate: 0 }}
-                    exit={{ opacity: 0, x: direction > 0 ? -30 : 30, rotate: direction > 0 ? -4 : 4 }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="relative paper-bg-warm border-2 border-[#ded4bd] p-3 pb-4 rounded-xs shadow-md"
+                
+                  <div key={polaroids[polaroidIndex].id} className={`${direction >= 0 ? "polaroid-in-right" : "polaroid-in-left"} relative paper-bg-warm border-2 border-[#ded4bd] p-3 pb-4 rounded-xs shadow-md`}
                     style={{
                       // Irregular Scissor Cut / Asymmetrical Polygon Edges
                       clipPath:
@@ -398,8 +370,8 @@ export default function About() {
                         </span>
                       </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                
 
                 {/* Side arrows: previous left, next right, vertically centred */}
                 <button
@@ -438,12 +410,12 @@ export default function About() {
                       setDirection(i > polaroidIndex ? 1 : -1);
                       setPolaroidIndex(i);
                     }}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${polaroidIndex === i ? "w-6 bg-amber-600" : "w-1.5 bg-[#ded4bd] hover:bg-amber-400"
+                    className={`h-6 min-w-6 rounded-full transition-all cursor-pointer ${polaroidIndex === i ? "w-6 bg-amber-600" : "w-1.5 bg-[#ded4bd] hover:bg-amber-400"
                       }`}
                   />
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* ------------------------------------------------------ */}
@@ -459,11 +431,7 @@ export default function About() {
           <div className="lg:col-span-4 flex flex-col gap-8">
 
             {/* 3. FOOD & BITES (Warm Paper Tag with Comic Stamp & Marker Checkmarks) */}
-            <motion.div
-              whileHover={{ rotate: 0, scale: 1.01 }}
-              initial={{ rotate: 2 }}
-              className="relative paper-bg-warm paper-crease-v3 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
-            >
+            <div style={{ "--tilt": "2deg" } as React.CSSProperties} className="tilt-card relative paper-bg-warm paper-crease-v3 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800">
               {/* Yellow Washi Tape */}
               <div className="washi-tape washi-tape-yellow w-20 -top-3 right-8 rotate-[3deg]" />
 
@@ -549,15 +517,10 @@ export default function About() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* 4. WATCHLIST (simple scrapbook card, auto-shuffling) */}
-            <motion.div
-              whileHover={{ rotate: 0, scale: 1.01 }}
-              initial={{ rotate: -1.5 }}
-              onMouseEnter={() => setWatchPaused(true)}
-              onMouseLeave={() => setWatchPaused(false)}
-              className="relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
+            <div onMouseEnter={() => setWatchPaused(true)} onMouseLeave={() => setWatchPaused(false)} style={{ "--tilt": "-1.5deg" } as React.CSSProperties} className="tilt-card relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
             >
               <div className="washi-tape washi-tape-yellow w-20 -top-3 left-8 rotate-[-3deg]" />
               <div className="flex items-center justify-between border-b border-[#e2d8c3] pb-3 mb-4 mt-1">
@@ -570,22 +533,16 @@ export default function About() {
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {orderedWatchlist.map((show) => (
-                  <motion.div
-                    key={show.title}
-                    layout
-                    transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                    className="min-w-0"
-                  >
-                    <div className="aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={show.image} alt={show.alt} className="h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" />
+                  <div key={`${show.title}-${watchOffset}`} className="watch-fade min-w-0">
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] shadow-sm">
+                      <Image src={show.image} alt={show.alt} fill sizes="(max-width: 640px) 30vw, 160px" className="object-cover" draggable={false} loading="lazy" />
                     </div>
                     <h4 className="mt-2 text-xs font-bold leading-tight text-slate-900">{show.title}</h4>
                     <p className="mt-1 text-[11px] leading-snug text-slate-700">{show.subtitle}</p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>

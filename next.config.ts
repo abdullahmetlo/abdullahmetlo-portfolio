@@ -11,14 +11,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Public images/icons: cache a day, serve stale while revalidating.
+        // Public images/icons: cache 30 days, serve stale while revalidating.
         // Not immutable: filenames are not hashed, so replacements must
         // still propagate. /_next/static is already immutable via Next.
         source: "/:path*.(jpg|jpeg|png|webp|avif|svg|ico)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=2592000, stale-while-revalidate=604800",
           },
         ],
       },
@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
     ];
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion"],
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

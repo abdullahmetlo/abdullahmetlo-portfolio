@@ -67,7 +67,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} scroll-smooth antialiased dark`}
     >
       <head>
-        {/* Phone gets the small WebP hero; desktop preloads the original JPG unchanged */}
+        {/* Phone gets the small WebP hero; desktop preloads the full-size WebP (same 640x853 resolution) */}
         <link
           rel="preload"
           as="image"
@@ -80,7 +80,7 @@ export default function RootLayout({
           rel="preload"
           as="image"
           media="(min-width: 768px)"
-          href="/profile.jpg"
+          href="/profile.webp"
           fetchPriority="high"
         />
       </head>

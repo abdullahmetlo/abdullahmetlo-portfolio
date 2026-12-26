@@ -152,7 +152,7 @@ export const portfolioData = {
       issuer: "Amazon Web Services (AWS)",
       issueDate: "Feb 2026",
       credentialUrl: "https://aws.amazon.com/verification",
-      image: "/certificates/aws-cloud-practitioner.jpg",
+      image: "/certificates/aws-cloud-practitioner.webp",
       description:
         "Training in AWS Cloud fundamentals, core infrastructure services, security best practices, architectural principles, and cloud economics.",
       skills: ["AWS Cloud", "EC2", "S3", "IAM", "Cloud Security", "Cloud Architecture"],
@@ -164,7 +164,7 @@ export const portfolioData = {
       issuer: "Cisco Networking Academy",
       issueDate: "Nov 2024",
       credentialUrl: "https://www.credly.com/org/cisco",
-      image: "/certificates/cisco-data-science.jpg",
+      image: "/certificates/cisco-data-science.webp",
       description:
         "Comprehensive training in foundational data analysis, statistical methods, pipeline transformation, and exploratory modelling.",
       skills: ["Data Analysis", "Python", "Statistical Modelling", "Data Transformation", "Pipelines"],
@@ -176,7 +176,7 @@ export const portfolioData = {
       issuer: "Santander Open Academy",
       issueDate: "Oct 2024",
       credentialUrl: "https://forage.com",
-      image: "/certificates/santander-power-bi.jpg",
+      image: "/certificates/santander-power-bi.webp",
       description:
         "Engineered interactive executive dashboards, DAX queries, star schema data modelling, and business intelligence metrics.",
       skills: ["Power BI", "DAX", "Data Modelling", "Business Intelligence", "KPI Dashboards"],
@@ -188,7 +188,7 @@ export const portfolioData = {
       issuer: "Microsoft & LinkedIn",
       issueDate: "Jul 2024",
       credentialUrl: "https://www.linkedin.com/learning",
-      image: "/certificates/linkedin-generative-ai.jpg",
+      image: "/certificates/linkedin-generative-ai.webp",
       description:
         "Specialized coursework in LLM architectures, prompt engineering, agentic workflows, and ethical AI deployment pipelines.",
       skills: ["Generative AI", "LLMs", "Prompt Engineering", "Agentic Systems", "AI Ethics"],
@@ -235,7 +235,7 @@ export const portfolioData = {
         "Paid clean-toilet marketplace and directory for London and San Francisco, built during a remote internship with the San Francisco startup CleanSpotGlobal (Jan-Aug 2023).",
       longDescription:
         "React and Bootstrap search and filtering on Python and Node REST APIs with MongoDB and Google Maps API. Scraped and structured 400+ listings with BeautifulSoup, with Docker on AWS (S3, ECS) and GitHub Actions in the team workflow.",
-      image: "/projects/cleanspot-preview.jpg",
+      image: "/projects/cleanspot-preview.webp",
       tags: ["React", "Python", "Node.js", "MongoDB", "Google Maps API", "Docker", "AWS"],
       githubUrl: "https://github.com/abdullahmetlo/CleanSpot",
       featured: true,

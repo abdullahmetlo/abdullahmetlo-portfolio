@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 import { Home, FolderOpen } from "lucide-react";
 
 /**
@@ -78,12 +77,7 @@ export default function NotFound() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sky-500/10 blur-[160px] rounded-full pointer-events-none" />
 
-      <motion.main
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-xl"
-      >
+      <main className="hero-enter-right relative w-full max-w-xl">
         {/* Terminal window */}
         <div className="rounded-2xl border border-[#0072b1]/30 dark:border-sky-400/25 bg-[#0a1622] shadow-2xl shadow-[#0072b1]/20 overflow-hidden">
           {/* Title bar */}
@@ -124,13 +118,7 @@ export default function NotFound() {
         </div>
 
         {/* Status block, revealed once the terminal finishes */}
-        <motion.div
-          initial={false}
-          animate={
-            revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
-          }
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mt-8"
+        <div className={`text-center mt-8 transition-all duration-500 motion-reduce:transition-none ${revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
           aria-hidden={!revealed}
         >
           <h1 className="text-7xl sm:text-8xl font-black tracking-tighter bg-gradient-to-r from-slate-900 via-[#0072b1] to-sky-500 dark:from-white dark:via-sky-400 dark:to-[#0072b1] bg-clip-text text-transparent select-none">
@@ -161,8 +149,8 @@ export default function NotFound() {
               <span>Browse projects</span>
             </Link>
           </div>
-        </motion.div>
-      </motion.main>
+        </div>
+      </main>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import {
   MapPin,
   Building2,
@@ -24,22 +23,7 @@ export default function LinkedInCard() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Raw mouse coordinates normalized from -0.5 to 0.5
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Ultra-smooth spring physics for soft, elegant, non-jittery response
-  const springConfig = { damping: 30, stiffness: 120, mass: 0.8 };
-  const smoothMouseX = useSpring(mouseX, springConfig);
-  const smoothMouseY = useSpring(mouseY, springConfig);
-
-  // Soft tilt angles: hovering top-right tilts card so top-right pops toward viewer
-  const rotateX = useTransform(smoothMouseY, [-0.5, 0.5], [8, -8]);
-  const rotateY = useTransform(smoothMouseX, [-0.5, 0.5], [-8, 8]);
-
-  // Glare position coordinates
-  const glareX = useTransform(smoothMouseX, [-0.5, 0.5], ["10%", "90%"]);
-  const glareY = useTransform(smoothMouseY, [-0.5, 0.5], ["10%", "90%"]);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
@@ -50,9 +34,8 @@ export default function LinkedInCard() {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-    mouseX.set(Math.max(-0.5, Math.min(0.5, x)));
-    mouseY.set(Math.max(-0.5, Math.min(0.5, y)));
-  }, [mouseX, mouseY]);
+    setTilt({ x: Math.max(-0.5, Math.min(0.5, x)), y: Math.max(-0.5, Math.min(0.5, y)) });
+  }, []);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -60,8 +43,7 @@ export default function LinkedInCard() {
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    mouseX.set(0);
-    mouseY.set(0);
+    setTilt({ x: 0, y: 0 });
   };
 
   // Close photo modal on Escape key
@@ -88,38 +70,20 @@ export default function LinkedInCard() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0072b1]/25 via-sky-500/20 to-blue-600/20 rounded-3xl blur-2xl opacity-60 -z-10 pointer-events-none" />
 
         {/* Floating Levitation + 3D Tilt Wrapper */}
-        <motion.div
-          animate={
-            isHovered
-              ? { y: -6, scale: 1.02 }
-              : {
-                y: [-8, 8, -8],
-                scale: 1,
-                rotate: [-0.3, 0.3, -0.3],
-              }
-          }
-          transition={
-            isHovered
-              ? { duration: 0.4, ease: "easeOut" }
-              : {
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }
-          }
+        <div className="card-float"><div
           style={{
-            rotateX,
-            rotateY,
+            transform: isHovered ? `translateY(-6px) scale(1.02) rotateX(${-tilt.y * 16}deg) rotateY(${tilt.x * 16}deg)` : undefined,
             transformStyle: "preserve-3d",
+            transition: "transform 0.25s ease-out",
           }}
           className="w-full bg-white/95 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 shadow-xl dark:shadow-2xl shadow-slate-200/60 dark:shadow-black rounded-2xl overflow-hidden backdrop-blur-xl relative transition-colors duration-300 hover:border-[#0072b1]/50"
         >
           {/* Soft Dynamic Glare Sheen Layer */}
-          <motion.div
+          <div
             className="absolute inset-0 pointer-events-none z-30 transition-opacity duration-300"
             style={{
               opacity: isHovered ? 0.65 : 0,
-              background: `radial-gradient(circle 350px at ${glareX} ${glareY}, rgba(56, 189, 248, 0.15), transparent 70%)`,
+              background: `radial-gradient(circle 350px at ${50 + tilt.x * 80}% ${50 + tilt.y * 80}%, rgba(56, 189, 248, 0.15), transparent 70%)`,
             }}
           />
 
@@ -146,7 +110,7 @@ export default function LinkedInCard() {
                         sizes="160px"
                       />
                       <img
-                        src="/profile.jpg"
+                        src="/profile.webp"
                         alt={profile.name}
                         width={640}
                         height={853}
@@ -301,23 +265,16 @@ export default function LinkedInCard() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div></div>
       </div>
 
       {/* Enlarged Profile Photo Lightbox Modal */}
-      <AnimatePresence>
         {isPhotoModalOpen && (
           <div
             onClick={() => setIsPhotoModalOpen(false)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative flex flex-col"
+            <div className="modal-pop bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative flex flex-col"
             >
               {/* Modal Header */}
               <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-4">
@@ -341,8 +298,10 @@ export default function LinkedInCard() {
               {/* Modal Body - High-Resolution Image */}
               <div className="relative w-full aspect-square bg-slate-900 flex items-center justify-center overflow-hidden p-3">
                 <img
-                  src="/profile.jpg"
+                  src="/profile.webp"
                   alt={profile.name}
+                  width={640}
+                  height={853}
                   loading="lazy" decoding="async" className="w-full h-full object-cover object-[50%_25%] scale-140 origin-center transition-transform duration-300 group-hover/avatar:scale-190"
                 />
               </div>
@@ -356,10 +315,9 @@ export default function LinkedInCard() {
                   {profile.location}
                 </span>
               </div>
-            </motion.div>
+            </div>
           </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
 
 export default function Error({
@@ -42,18 +41,7 @@ export default function Error({
 
           {/* Smooth Expanding Text Container */}
           <div className="flex items-baseline overflow-hidden font-mono tracking-tight text-sm sm:text-base">
-            <motion.span
-              initial={{ width: 0, opacity: 0, x: -10 }}
-              animate={{
-                width: isLogoHovered ? "auto" : 0,
-                opacity: isLogoHovered ? 1 : 0,
-                x: isLogoHovered ? 0 : -10,
-              }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden whitespace-nowrap text-slate-800 dark:text-zinc-300 font-semibold inline-block"
-            >
-              ABDULLAH&nbsp;
-            </motion.span>
+            <span className={`overflow-hidden whitespace-nowrap text-slate-800 dark:text-zinc-300 font-semibold inline-block transition-all duration-350 motion-reduce:transition-none ${isLogoHovered ? "w-[7.6rem] opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-2.5"}`}>ABDULLAH&nbsp;</span>
             <span className="text-[#0072b1] dark:text-sky-400 font-bold tracking-wider">
               METLO
             </span>

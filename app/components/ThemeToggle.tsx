@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
-import { motion } from "framer-motion";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -28,20 +27,13 @@ export default function ThemeToggle() {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <motion.div
-        key={theme}
-        initial={{ rotate: -45, scale: 0.6, opacity: 0 }}
-        animate={{ rotate: 0, scale: 1, opacity: 1 }}
-        exit={{ rotate: 45, scale: 0.6, opacity: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="flex items-center justify-center"
-      >
+      <div key={theme} className="theme-pop flex items-center justify-center">
         {isDark ? (
           <Sun className="w-4 h-4 text-amber-400" />
         ) : (
           <Moon className="w-4 h-4 text-[#0072b1]" />
         )}
-      </motion.div>
+      </div>
     </button>
   );
 }

@@ -1,20 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function ScrapbookPhoto() {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <motion.div
-      whileHover={{ scale: 1.02, rotate: 0 }}
-      initial={{ rotate: 1.5 }}
-      animate={{ rotate: isHovered ? 0 : 1.5 }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative cursor-grab select-none mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px] group transition-shadow duration-300"
+    <div style={{ "--tilt": "1.5deg" } as React.CSSProperties} className="tilt-card relative cursor-grab select-none mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px] group transition-shadow duration-300"
     >
       {/* Top Yellow Masking Tape */}
       <div className="washi-tape washi-tape-yellow w-28 -top-3 left-1/2 -translate-x-1/2 rotate-[-2deg] rounded-xs shadow-sm z-30" />
@@ -74,7 +63,7 @@ export default function ScrapbookPhoto() {
             alt="Abdullah Metlo at the Great Pyramid of Giza"
             fill
             sizes="(max-width: 640px) 340px, (max-width: 1024px) 380px, 400px"
-            className="object-cover object-[center_32%] filter contrast-[1.04] brightness-[0.98] transition-transform duration-700 group-hover:scale-105"
+            loading="lazy" className="object-cover object-[center_32%] filter contrast-[1.04] brightness-[0.98] transition-transform duration-700 group-hover:scale-105"
           />
 
           {/* Film Grain / Ambient Warm Light Overlay */}
@@ -109,6 +98,6 @@ export default function ScrapbookPhoto() {
       </div>
 
 
-    </motion.div>
+    </div>
   );
 }

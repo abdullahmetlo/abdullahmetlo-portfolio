@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Mail, GraduationCap, Database, Code2, Cpu } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { isCoarseOrSmall, whenIdle } from "../lib/defer";
@@ -47,6 +46,7 @@ export default function AnimatedBanner() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tick = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
     // Phone/coarse: start after idle, pause in background tab. Desktop unchanged.
     if (isCoarseOrSmall()) {
@@ -77,70 +77,19 @@ export default function AnimatedBanner() {
       
       {/* Flowing Wave Vector Lines */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-30 pointer-events-none"
+        className="banner-wave absolute inset-0 w-full h-full opacity-30 pointer-events-none"
         preserveAspectRatio="none"
         viewBox="0 0 500 150"
       >
-        <motion.path
-          d="M0,70 C150,130 350,10 500,80 L500,150 L0,150 Z"
-          fill="rgba(6, 182, 212, 0.25)"
-          animate={{
-            d: [
-              "M0,70 C150,130 350,10 500,80 L500,150 L0,150 Z",
-              "M0,85 C150,30 350,120 500,60 L500,150 L0,150 Z",
-              "M0,70 C150,130 350,10 500,80 L500,150 L0,150 Z",
-            ],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.path
-          d="M0,100 C180,40 320,130 500,90"
-          stroke="rgba(255, 255, 255, 0.4)"
-          strokeWidth="1.2"
-          fill="none"
-          animate={{
-            d: [
-              "M0,100 C180,40 320,130 500,90",
-              "M0,80 C180,120 320,50 500,110",
-              "M0,100 C180,40 320,130 500,90",
-            ],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.path
-          d="M0,50 C120,110 380,30 500,70"
-          stroke="rgba(186, 230, 253, 0.35)"
-          strokeWidth="1"
-          fill="none"
-          animate={{
-            d: [
-              "M0,50 C120,110 380,30 500,70",
-              "M0,75 C120,20 380,100 500,45",
-              "M0,50 C120,110 380,30 500,70",
-            ],
-          }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <path d="M0,70 C150,130 350,10 500,80 L500,150 L0,150 Z" fill="rgba(6, 182, 212, 0.25)" />
+        <path d="M0,100 C180,40 320,130 500,90" stroke="rgba(255, 255, 255, 0.4)" strokeWidth="1.2" fill="none" />
+        <path d="M0,50 C120,110 380,30 500,70" stroke="rgba(186, 230, 253, 0.35)" strokeWidth="1" fill="none" />
       </svg>
 
       {/* Floating Ambient Glowing Blobs */}
-      <motion.div
-        animate={{
-          scale: [1, 1.25, 1],
-          opacity: [0.3, 0.6, 0.3],
-          x: [0, 20, 0],
-        }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -right-8 -top-8 w-44 h-44 bg-cyan-400/25 rounded-full blur-2xl pointer-events-none"
+      <div className="banner-blob absolute -right-8 -top-8 w-44 h-44 bg-cyan-400/25 rounded-full blur-2xl pointer-events-none"
       />
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.2, 0.45, 0.2],
-          x: [0, -15, 0],
-        }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -left-10 bottom-0 w-36 h-36 bg-sky-300/20 rounded-full blur-xl pointer-events-none"
+      <div className="banner-blob absolute -left-10 bottom-0 w-36 h-36 bg-sky-300/20 rounded-full blur-xl pointer-events-none"
       />
 
       {/* Top Right Email Pill Header */}
@@ -153,15 +102,8 @@ export default function AnimatedBanner() {
 
       {/* Central Animated Content Switcher */}
       <div className="relative h-full w-full flex flex-col justify-center items-center text-center px-4 pt-1 z-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.96 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center"
-          >
+        
+          <div key={currentIndex} className="banner-slide flex flex-col items-center">
             {/* Pill Tag */}
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[10px] font-medium tracking-wide mb-1.5 shadow-sm">
               <IconComponent className="w-3 h-3 text-sky-200 animate-pulse" />
@@ -179,8 +121,8 @@ export default function AnimatedBanner() {
             <p className="text-[11px] sm:text-xs text-sky-100/90 font-medium tracking-wide drop-shadow-sm mt-0.5">
               {current.subtitle}
             </p>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        
 
         {/* Carousel Indicator Dots */}
         <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
@@ -189,12 +131,10 @@ export default function AnimatedBanner() {
               key={sIdx}
               onClick={() => setCurrentIndex(sIdx)}
               aria-label={`Go to slide ${sIdx + 1}`}
-              className={`transition-all duration-300 rounded-full ${
-                sIdx === currentIndex
-                  ? "w-5 h-1.5 bg-white shadow-sm"
-                  : "w-1.5 h-1.5 bg-white/40 hover:bg-white/70"
-              }`}
-            />
+              className="flex h-6 items-center px-1"
+            >
+              <span className={`block transition-all duration-300 rounded-full ${sIdx === currentIndex ? "w-5 h-1.5 bg-white shadow-sm" : "w-1.5 h-1.5 bg-white/40"}`} />
+            </button>
           ))}
         </div>
       </div>

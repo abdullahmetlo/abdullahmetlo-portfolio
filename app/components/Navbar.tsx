@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import CreepyGetInTouchButton from "./CreepyGetInTouchButton";
 import ViewCvButton from "./ViewCvButton";
@@ -83,18 +82,7 @@ export default function Navbar() {
 
             {/* Smooth Expanding Text Container */}
             <div className="flex items-baseline overflow-hidden font-mono tracking-tight text-sm sm:text-base">
-              <motion.span
-                initial={{ width: 0, opacity: 0, x: -10 }}
-                animate={{
-                  width: isLogoHovered ? "auto" : 0,
-                  opacity: isLogoHovered ? 1 : 0,
-                  x: isLogoHovered ? 0 : -10,
-                }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden whitespace-nowrap text-slate-800 dark:text-zinc-300 font-semibold inline-block"
-              >
-                ABDULLAH&nbsp;
-              </motion.span>
+              <span className={`overflow-hidden whitespace-nowrap text-slate-800 dark:text-zinc-300 font-semibold inline-block transition-all duration-350 ease-out motion-reduce:transition-none ${isLogoHovered ? "w-[7.6rem] opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-2.5"}`}>ABDULLAH&nbsp;</span>
               <span className="text-[#0072b1] dark:text-sky-400 font-bold tracking-wider">
                 METLO
               </span>
@@ -191,7 +179,6 @@ export default function Navbar() {
               </div>
               <div className="flex items-center gap-2">
                 <ViewCvButton
-                  onOpen={() => setIsOpen(false)}
                   className="inline-flex items-center gap-1.5 border border-[#0072b1]/40 bg-white/70 text-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
                 />
                 <a

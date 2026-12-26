@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { Github, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { portfolioData, Project } from "../data/portfolioData";
 
@@ -36,7 +37,7 @@ export default function Projects() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section className="py-24 relative">
       {/* Background ambient glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#0072b1]/15 blur-[140px] rounded-full -z-10" />
 
@@ -135,12 +136,14 @@ export default function Projects() {
                     }
                     className="relative aspect-video w-full rounded-xl overflow-hidden mb-4 border border-slate-200/80 dark:border-zinc-800/80 bg-slate-100 dark:bg-zinc-900 group/img cursor-pointer shadow-xs"
                   >
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
-                      loading="lazy" decoding="async"
-                    />
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                      className="object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
+                      loading="lazy"
+                      />
                     <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-xs font-semibold backdrop-blur-xs">
                       <Maximize2 className="w-4 h-4" />
                       <span>View Screenshot</span>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
   ChevronUp,
@@ -48,7 +47,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden">
+    <section className="py-24 relative overflow-hidden">
       {/* Ambient Glows */}
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#0072b1]/10 blur-[140px] rounded-full -z-10" />
       <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-sky-500/10 blur-[140px] rounded-full -z-10" />
@@ -154,15 +153,7 @@ export default function Experience() {
                   </p>
 
                   {/* Expandable Quantitative Bullets with Faint Grey Separator Lines */}
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
+                  <div className={`grid transition-all duration-300 ease-in-out motion-reduce:transition-none ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><div className="overflow-hidden">
                         <div className="pt-3 pb-2 border-t border-slate-200 dark:border-zinc-800/80 divide-y divide-slate-200/70 dark:divide-zinc-800/70">
                           {item.bulletPoints.map((bullet, bIdx) => (
                             <div
@@ -176,9 +167,7 @@ export default function Experience() {
                             </div>
                           ))}
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    </div></div>
 
                   {/* Footer: Interactive Toggle & Tech Tags */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-4 border-t border-slate-200 dark:border-zinc-900 mt-2">

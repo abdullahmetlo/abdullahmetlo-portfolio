@@ -1,38 +1,10 @@
-import dynamic from "next/dynamic";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import SectionSkeleton from "./components/SectionSkeleton";
 import { DesktopBackground, DesktopPreviewRail } from "./components/DesktopOnly";
-
-// Below-the-fold sections are code-split so their JS (framer-motion
-// animations, forms, carousels) does not block first paint on mobile.
-// SSR stays on, so the HTML/SEO content is unchanged.
-// Canvas + preview rail are desktop-only: their JS chunks are not even
-// fetched on phones (see DesktopOnly), instead of loading then no-oping.
-const About = dynamic(() => import("./components/About"), {
-  loading: () => <SectionSkeleton label="About" />,
-});
-const Experience = dynamic(() => import("./components/Experience"), {
-  loading: () => <SectionSkeleton label="Experience" />,
-});
-const Skills = dynamic(() => import("./components/Skills"), {
-  loading: () => <SectionSkeleton variant="grid" label="Skills" />,
-});
-const Certifications = dynamic(() => import("./components/Certifications"), {
-  loading: () => <SectionSkeleton label="Certifications" />,
-});
-const Projects = dynamic(() => import("./components/Projects"), {
-  loading: () => <SectionSkeleton label="Projects" />,
-});
-const Faq = dynamic(() => import("./components/Faq"), {
-  loading: () => <SectionSkeleton label="FAQ" />,
-});
-const Contact = dynamic(() => import("./components/Contact"), {
-  loading: () => <SectionSkeleton variant="form" label="Contact" />,
-});
-const Footer = dynamic(() => import("./components/Footer"), {
-  loading: () => <SectionSkeleton variant="footer" label="Footer" />,
-});
+import {
+  LazyAbout, LazyExperience, LazyCertifications, LazySkills,
+  LazyProjects, LazyFaq, LazyContact, LazyFooter,
+} from "./components/LazySections";
 
 export default function Home() {
   return (
@@ -56,17 +28,17 @@ export default function Home() {
       {/* Main Content Sections */}
       <main className="flex-1 relative z-10">
         <Hero />
-        <About />
-        <Experience />
-        <Certifications />
-        <Skills />
-        <Projects />
-        <Faq />
-        <Contact />
+        <LazyAbout />
+        <LazyExperience />
+        <LazyCertifications />
+        <LazySkills />
+        <LazyProjects />
+        <LazyFaq />
+        <LazyContact />
       </main>
 
       {/* Footer */}
-      <Footer />
+      <LazyFooter />
     </div>
   );
 }
