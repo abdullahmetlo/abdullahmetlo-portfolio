@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Check,
   X,
@@ -13,22 +13,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import ScrapbookPhoto from "./ScrapbookPhoto";
-import { visibleInterval } from "../lib/defer";
 
 export default function About() {
   // Polaroid Carousel state
   const [polaroidIndex, setPolaroidIndex] = useState(0);
-  // Watchlist auto-shuffle state
-  const [watchOffset, setWatchOffset] = useState(0);
-  const [watchPaused, setWatchPaused] = useState(false);
   const [direction, setDirection] = useState(0);
-
-  useEffect(() => {
-    if (watchPaused) return;
-    return visibleInterval("about", 2800, () =>
-      setWatchOffset((prev) => (prev + 1) % 3)
-    );
-  }, [watchPaused]);
 
   const polaroids = [
     {
@@ -43,7 +32,7 @@ export default function About() {
       icon: Activity,
       accentColor: "#0284c7",
       visualGraphic: (
-        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] bg-[#ece3d3] shadow-inner">
           <Image src="/polaroids/running-south-asian-run-club.webp" alt="Abdullah running with two others in a park with South Asian Run Club" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
@@ -60,7 +49,7 @@ export default function About() {
       icon: Compass,
       accentColor: "#d97706",
       visualGraphic: (
-        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] bg-[#ece3d3] shadow-inner">
           <Image src="/polaroids/pen-y-fan-summit.webp" alt="Abdullah at the Pen y Fan 886m summit marker" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
@@ -77,7 +66,7 @@ export default function About() {
       icon: Compass,
       accentColor: "#4f46e5",
       visualGraphic: (
-        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] shadow-inner">
+        <div className="relative w-full h-56 rounded-xs overflow-hidden border border-[#ded4bd] bg-[#ece3d3] shadow-inner">
           <Image src="/polaroids/new-york-delorean.webp" alt="Abdullah sitting in a DeLorean in Times Square, New York" fill sizes="(max-width: 640px) 90vw, 400px" className="object-cover" loading="lazy" />
         </div>
       ),
@@ -114,7 +103,7 @@ export default function About() {
       alt: "Solo Leveling poster",
     },
   ];
-  const orderedWatchlist = watchlist.map((_, i) => watchlist[(i + watchOffset) % watchlist.length]);
+  // Watchlist order is fixed as listed: no shuffle/rotation on render.
 
   return (
     <section className="py-24 relative overflow-hidden select-none">
@@ -137,7 +126,8 @@ export default function About() {
             </div>
 
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none relative inline-block">
-              Get to <span className="text-[#0072b1] dark:text-sky-400 italic font-serif">know me</span>
+              Get to{" "}
+              <span className="text-[#0072b1] dark:text-sky-400 italic font-serif">know me</span>
 
               {/* Cyan Sharpie Marker Hand-Drawn Underline Under Title */}
               <svg width="220" height="14" viewBox="0 0 220 14" fill="none" className="text-sky-400 absolute -bottom-3 left-0 pointer-events-none">
@@ -252,13 +242,6 @@ export default function About() {
               >
                 
                   <div key={polaroids[polaroidIndex].id} className={`${direction >= 0 ? "polaroid-in-right" : "polaroid-in-left"} relative paper-bg-warm border-2 border-[#ded4bd] p-3 pb-4 rounded-xs shadow-md`}
-                    style={{
-                      // Irregular Scissor Cut / Asymmetrical Polygon Edges
-                      clipPath:
-                        polaroidIndex % 2 === 0
-                          ? "polygon(1% 0.5%, 99% 1.5%, 98% 98.5%, 0.5% 99%)"
-                          : "polygon(0.5% 2%, 99.5% 0.5%, 98.5% 99%, 1.5% 97.5%)",
-                    }}
                   >
                     {/* Yellow Washi Tape on Individual Polaroid */}
                     <div className="washi-tape washi-tape-yellow w-16 -top-2 left-6 rotate-[-4deg]" />
@@ -442,8 +425,8 @@ export default function About() {
               </div>
             </div>
 
-            {/* 4. WATCHLIST (simple scrapbook card, auto-shuffling) */}
-            <div onMouseEnter={() => setWatchPaused(true)} onMouseLeave={() => setWatchPaused(false)} style={{ "--tilt": "-1.5deg" } as React.CSSProperties} className="tilt-card relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
+            {/* 4. WATCHLIST (simple scrapbook card, fixed order) */}
+            <div style={{ "--tilt": "-1.5deg" } as React.CSSProperties} className="tilt-card relative paper-bg-warm paper-crease-v2 border border-[#e2d8c3] p-5 rounded-xs shadow-[0_12px_30px_-8px_rgba(0,0,0,0.18)] cursor-grab text-slate-800"
             >
               <div className="washi-tape washi-tape-yellow w-20 -top-3 left-8 rotate-[-3deg]" />
               <div className="flex items-center justify-between border-b border-[#e2d8c3] pb-3 mb-4 mt-1">
@@ -455,9 +438,9 @@ export default function About() {
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-3">
-                {orderedWatchlist.map((show) => (
-                  <div key={`${show.title}-${watchOffset}`} className="watch-fade min-w-0">
-                    <div className="relative aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] shadow-sm">
+                {watchlist.map((show) => (
+                  <div key={show.title} className="min-w-0">
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-xs border border-[#ded4bd] bg-[#ece3d3] shadow-sm">
                       <Image src={show.image} alt={show.alt} fill sizes="(max-width: 640px) 30vw, 160px" className="object-cover" draggable={false} loading="lazy" />
                     </div>
                     <h4 className="mt-2 text-xs font-bold leading-tight text-slate-900">{show.title}</h4>

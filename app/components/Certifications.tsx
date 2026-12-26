@@ -21,6 +21,7 @@ export default function Certifications() {
 
   // Drag-to-scroll state
   const [isDragging, setIsDragging] = useState(false);
+  const [isGliding, setIsGliding] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
 
@@ -34,15 +35,21 @@ export default function Certifications() {
   const lastTimeRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
 
-  // Smooth scroll helper
+  // Card width varies by breakpoint; measure it (plus the 24px gap)
+  // instead of assuming 360px, which misaligned every step on mobile.
+  const stepWidth = () => {
+    const first = carouselRef.current?.firstElementChild as HTMLElement | null;
+    return first ? first.offsetWidth + 24 : 384;
+  };
+
+  // Smooth scroll helper: always land exactly on a card boundary
   const scroll = (direction: "left" | "right") => {
-    if (carouselRef.current) {
-      const cardWidth = 360 + 24; // Card width + gap
-      carouselRef.current.scrollBy({
-        left: direction === "left" ? -cardWidth : cardWidth,
-        behavior: "smooth",
-      });
-    }
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = stepWidth();
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const target = Math.round(el.scrollLeft / step) * step + (direction === "left" ? -step : step);
+    el.scrollTo({ left: Math.max(0, Math.min(maxScroll, target)), behavior: "smooth" });
   };
 
   // Continuous gentle auto-swipe
@@ -58,8 +65,9 @@ export default function Certifications() {
       if (el.scrollLeft >= maxScroll - 15) {
         el.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        const cardWidth = 360 + 24;
-        el.scrollBy({ left: cardWidth, behavior: "smooth" });
+        const step = stepWidth();
+        const target = Math.round(el.scrollLeft / step) * step + step;
+        el.scrollTo({ left: Math.min(maxScroll, target), behavior: "smooth" });
       }
     });
   }, [isHovered, isDragging, selectedCert]);
@@ -90,15 +98,28 @@ export default function Certifications() {
       isDownRef.current = false;
       setIsDragging(false);
 
-      // Apply momentum decay on release for ultra-smooth gliding
+      // Apply momentum decay on release for ultra-smooth gliding.
+      // Snap stays off until the glide settles, otherwise snap +
+      // scroll-smooth fight each rAF scrollLeft write and the
+      // carousel jumps instead of gliding.
       if (carouselRef.current && Math.abs(velocityRef.current) > 0.2) {
+        setIsGliding(true);
         let currentVelocity = velocityRef.current * 12;
         const decay = () => {
-          if (!carouselRef.current || Math.abs(currentVelocity) < 0.5) {
+          const el = carouselRef.current;
+          if (!el || Math.abs(currentVelocity) < 0.5) {
             if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+            if (el) {
+              const first = el.firstElementChild as HTMLElement | null;
+              const step = first ? first.offsetWidth + 24 : 384;
+              const maxScroll = el.scrollWidth - el.clientWidth;
+              const target = Math.max(0, Math.min(maxScroll, Math.round(el.scrollLeft / step) * step));
+              el.scrollTo({ left: target, behavior: "smooth" });
+            }
+            window.setTimeout(() => setIsGliding(false), 350);
             return;
           }
-          carouselRef.current.scrollLeft -= currentVelocity;
+          el.scrollLeft -= currentVelocity;
           currentVelocity *= 0.92; // friction
           rafIdRef.current = requestAnimationFrame(decay);
         };
@@ -120,6 +141,7 @@ export default function Certifications() {
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!carouselRef.current) return;
     if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+    setIsGliding(false);
 
     isDownRef.current = true;
     setIsDragging(true);
@@ -184,16 +206,16 @@ export default function Certifications() {
           onMouseDown={handleMouseDown}
           onTouchStart={() => setIsHovered(true)}
           onTouchEnd={() => setIsHovered(false)}
-          className={`flex gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none ${isDragging
+          className={`flex gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none ${isDragging || isGliding
             ? "cursor-grabbing select-none"
-            : "cursor-grab scroll-smooth snap-x snap-mandatory"
+            : "cursor-grab snap-x snap-proximity"
             }`}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {certifications.map((cert: Certification) => (
             <div
               key={cert.id}
-              className="min-w-[320px] sm:min-w-[360px] max-w-[360px] bg-white/90 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 hover:border-[#0072b1]/60 dark:hover:border-[#0072b1]/60 rounded-2xl p-5 sm:p-6 shadow-lg dark:shadow-xl dark:shadow-black/80 flex flex-col justify-between snap-start group transition-all duration-300 relative overflow-hidden"
+              className="w-[320px] sm:w-[360px] shrink-0 bg-white/90 dark:bg-zinc-950/90 border border-slate-200/90 dark:border-zinc-800/90 hover:border-[#0072b1]/60 dark:hover:border-[#0072b1]/60 rounded-2xl p-5 sm:p-6 shadow-lg dark:shadow-xl dark:shadow-black/80 flex flex-col justify-between snap-start group transition-all duration-300 relative overflow-hidden"
             >
               {/* Top Accent Gradient Line */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0072b1] via-sky-400 to-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -236,7 +258,7 @@ export default function Certifications() {
                 {/* 3. Where I did the certification (Issuer) */}
                 <div className="text-xs font-semibold text-[#0072b1] dark:text-sky-400 mb-3 flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{cert.issuer}</span>
+                  <span className="min-w-0 break-words leading-snug">{cert.issuer}</span>
                 </div>
 
                 {/* 4. Short Overview about the certification */}

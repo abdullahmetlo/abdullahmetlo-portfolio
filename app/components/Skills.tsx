@@ -271,7 +271,7 @@ export default function Skills() {
                   alt={`${tech.name} logo`}
                   width={34}
                   height={34}
-                  className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${tech.isMonochrome ? "dark:invert" : ""
+                  className={`w-7 h-7 sm:w-8 sm:h-8 object-contain ${tech.isMonochrome ? "dark:[filter:invert(1)_brightness(1.6)]" : ""
                     }`}
                   unoptimized
                   loading="lazy"
@@ -279,7 +279,7 @@ export default function Skills() {
               </div>
 
               {/* Clean Tech Name */}
-              <span className="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-zinc-200 group-hover:text-[#0072b1] dark:group-hover:text-sky-400 transition-colors truncate w-full">
+              <span className="w-full min-w-0 break-words text-[11px] font-bold leading-tight text-slate-800 transition-colors group-hover:text-[#0072b1] dark:text-zinc-200 dark:group-hover:text-sky-400 sm:text-xs">
                 {tech.name}
               </span>
             </div>

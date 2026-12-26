@@ -504,5 +504,6 @@ body {
    over the full return (opacity only, compositor-friendly) while text animates */
 .intro-active .hero-copy{opacity:0!important;visibility:hidden;will-change:opacity}
 .intro-active.intro-returning .hero-copy{opacity:1!important;visibility:visible;transition:opacity 1.2s cubic-bezier(.22,.61,.21,1)}
-.intro-active .hero-enter-left,.intro-active .hero-enter-right{animation-play-state:paused}
+.intro-active .hero-enter-left,.intro-done .hero-enter-left{animation:none}
+.intro-active .hero-enter-right{animation-play-state:paused}
 .intro-active.intro-returning .hero-enter-right{animation-play-state:running}

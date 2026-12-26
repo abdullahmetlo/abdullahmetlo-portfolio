@@ -12,11 +12,60 @@ export default function Navbar() {
   const [isTop, setIsTop] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
   const [isLogoHovered, setIsLogoHovered] = useState(false);
+  const [isCvOpen, setIsCvOpen] = useState(false);
 
   const lastScrollY = useRef(0);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navStateBeforeCvRef = useRef<{
+    isOpen: boolean;
+    isTop: boolean;
+    isVisible: boolean;
+  } | null>(null);
+
+  // CV modal opened from the navbar (desktop bar or mobile drawer):
+  // snapshot nav state, hide the drawer while the modal is up, then
+  // restore the snapshot exactly on close. The drawer stays mounted
+  // (hidden, not unmounted) because the mobile ViewCvButton lives
+  // inside it; unmounting it would kill the modal with it.
+  const handleCvOpen = () => {
+    navStateBeforeCvRef.current = { isOpen, isTop, isVisible };
+    setIsCvOpen(true);
+  };
+
+  const handleCvClose = () => {
+    const snapshot = navStateBeforeCvRef.current;
+    navStateBeforeCvRef.current = null;
+    setIsCvOpen(false);
+    if (snapshot) {
+      setIsOpen(snapshot.isOpen);
+      setIsTop(snapshot.isTop);
+      setIsVisible(snapshot.isVisible);
+    }
+    // Body was scroll-locked under the modal; resync so the first
+    // scroll afterwards is not read as a large jump that hides the bar.
+    lastScrollY.current = window.scrollY;
+  };
+
+  // Escape closes the mobile menu (unless the CV modal is open, in
+  // which case Escape belongs to the modal and the menu underneath
+  // must survive to be restored on CV close).
+  useEffect(() => {
+    if (!isOpen || isCvOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setIsOpen(false);
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, isCvOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
+      // Ignore scroll while the CV modal is open: nav state is
+      // snapshotted and restored on close, not changed underneath it.
+      if (isCvOpen) return;
       const currentScrollY = window.scrollY;
       const scrollDiff = currentScrollY - lastScrollY.current;
 
@@ -44,7 +93,7 @@ export default function Navbar() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isOpen]);
+  }, [isOpen, isCvOpen]);
 
   const navLinks = [
     { name: "About", href: "#about" },
@@ -124,7 +173,7 @@ export default function Navbar() {
             >
               <Linkedin className="w-4 h-4" />
             </a>
-            <ViewCvButton className="inline-flex items-center gap-1.5 rounded-full border border-[#0072b1]/40 bg-white/55 px-3.5 py-2 text-xs font-semibold text-[#0072b1] shadow-sm backdrop-blur-xl transition-all hover:border-[#0072b1] hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 dark:hover:bg-white/10" />
+            <ViewCvButton onOpen={handleCvOpen} onClose={handleCvClose} className="inline-flex items-center gap-1.5 rounded-full border border-[#0072b1]/40 bg-white/55 px-3.5 py-2 text-xs font-semibold text-[#0072b1] shadow-sm backdrop-blur-xl transition-all hover:border-[#0072b1] hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 dark:hover:bg-white/10" />
             <CreepyGetInTouchButton />
           </div>
 
@@ -132,9 +181,13 @@ export default function Navbar() {
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
+              ref={menuButtonRef}
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0072b1] rounded-lg bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-              aria-label="Toggle navigation menu"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -142,9 +195,16 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer: kept mounted but hidden while the CV modal
+          is open (its ViewCvButton owns the modal), then restored
+          exactly as it was on CV close. */}
       {isOpen && (
-        <div className="md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200">
+        <div
+          id="mobile-nav-drawer"
+          aria-hidden={isCvOpen || undefined}
+          style={isCvOpen ? { display: "none" } : undefined}
+          className="md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200"
+        >
           <nav className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
@@ -179,6 +239,8 @@ export default function Navbar() {
               </div>
               <div className="flex items-center gap-2">
                 <ViewCvButton
+                  onOpen={handleCvOpen}
+                  onClose={handleCvClose}
                   className="inline-flex items-center gap-1.5 border border-[#0072b1]/40 bg-white/70 text-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
                 />
                 <a

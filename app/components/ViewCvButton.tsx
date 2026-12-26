@@ -27,9 +27,10 @@ const clampZoom = (value: number) =>
 type ViewCvButtonProps = {
   className?: string;
   onOpen?: () => void;
+  onClose?: () => void;
 };
 
-export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonProps) {
+export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCvButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
@@ -37,11 +38,21 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   const [zoom, setZoom] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [renderError, setRenderError] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const isClosingRef = useRef(false);
+  const wasFullscreenRef = useRef(false);
+  // Latest callback without making `close` (and its effect) unstable:
+  // an inline onClose from Navbar must not re-run the open effect,
+  // which would re-capture body overflow and steal focus back.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
   const zoomRef = useRef(1);
 
   // Zoom around the centre of the visible area so the part being read
@@ -63,14 +74,31 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   }, []);
 
   const close = useCallback(() => {
+    // Idempotent: repeated Escape / backdrop clicks during the closing
+    // animation must not queue a second restore.
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
     setIsClosing(true);
+    if (document.fullscreenElement === panelRef.current) {
+      document.exitFullscreen().catch(() => undefined);
+    }
     closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
       setIsOpen(false);
       setIsClosing(false);
+      isClosingRef.current = false;
       setShareState("idle");
       setIsExpanded(false);
+      wasFullscreenRef.current = false;
       zoomRef.current = 1;
       setZoom(1);
+      // Let the owner restore whatever surrounded the trigger (e.g.
+      // Navbar menu/visibility) before focus returns to the trigger,
+      // so the trigger is visible again when it receives focus.
+      onCloseRef.current?.();
+      requestAnimationFrame(() => {
+        triggerRef.current?.focus({ preventScroll: true });
+      });
     }, 180);
   }, []);
 
@@ -82,7 +110,10 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
       else if (event.key === "+" || event.key === "=") applyZoom(zoomRef.current * ZOOM_STEP);
       else if (event.key === "-" || event.key === "_") applyZoom(zoomRef.current / ZOOM_STEP);
       else if (event.key === "0") applyZoom(1);
@@ -95,6 +126,26 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     };
   }, [applyZoom, close, isOpen]);
+
+  // Native fullscreen swallows the first Escape to exit fullscreen
+  // (the keydown above may never fire). Sync the expanded state so
+  // the toggle/layout do not claim fullscreen after that Escape;
+  // a second Escape then closes the modal via the handler above.
+  // The iOS expanded fallback never enters fullscreen, so it is
+  // unaffected (wasFullscreenRef stays false there).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement === panelRef.current) {
+        wasFullscreenRef.current = true;
+      } else if (wasFullscreenRef.current) {
+        wasFullscreenRef.current = false;
+        setIsExpanded(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, [isOpen]);
 
   // Render PDF pages to canvas with pdf.js (lazy chunk, only on open).
   // iOS Safari renders a PDF iframe at its own page width and clips the
@@ -120,7 +171,19 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
         const container = pagesRef.current;
         const viewport = viewportRef.current;
         if (!container || !viewport) return;
-        const cssWidth = Math.max(280, viewport.clientWidth * zoomRef.current);
+        // Measure the laid-out sizer, not viewport.clientWidth * zoom:
+        // the sizer's percentage width already resolves against the
+        // scrollport content box (scrollbar and parent padding
+        // excluded), so this is exactly the CSS width each canvas
+        // will occupy at 100% / 80% / any zoom. Deriving it from the
+        // viewport instead can disagree by the scrollbar width and
+        // clip the right edge. The 280 floor only sharpens the
+        // bitmap on narrow screens; CSS below still fits it to the
+        // container, so it can never widen the page.
+        const cssWidth = Math.max(
+          280,
+          container.clientWidth || viewport.clientWidth * zoomRef.current,
+        );
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         for (let n = 1; n <= doc.numPages; n++) {
           const page = await doc.getPage(n);
@@ -135,6 +198,15 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
               "block h-auto w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800";
             canvas.setAttribute("role", "img");
             canvas.setAttribute("aria-label", `Abdullah Metlo CV page ${n}`);
+            // Inline fit-width as well as the Tailwind classes: this
+            // canvas is created imperatively, so its no-clip sizing
+            // must not depend on utility generation for a JS string.
+            // border-box keeps the 1px border inside the 100%.
+            canvas.style.display = "block";
+            canvas.style.width = "100%";
+            canvas.style.maxWidth = "100%";
+            canvas.style.height = "auto";
+            canvas.style.boxSizing = "border-box";
             container.appendChild(canvas);
           }
           canvas.width = Math.floor(pageViewport.width);
@@ -216,7 +288,11 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
 
   const open = () => {
     onOpen?.();
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = null;
+    isClosingRef.current = false;
     setIsClosing(false);
+    setRenderError(false);
     setIsOpen(true);
   };
 
@@ -276,10 +352,12 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={open}
         className={className}
         aria-haspopup="dialog"
+        aria-expanded={isOpen}
         aria-label="View Abdullah Metlo CV"
       >
         <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -314,11 +392,11 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                   <div className="min-w-0">
                     <h2
                       id="cv-modal-title"
-                      className="truncate text-base font-bold text-slate-950 dark:text-white sm:text-lg"
+                      className="break-words text-base font-bold leading-tight text-slate-950 dark:text-white sm:text-lg"
                     >
                       Abdullah Metlo CV
                     </h2>
-                    <p className="truncate text-xs text-slate-500 dark:text-zinc-400 sm:text-sm">
+                    <p className="break-words text-xs leading-snug text-slate-500 dark:text-zinc-400 sm:text-sm">
                       Data, Operations &amp; Systems Analyst
                     </p>
                   </div>
@@ -338,7 +416,11 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                 <div
                   ref={viewportRef}
                   className="h-full w-full overflow-auto overscroll-contain"
-                  style={{ touchAction: "pan-x pan-y" }}
+                  // Reserve the scrollbar gutter up front so the
+                  // sizer width measured before pages render is the
+                  // same width it keeps once the scrollbar appears;
+                  // otherwise 100% would shrink under a wider bitmap.
+                  style={{ touchAction: "pan-x pan-y", scrollbarGutter: "stable" }}
                 >
                   {renderError ? (
                     <div className="flex h-full items-center justify-center p-6 text-center">
@@ -355,7 +437,19 @@ export default function ViewCvButton({ className = "", onOpen }: ViewCvButtonPro
                     <div
                       ref={pagesRef}
                       className="mx-auto flex flex-col gap-3"
-                      style={{ width: `${zoom * 100}%` }}
+                      // Fit-width centred: at 100% the sizer is exactly
+                      // the scrollport content width, at 80% auto
+                      // margins centre it with equal gutters, and only
+                      // above 100% does it overflow for panning (auto
+                      // margins then resolve to 0, so the left edge
+                      // stays reachable). maxWidth caps any sub-pixel
+                      // rounding at or below 100%.
+                      style={{
+                        width: `${zoom * 100}%`,
+                        maxWidth: zoom <= 1 ? "100%" : "none",
+                        marginInline: "auto",
+                        boxSizing: "border-box",
+                      }}
                       aria-label={
                         pageCount
                           ? `Abdullah Metlo CV preview, ${pageCount} pages`

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { Github, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { portfolioData, Project } from "../data/portfolioData";
@@ -9,25 +9,36 @@ export default function Projects() {
   const { projects } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedModalImage, setSelectedModalImage] = useState<{ src: string; title: string } | null>(null);
+  const modalTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modalCloseRef = useRef<HTMLButtonElement>(null);
 
-  // Close lightbox modal on Escape key
+  const closeModal = useCallback(() => {
+    setSelectedModalImage(null);
+    requestAnimationFrame(() => {
+      modalTriggerRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
+
+  // Screenshot lightbox: Escape closes, body scroll locks and is
+  // restored to its previous value (not forced to "auto", which
+  // would clobber another modal's lock), focus moves to Close.
   useEffect(() => {
+    if (!selectedModalImage) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modalCloseRef.current?.focus({ preventScroll: true });
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedModalImage(null);
+        e.preventDefault();
+        closeModal();
       }
     };
-    if (selectedModalImage) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedModalImage]);
+  }, [closeModal, selectedModalImage]);
 
   const categories = ["All", "Full-Stack", "Machine Learning"];
 
@@ -136,18 +147,23 @@ export default function Projects() {
 
                 {/* Optional Project Screenshot / Image */}
                 {project.image && (
-                  <div
-                    onClick={() =>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      modalTriggerRef.current = e.currentTarget;
+                      // Modal title is this project's exact title.
                       setSelectedModalImage({
                         src: project.image!,
                         title: project.title,
-                      })
-                    }
-                    className="relative aspect-video w-full rounded-xl overflow-hidden mb-4 border border-slate-200/80 dark:border-zinc-800/80 bg-slate-100 dark:bg-zinc-900 group/img cursor-pointer shadow-xs"
+                      });
+                    }}
+                    aria-haspopup="dialog"
+                    aria-label={`View ${project.title} screenshot`}
+                    className="relative block aspect-video w-full rounded-xl overflow-hidden mb-4 border border-slate-200/80 dark:border-zinc-800/80 bg-slate-100 dark:bg-zinc-900 group/img cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
                   >
                     <Image
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} screenshot`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                       className="object-cover object-top transition-transform duration-500 group-hover/img:scale-105"
@@ -157,7 +173,7 @@ export default function Projects() {
                       <Maximize2 className="w-4 h-4" />
                       <span>View Screenshot</span>
                     </div>
-                  </div>
+                  </button>
                 )}
 
                 <p className="text-slate-700 dark:text-zinc-300 text-sm leading-relaxed mb-5">
@@ -197,8 +213,8 @@ export default function Projects() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Project Image Preview"
-          onClick={() => setSelectedModalImage(null)}
+          aria-labelledby="project-screenshot-title"
+          onClick={closeModal}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-md animate-fadeIn"
         >
           <div
@@ -207,13 +223,18 @@ export default function Projects() {
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 bg-zinc-900/90">
-              <h4 className="text-sm font-semibold text-white font-mono truncate">
+              <h4
+                id="project-screenshot-title"
+                className="min-w-0 break-words pr-3 text-sm font-semibold leading-snug text-white font-mono"
+              >
                 {selectedModalImage.title}
               </h4>
               <button
-                onClick={() => setSelectedModalImage(null)}
-                className="p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
-                aria-label="Close modal"
+                ref={modalCloseRef}
+                type="button"
+                onClick={closeModal}
+                className="shrink-0 p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
+                aria-label={`Close ${selectedModalImage.title} screenshot`}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -223,7 +244,7 @@ export default function Projects() {
             <div className="p-3 sm:p-5 flex items-center justify-center bg-zinc-950 max-h-[80vh] overflow-auto">
               <img
                 src={selectedModalImage.src}
-                alt={selectedModalImage.title}
+                alt={`${selectedModalImage.title} screenshot`}
                 className="max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-zinc-800/80 shadow-lg"
               />
             </div>

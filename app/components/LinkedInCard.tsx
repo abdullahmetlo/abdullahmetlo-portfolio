@@ -93,8 +93,8 @@ export default function LinkedInCard() {
           {/* Card Content Area */}
           <div className="px-5 sm:px-6 pb-6 pt-0 relative">
             {/* Avatar Section overlapping banner */}
-            <div className="flex justify-between items-end -mt-16 mb-4">
-              <div className="relative group/avatar">
+            <div className="flex justify-between items-end gap-3 -mt-16 mb-4">
+              <div className="relative group/avatar shrink-0">
                 {/* High contrast frame with blue open-to-work accent */}
                 <div
                   onClick={() => setIsPhotoModalOpen(true)}
@@ -114,7 +114,7 @@ export default function LinkedInCard() {
                         alt={profile.name}
                         width={640}
                         height={853}
-                        decoding="async" className="w-full h-full object-cover object-[100%_53%] scale-350 origin-[47%] transition-transform duration-300 group-hover/avatar:scale-160"
+                        decoding="async" className="w-full h-full object-cover object-[100%_53%] scale-[2.6] origin-[47%_45%] transition-transform duration-300 group-hover/avatar:scale-[2.85]"
                       />
                     </picture>
 
@@ -136,13 +136,13 @@ export default function LinkedInCard() {
               <div className="flex flex-col items-end text-right gap-1 pb-1">
                 <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-zinc-300 font-medium">
                   <Building2 className="w-3.5 h-3.5 text-[#0072b1] dark:text-sky-400 shrink-0" />
-                  <span className="truncate max-w-[150px] sm:max-w-[180px] text-[11px]">
+                  <span className="min-w-0 break-words text-right text-[11px] leading-snug">
                     {profile.educationOrg}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 font-normal">
                   <GraduationCap className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-400 shrink-0" />
-                  <span className="truncate max-w-[150px] sm:max-w-[180px] text-[11px]">
+                  <span className="min-w-0 break-words text-right text-[11px] leading-snug">
                     {profile.educationDegree}
                   </span>
                 </div>
@@ -302,7 +302,7 @@ export default function LinkedInCard() {
                   alt={profile.name}
                   width={640}
                   height={853}
-                  loading="lazy" decoding="async" className="w-full h-full object-cover object-[50%_25%] scale-140 origin-center transition-transform duration-300 group-hover/avatar:scale-190"
+                  loading="lazy" decoding="async" className="w-full h-full object-cover object-[50%_25%] scale-140 origin-center"
                 />
               </div>
 

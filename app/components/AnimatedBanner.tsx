@@ -95,7 +95,7 @@ export default function AnimatedBanner() {
       {/* Top Right Email Pill Header */}
       <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} className="absolute top-2.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono tracking-wider shadow-sm hover:underline underline-offset-2">
         <Mail className="w-3 h-3 text-sky-300" />
-        <span className="truncate max-w-[150px] sm:max-w-[200px] uppercase font-semibold">
+        <span className="max-w-[62vw] break-all text-left font-semibold leading-tight sm:max-w-none">
           {profile.email}
         </span>
       </a>

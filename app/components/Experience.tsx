@@ -21,17 +21,20 @@ export default function Experience() {
 
   // Helper to render company name separated from sub-description with •
   const renderCompany = (company: string) => {
-    const parts = company.split(/\s*[–-]\s*/);
-    if (parts.length > 1) {
-      const mainCompany = parts[0];
-      const subDesc = parts.slice(1).join(" • ");
+    // Split only on a spaced separator ("SAJAK - E-commerce Retailer"),
+    // never on hyphens inside a word ("E-commerce", "Clean-Toilet") or
+    // camel-case names ("CleanSpotGlobal"), which must stay intact.
+    const separator = company.match(/\s+[–—-]\s+/);
+    if (separator?.index !== undefined) {
+      const mainCompany = company.slice(0, separator.index);
+      const subDesc = company.slice(separator.index + separator[0].length);
       return (
         <div className="text-sm sm:text-base flex items-center flex-wrap gap-1.5 mt-1">
           <span className="font-semibold text-[#0072b1] dark:text-sky-400">
             @{mainCompany}
           </span>
           <span className="text-slate-400 dark:text-zinc-500 font-bold">•</span>
-          <span className="text-slate-500 dark:text-zinc-400 font-normal">
+          <span className="min-w-0 break-words text-slate-500 dark:text-zinc-400 font-normal">
             {subDesc}
           </span>
         </div>

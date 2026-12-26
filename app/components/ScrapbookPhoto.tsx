@@ -57,7 +57,7 @@ export default function ScrapbookPhoto() {
       <div className="relative paper-bg-warm paper-crease-v1 p-2.5 sm:p-3 pb-5 sm:pb-6 rounded-xs shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] border border-[#e2d8c3] torn-cutout-border transition-all duration-300">
         
         {/* Photo Container with Jagged / Scissor-Cut Inner Border */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xs bg-slate-900 torn-edge shadow-inner">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xs bg-[#e7dcc4] torn-edge shadow-inner">
           <Image
             src="/abdullah-pyramid.jpg"
             alt="Abdullah Metlo at the Great Pyramid of Giza"

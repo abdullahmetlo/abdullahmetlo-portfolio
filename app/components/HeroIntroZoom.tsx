@@ -18,25 +18,34 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
   const ref = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
   const started = useRef(false);
+  const finished = useRef(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [box, setBox] = useState<Box | null>(null);
 
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
   const finish = useCallback((instant = false) => {
+    if (finished.current) return;
+    finished.current = true;
     clear();
+    document.documentElement.classList.add("intro-done");
     document.documentElement.classList.add("intro-returning");
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
     if (instant) { window.dispatchEvent(new Event("hero-intro-returning")); document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); return; }
     window.dispatchEvent(new Event("hero-intro-returning")); setPhase("return");
-    timers.current.push(window.setTimeout(() => { document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); }, RETURN_MS));
+    let doneFired = false;
+    const done = () => { if (doneFired) return; doneFired = true; document.documentElement.classList.remove("intro-active","intro-returning"); window.dispatchEvent(new Event("hero-intro-done")); setPhase("done"); setBox(null); };
+    timers.current.push(window.setTimeout(done, RETURN_MS));
+    // Failsafe: if the return timer is throttled/lost, the overlay still comes down.
+    timers.current.push(window.setTimeout(done, RETURN_MS + 1500));
   }, []);
 
   useEffect(() => {
     if (started.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bail = () => document.documentElement.classList.remove("intro-active", "intro-returning");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bail(); return; }
     const force = new URLSearchParams(window.location.search).has("intro");
-    try { if (!force && sessionStorage.getItem(KEY)) return; } catch { /* run anyway */ }
+    try { if (!force && sessionStorage.getItem(KEY)) { bail(); return; } } catch { /* run anyway */ }
     started.current = true;
     let tries = 0;
     const attempt = () => {
@@ -47,7 +56,10 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
         timers.current.push(window.setTimeout(attempt, 150));
         return;
       }
-      if (!rect.width || !rect.height) return;
+      if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > window.innerHeight) {
+        document.documentElement.classList.remove("intro-active", "intro-returning");
+        return;
+      }
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const scale = Math.min((vw * 0.76) / rect.width, (vh * 0.69) / rect.height, 1.04);
@@ -61,9 +73,16 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
       timers.current.push(window.setTimeout(() => setPhase("reveal"), BLACK_MS));
       timers.current.push(window.setTimeout(() => setPhase("hold"), BLACK_MS + REVEAL_MS));
       timers.current.push(window.setTimeout(() => finish(), BLACK_MS + REVEAL_MS + HOLD_MS));
+      timers.current.push(window.setTimeout(() => finish(true), BLACK_MS + REVEAL_MS + HOLD_MS + RETURN_MS + 1500));
     };
     timers.current.push(window.setTimeout(attempt, 120));
-    return clear;
+    return () => {
+      clear();
+      if (!finished.current) {
+        started.current = false;
+        document.documentElement.classList.remove("intro-active", "intro-returning");
+      }
+    };
   }, [finish]);
 
   const active = phase !== "idle" && phase !== "done";
@@ -74,11 +93,14 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") finish(true); };
     window.addEventListener("wheel", dismiss, { passive: true, once: true });
     window.addEventListener("touchmove", dismiss, { passive: true, once: true });
+    const hidden = () => { if (document.hidden) finish(true); };
     window.addEventListener("keydown", key);
+    document.addEventListener("visibilitychange", hidden);
     return () => {
       window.removeEventListener("wheel", dismiss);
       window.removeEventListener("touchmove", dismiss);
       window.removeEventListener("keydown", key);
+      document.removeEventListener("visibilitychange", hidden);
     };
   }, [active, finish]);
 
@@ -93,13 +115,14 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
         {children}
       </div>
       {active && box && createPortal(
-        <div className="fixed inset-0 z-[90]" role="presentation" onClick={() => finish(true)}>
+        <div className="fixed inset-0 z-[90]" role="presentation" onClick={() => finish(true)}
+          style={{ pointerEvents: phase === "return" ? "none" : undefined }}>
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{
               opacity: phase === "return" ? 0 : 1,
-              transition: `opacity ${duration}ms ease`, willChange: "opacity",
+              transition: `opacity ${duration}ms ease, backdrop-filter ${duration}ms ease, -webkit-backdrop-filter ${duration}ms ease`, willChange: "opacity",
               backdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
               WebkitBackdropFilter: revealed ? "blur(10px) saturate(1.25)" : "blur(0px)",
               background: "radial-gradient(110% 110% at 50% 42%, rgba(0,114,177,0.22), rgba(0,0,0,0.96) 72%)",
@@ -109,8 +132,8 @@ export default function HeroIntroZoom({ children }: { children: React.ReactNode 
             aria-hidden="true"
             className="absolute inset-0 bg-black"
             style={{
-              opacity: phase === "return" ? 0 : 0.97,
-              transition: `opacity ${phase === "return" ? RETURN_MS : 200}ms ease`,
+              opacity: revealed || phase === "return" ? 0 : 0.97,
+              transition: `opacity ${phase === "return" ? RETURN_MS : 700}ms ease`,
               pointerEvents: "none",
             }}
           />
