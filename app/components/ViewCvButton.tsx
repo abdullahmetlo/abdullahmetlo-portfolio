@@ -24,6 +24,38 @@ const ZOOM_STEP = 1.25;
 const clampZoom = (value: number) =>
   Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(value * 100) / 100));
 
+// Shared across every View CV button so intent preloads pdf.js once.
+// Nothing loads until hover, focus or touch signals the visitor may
+// open the CV; the initial page stays free of the viewer chunk.
+let pdfJsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
+
+function loadPdfJs() {
+  if (!pdfJsPromise) {
+    pdfJsPromise = import("pdfjs-dist")
+      .then((pdfjs) => {
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+          "pdfjs-dist/build/pdf.worker.min.mjs",
+          import.meta.url,
+        ).toString();
+        // Warm the worker file too, so opening does not wait on it.
+        void fetch(pdfjs.GlobalWorkerOptions.workerSrc, {
+          cache: "force-cache",
+        }).catch(() => undefined);
+        return pdfjs;
+      })
+      .catch((error) => {
+        // Let a later open retry instead of caching the failure.
+        pdfJsPromise = null;
+        throw error;
+      });
+  }
+  return pdfJsPromise;
+}
+
+function preloadPdfJs() {
+  void loadPdfJs().catch(() => undefined);
+}
+
 type ViewCvButtonProps = {
   className?: string;
   onOpen?: () => void;
@@ -160,11 +192,7 @@ export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCv
 
     const render = async () => {
       try {
-        const pdfjs = await import("pdfjs-dist");
-        pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-          "pdfjs-dist/build/pdf.worker.min.mjs",
-          import.meta.url,
-        ).toString();
+        const pdfjs = await loadPdfJs();
         const doc = await pdfjs.getDocument(CV_PATH).promise;
         if (cancelled) return;
         setPageCount(doc.numPages);
@@ -355,6 +383,9 @@ export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCv
         ref={triggerRef}
         type="button"
         onClick={open}
+        onMouseEnter={preloadPdfJs}
+        onFocus={preloadPdfJs}
+        onTouchStart={preloadPdfJs}
         className={className}
         aria-haspopup="dialog"
         aria-expanded={isOpen}

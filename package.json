@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:perf": "node scripts/check-bundle.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

@@ -30,8 +30,14 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
     setStatusMessage(null);
+
+    // Never leave the visitor watching "Sending..." forever, and never
+    // show success optimistically: only a genuine 200 confirms receipt.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
 
     try {
       const response = await fetch("/api/contact", {
@@ -40,6 +46,7 @@ export default function Contact() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formState),
+        signal: controller.signal,
       });
 
       const data = await response.json().catch(() => ({}));
@@ -69,9 +76,12 @@ export default function Contact() {
       setStatusMessage({
         code: 503,
         type: "error",
-        text: "Service Unavailable (503): Network or connection failure. Please check your internet or contact via direct email.",
+        text: controller.signal.aborted
+          ? "Request timed out. Your message was not confirmed as sent. Please try again or contact via direct email."
+          : "Service Unavailable (503): Network or connection failure. Please check your internet or contact via direct email.",
       });
     } finally {
+      window.clearTimeout(timeout);
       setLoading(false);
     }
   };
@@ -205,7 +215,7 @@ export default function Contact() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} aria-busy={loading} className="space-y-4">
                   {/* Status / Error Banner */}
                   {statusMessage && statusMessage.type === "error" && (
                     <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs flex items-start gap-2.5 animate-fadeIn">
