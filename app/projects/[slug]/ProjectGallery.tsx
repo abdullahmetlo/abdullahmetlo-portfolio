@@ -65,13 +65,6 @@ export default function ProjectGallery({ title, shots }: { title: string; shots:
           />
         ))}
 
-        {/* Title overlaid on top of the image */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-slate-950/85 via-slate-950/50 to-transparent px-4 pb-10 pt-4 sm:px-7 sm:pb-14 sm:pt-6">
-          <h1 className="max-w-3xl text-xl font-extrabold leading-tight tracking-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.65)] sm:text-4xl">
-            {title}
-          </h1>
-        </div>
-
         {multi && (
           <>
             <button type="button" aria-label="Previous screenshot" onClick={() => go(index - 1)} className={`${arrowClass} left-3`}>
