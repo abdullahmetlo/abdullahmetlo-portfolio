@@ -97,20 +97,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {/* Header: image first, title under the picture */}
           <header className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8">
             {heroShot && (
-              <figure>
-                <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
-                  <Image
-                    src={heroShot.src}
-                    alt={heroShot.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 1088px"
-                    className="object-cover object-top"
-                    loading="eager"
-                    priority
-                  />
-                </div>
-                <figcaption className="px-1 pt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{heroShot.caption}</figcaption>
-              </figure>
+              <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
+                <Image
+                  src={heroShot.src}
+                  alt={heroShot.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1088px"
+                  className="object-cover object-top"
+                  loading="eager"
+                  priority
+                />
+              </div>
             )}
             <h1 className="mt-6 max-w-4xl text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{project.title}</h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
@@ -144,19 +141,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {remainingShots.length > 0 && (
             <section aria-label={`${project.title} screenshots`} className="mt-8 grid gap-6 md:grid-cols-2">
               {remainingShots.map((shot) => (
-                <figure key={shot.src}>
-                  <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 576px"
-                      className="object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                  <figcaption className="px-1 pt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{shot.caption}</figcaption>
-                </figure>
+                <div key={shot.src} className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 576px"
+                    className="object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
               ))}
             </section>
           )}
@@ -165,19 +159,46 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <Section title="What it is"><p>{detail.what}</p></Section>
             <Section title="Why I built it"><p>{detail.why}</p></Section>
-            <Section title="My role"><p>{detail.role}</p></Section>
             <Section title="Key decisions"><BulletList items={detail.decisions} /></Section>
-            <div className="lg:col-span-2">
-              <Section title="Limitations and evidence"><BulletList items={detail.limitations} /></Section>
-            </div>
+            <Section title="Limitations and evidence"><BulletList items={detail.limitations} /></Section>
           </div>
 
-          <nav aria-label="More projects" className={`mt-10 ${panelClass}`}>
-            <h2 className="mb-4 text-lg font-bold tracking-tight text-slate-900 dark:text-white">More projects</h2>
+          <nav aria-label="More projects" className="mt-10">
+            <h2 className="mb-3 text-base font-bold tracking-tight text-slate-900 dark:text-white">More projects</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {otherProjects.map((item) => (
-                <Link key={item.slug} href={`/projects/${item.slug}`} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#0072b1]/50 hover:text-[#0072b1] dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-100 dark:hover:text-sky-400">
-                  {item.title}
+                <Link
+                  key={item.slug}
+                  href={`/projects/${item.slug}`}
+                  className="group flex min-h-24 gap-3 overflow-hidden rounded-2xl border border-white/60 bg-white/70 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#0072b1]/50 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                >
+                  {item.image && (
+                    <span className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 dark:border-zinc-800/90 dark:bg-zinc-900">
+                      <Image
+                        src={item.image}
+                        alt={`${item.title} screenshot`}
+                        fill
+                        sizes="96px"
+                        className="object-cover object-top transition duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </span>
+                  )}
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition group-hover:text-[#0072b1] dark:text-white dark:group-hover:text-sky-400">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                      {item.description}
+                    </span>
+                    <span className="mt-2 flex flex-wrap gap-1">
+                      {item.tags.slice(0, 2).map((tag) => (
+                        <span key={tag} className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] leading-none text-slate-700 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">
+                          {tag}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
                 </Link>
               ))}
             </div>
