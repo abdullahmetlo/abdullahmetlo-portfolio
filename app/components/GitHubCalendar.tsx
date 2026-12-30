@@ -6,6 +6,7 @@
 // adds nothing to the initial page load. Desktop shows the full year;
 // phone shows the latest months clipped to width, no sideways scrolling.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Github, ArrowUpRight } from "lucide-react";
 
 type Day = { date: string; count: number; level: number };
@@ -239,23 +240,28 @@ export default function GitHubCalendar() {
             </div>
           </div>
 
-          {tooltip && (
-            <div
-              id="github-day-tooltip"
-              ref={tooltipRef}
-              role="tooltip"
-              className="pointer-events-none fixed z-50 w-max whitespace-nowrap rounded-md border border-sky-400/40 bg-sky-950 px-2.5 py-1.5 text-center text-[11px] font-medium text-sky-50 shadow-lg shadow-sky-950/50"
-              style={{
-                left: tooltip.x,
-                top: tooltip.y,
-                transform: tooltip.below
-                  ? "translate(-50%, 8px)"
-                  : "translate(-50%, calc(-100% - 8px))",
-              }}
-            >
-              {tooltip.label}
-            </div>
-          )}
+          {tooltip &&
+            // Portal to body: ancestors with backdrop-filter/transform would
+            // otherwise become the containing block for position:fixed and
+            // displace the tooltip far from the hovered square.
+            createPortal(
+              <div
+                id="github-day-tooltip"
+                ref={tooltipRef}
+                role="tooltip"
+                className="pointer-events-none fixed z-50 w-max whitespace-nowrap rounded-md border border-sky-400/40 bg-sky-950 px-2.5 py-1.5 text-center text-[11px] font-medium text-sky-50 shadow-lg shadow-sky-950/50"
+                style={{
+                  left: tooltip.x,
+                  top: tooltip.y,
+                  transform: tooltip.below
+                    ? "translate(-50%, 8px)"
+                    : "translate(-50%, calc(-100% - 8px))",
+                }}
+              >
+                {tooltip.label}
+              </div>,
+              document.body
+            )}
 
           <div className="mt-3 flex items-center justify-between gap-4 text-[11px] text-zinc-400">
             <a
