@@ -94,8 +94,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ArrowLeft className="h-4 w-4" /> All projects
           </Link>
 
-          {/* Header: gallery with title overlaid on the main image */}
+          {/* Header: title above the gallery image */}
           <header className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8">
+            <h1 className="mb-5 max-w-3xl text-xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:mb-6 sm:text-4xl">
+              {project.title}
+            </h1>
             <ProjectGallery title={project.title} shots={detail.screenshots} />
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
             {project.metrics && <p className="mt-3 font-mono text-sm font-semibold text-[#0072b1] dark:text-sky-400">{project.metrics}</p>}
@@ -113,9 +116,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   Live demo <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
-              <Link href="/#contact" className="inline-flex min-h-11 items-center rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm font-bold text-slate-800 transition hover:border-[#0072b1]/50 hover:text-[#0072b1] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:text-sky-400">
-                Get in Touch
-              </Link>
               {project.githubUrl && (
                 <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-100/90 px-4 py-2 text-sm font-bold text-slate-800 transition hover:border-[#0072b1]/50 hover:text-[#0072b1] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-sky-400">
                   <Github className="h-4 w-4" /> GitHub
@@ -132,14 +132,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Section title="Limitations and evidence"><BulletList items={detail.limitations} /></Section>
           </div>
 
-          <nav aria-label="More projects" className="mt-10">
-            <h2 className="mb-3 text-base font-bold tracking-tight text-slate-900 dark:text-white">More projects</h2>
+          <nav
+            aria-label="More projects"
+            className="mt-12 overflow-hidden rounded-3xl border border-[#0072b1]/30 bg-[#0072b1]/[0.08] p-5 shadow-[0_16px_48px_rgba(0,114,177,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150 dark:border-sky-400/25 dark:bg-sky-500/[0.08] dark:shadow-[0_16px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-7"
+          >
+            <div className="mb-5 border-b border-[#0072b1]/20 pb-4 dark:border-sky-400/20">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0072b1] dark:text-sky-400">
+                Keep exploring
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">More projects</h2>
+              <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
+                Other work you may want to look at next.
+              </p>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {otherProjects.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/projects/${item.slug}`}
-                  className="group flex min-h-24 gap-3 overflow-hidden rounded-2xl border border-white/60 bg-white/70 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#0072b1]/50 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]"
+                  className="group flex min-h-24 gap-3 overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-3 shadow-[0_8px_24px_rgba(0,114,177,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#0072b1]/60 dark:border-sky-400/15 dark:bg-zinc-950/70 dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]"
                 >
                   {item.image && (
                     <span className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 dark:border-zinc-800/90 dark:bg-zinc-900">
