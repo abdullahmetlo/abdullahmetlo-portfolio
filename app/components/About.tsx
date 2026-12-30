@@ -106,7 +106,7 @@ export default function About() {
   // Watchlist order is fixed as listed: no shuffle/rotation on render.
 
   return (
-    <section className="py-24 relative overflow-hidden select-none">
+    <section className="py-12 sm:py-24 relative overflow-hidden select-none">
       {/* Background Ambient Glows */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#0072b1]/10 dark:bg-[#0072b1]/20 blur-[140px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-0 w-96 h-20 bg-sky-500/10 dark:bg-[#0072b1]/15 blur-[140px] rounded-full pointer-events-none -z-10" />
@@ -271,9 +271,6 @@ export default function About() {
                       </p>
                       <div className="mt-2 text-[10px] font-mono text-slate-500 italic flex items-center justify-between">
                         <span>📍 {polaroids[polaroidIndex].caption}</span>
-                        <span className="font-[family-name:var(--font-marker)] text-[10px] text-[#0072b1] rotate-[-2deg]">
-                          TAP NEXT →
-                        </span>
                       </div>
                     </div>
                   </div>

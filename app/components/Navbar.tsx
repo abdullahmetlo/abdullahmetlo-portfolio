@@ -7,6 +7,7 @@ import { portfolioData } from "../data/portfolioData";
 import ThemeToggle from "./ThemeToggle";
 import CreepyGetInTouchButton from "./CreepyGetInTouchButton";
 import ViewCvButton from "./ViewCvButton";
+import { useSlidingIndicator } from "./useSlidingIndicator";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +15,28 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [isLogoHovered, setIsLogoHovered] = useState(false);
   const [isCvOpen, setIsCvOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+  const desktopIndicator = useSlidingIndicator<HTMLElement>(hoveredLink ?? activeSection);
+  const mobileIndicator = useSlidingIndicator<HTMLElement>(hoveredLink ?? activeSection);
+
+  // Scroll-spy: highlight the section currently in view.
+  useEffect(() => {
+    const ids = ["about", "experience", "skills", "certifications", "projects", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const lastScrollY = useRef(0);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -97,12 +120,12 @@ export default function Navbar() {
   }, [isOpen, isCvOpen]);
 
   const navLinks = [
-    { name: "About", href: "/#about" },
-    { name: "Experience", href: "/#experience" },
-    { name: "Skills", href: "/#skills" },
-    { name: "Certifications", href: "/#certifications" },
-    { name: "Projects", href: "/#projects" },
-    { name: "Contact", href: "/#contact" },
+    { name: "About", href: "/#about", id: "about" },
+    { name: "Experience", href: "/#experience", id: "experience" },
+    { name: "Skills", href: "/#skills", id: "skills" },
+    { name: "Certifications", href: "/#certifications", id: "certifications" },
+    { name: "Projects", href: "/#projects", id: "projects" },
+    { name: "Contact", href: "/#contact", id: "contact" },
   ];
 
   return (
@@ -140,12 +163,26 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 rounded-full px-4 py-1.5 shadow-[0_4px_20px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <nav
+            ref={desktopIndicator.containerRef}
+            onMouseLeave={() => setHoveredLink(null)}
+            className="relative hidden md:flex items-center gap-1 bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 rounded-full px-4 py-1.5 shadow-[0_4px_20px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]"
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-full bg-white/80 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-sky-400/20"
+              style={desktopIndicator.style}
+            />
             {navLinks.map((link) => (
               <a
                 key={link.name}
+                data-indicator-key={link.id}
                 href={link.href}
-                className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/10 rounded-full transition-all duration-150"
+                onMouseEnter={() => setHoveredLink(link.id)}
+                onFocus={() => setHoveredLink(link.id)}
+                onBlur={() => setHoveredLink(null)}
+                aria-current={activeSection === link.id ? "true" : undefined}
+                className={`relative z-10 px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 ${activeSection === link.id || hoveredLink === link.id ? "text-[#0072b1] dark:text-sky-300" : "text-slate-600 dark:text-zinc-300"}`}
               >
                 {link.name}
               </a>
@@ -206,13 +243,23 @@ export default function Navbar() {
           style={isCvOpen ? { display: "none" } : undefined}
           className="md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200"
         >
-          <nav className="flex flex-col gap-2">
+          <nav ref={mobileIndicator.containerRef} className="relative flex flex-col gap-2" onMouseLeave={() => setHoveredLink(null)}>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-lg bg-[#0072b1]/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-sky-400/15"
+              style={mobileIndicator.style}
+            />
             {navLinks.map((link) => (
               <a
                 key={link.name}
+                data-indicator-key={link.id}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0072b1] dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-zinc-900 rounded-lg transition-colors"
+                onMouseEnter={() => setHoveredLink(link.id)}
+                onFocus={() => setHoveredLink(link.id)}
+                onBlur={() => setHoveredLink(null)}
+                aria-current={activeSection === link.id ? "true" : undefined}
+                className={`relative z-10 px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${activeSection === link.id || hoveredLink === link.id ? "text-[#0072b1] dark:text-sky-300" : "text-slate-700 dark:text-zinc-300"}`}
               >
                 {link.name}
               </a>

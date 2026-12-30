@@ -120,10 +120,15 @@ export default function LinkedInCard() {
           <AnimatedBanner />
 
           {/* Card Content Area */}
-          <div className="px-5 sm:px-6 pb-6 pt-0 relative z-10">
+          {/* pointer-events-none on the container (links/buttons/avatar
+              re-enable): its top edge overlaps the banner dots row. */}
+          <div className="px-5 sm:px-6 pb-6 pt-0 relative z-10 pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
             {/* Avatar Section overlapping banner */}
-            <div className="flex justify-between items-end gap-3 -mt-16 mb-4">
-              <div className="relative group/avatar shrink-0">
+            {/* pointer-events-none: this row overlaps the banner's bottom
+                edge; without it the transparent row swallows taps meant
+                for the banner dots. Avatar re-enables its own clicks. */}
+            <div className="flex justify-between items-end gap-3 -mt-16 mb-4 pointer-events-none">
+              <div className="relative group/avatar shrink-0 pointer-events-auto">
                 {/* High contrast frame with blue open-to-work accent */}
                 <div
                   onClick={() => setIsPhotoModalOpen(true)}

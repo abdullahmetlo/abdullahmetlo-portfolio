@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { portfolioData, Project } from "../data/portfolioData";
 import GitHubCalendar from "./GitHubCalendar";
+import { useSlidingIndicator } from "./useSlidingIndicator";
 
 export default function Projects() {
   const { projects } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const indicator = useSlidingIndicator<HTMLDivElement>(hoveredCategory ?? selectedCategory);
 
   const categories = ["All", "Full-Stack", "Machine Learning"];
 
@@ -18,13 +21,13 @@ export default function Projects() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="py-24 relative">
+    <section className="py-12 sm:py-24 relative">
       {/* Background ambient glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#0072b1]/15 blur-[140px] rounded-full -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
           <div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Featured Systems & Applications
@@ -32,15 +35,29 @@ export default function Projects() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 bg-white dark:bg-zinc-950/90 border border-slate-200 dark:border-zinc-800 p-1.5 rounded-xl self-start md:self-auto shadow-sm dark:shadow-none">
+          <div
+            ref={indicator.containerRef}
+            onMouseLeave={() => setHoveredCategory(null)}
+            className="relative flex flex-wrap items-center gap-2 bg-white dark:bg-zinc-950/90 border border-slate-200 dark:border-zinc-800 p-1.5 rounded-xl self-start md:self-auto shadow-sm dark:shadow-none"
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-lg bg-[#0072b1] shadow-md shadow-[#0072b1]/30 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={indicator.style}
+            />
             {categories.map((cat) => (
               <button
                 key={cat}
+                data-indicator-key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all ${
-                  selectedCategory === cat
-                    ? "bg-[#0072b1] text-white font-bold shadow-md shadow-[#0072b1]/30"
-                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                onMouseEnter={() => setHoveredCategory(cat)}
+                onFocus={() => setHoveredCategory(cat)}
+                onBlur={() => setHoveredCategory(null)}
+                aria-pressed={selectedCategory === cat}
+                className={`relative z-10 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors duration-200 cursor-pointer ${
+                  (hoveredCategory ?? selectedCategory) === cat
+                    ? "text-white"
+                    : "text-slate-600 dark:text-zinc-400"
                 }`}
               >
                 {cat}

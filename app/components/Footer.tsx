@@ -8,12 +8,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 dark:border-zinc-900 bg-slate-100/90 dark:bg-black/90 py-12 text-slate-600 dark:text-zinc-400 relative z-10 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-x-6 gap-y-5 text-center md:text-left">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-x-8 gap-y-5 text-center">
           {/* Brand & Location */}
-          <div className="flex min-w-0 items-center justify-center gap-3 md:justify-start">
-            <div className="w-8 h-8 rounded-lg bg-[#0072b1]/10 border border-[#0072b1]/30 flex items-center justify-center font-mono font-bold text-xs text-[#0072b1] dark:text-sky-400">
-              AM
-            </div>
+          <div className="flex min-w-0 items-center justify-center text-center">
             <div>
               <div className="text-sm font-bold text-slate-900 dark:text-white">
                 {portfolioData.profile.name}
@@ -55,7 +52,7 @@ export default function Footer() {
           </div>
 
           {/* Copyright & Back to Top */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs leading-relaxed text-slate-500 dark:text-zinc-500 md:justify-end">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs leading-relaxed text-slate-500 dark:text-zinc-500">
             <span>
               {`© ${new Date().getFullYear()} ${portfolioData.profile.name}.`}
             </span>

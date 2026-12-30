@@ -107,12 +107,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="mx-auto max-w-6xl">
           {/* Header: title above the gallery image */}
           <header className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8">
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-6 sm:gap-4">
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6 sm:gap-4">
               <h1 className="min-w-0 max-w-3xl flex-1 basis-64 text-xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                 {project.title}
               </h1>
               {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-[#0072b1] px-4 py-2 text-sm font-bold text-white shadow-md shadow-[#0072b1]/30 transition hover:bg-sky-700">
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-[#0072b1] px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-[#0072b1]/30 transition hover:bg-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1] focus-visible:ring-offset-2 sm:ml-auto sm:min-h-10 sm:px-3.5 sm:text-[13px]">
                   Live demo
                 </a>
               )}
@@ -121,9 +121,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
             {project.metrics && <p className="mt-3 font-mono text-sm font-semibold text-[#0072b1] dark:text-sky-400">{project.metrics}</p>}
             <div className="mt-6 flex flex-wrap gap-1.5">
-              {project.category !== "Full-Stack" && (
-                <span className="rounded-md border border-[#0072b1]/40 bg-[#0072b1]/10 px-2.5 py-1 font-mono text-xs font-semibold text-[#0072b1] dark:border-sky-400/40 dark:bg-sky-400/10 dark:text-sky-400">{project.category}</span>
-              )}
               {project.tags.map((tag) => (
                 <span key={tag} className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">{tag}</span>
               ))}

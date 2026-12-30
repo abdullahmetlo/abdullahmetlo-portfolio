@@ -10,7 +10,6 @@ import {
   Maximize2,
   X,
   Building2,
-  ExternalLink,
 } from "lucide-react";
 import { portfolioData, Certification } from "../data/portfolioData";
 import { visibleInterval } from "../lib/defer";
@@ -193,40 +192,40 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-24 relative overflow-hidden select-none"
+      className="py-12 sm:py-24 relative overflow-hidden select-none"
     >
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[140px] rounded-full -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
           <div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Certifications & Accreditations
             </h2>
           </div>
 
-          {/* Carousel Next & Previous Buttons */}
-          <div className="flex items-center gap-2 self-start md:self-auto">
-            <button
-              onClick={() => scroll("left")}
-              className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors shadow-sm dark:shadow-none cursor-pointer"
-              aria-label="Previous certification"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors shadow-sm dark:shadow-none cursor-pointer"
-              aria-label="Next certification"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         </div>
 
         {/* Carousel Container (with Smooth Click-and-Drag + Auto-Swipe) */}
+        <div className="relative">
+        <button
+          type="button"
+          onClick={() => scroll("left")}
+          className="absolute left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-lg backdrop-blur transition-colors hover:border-[#0072b1]/60 hover:text-[#0072b1] dark:hover:text-sky-400 cursor-pointer touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1]"
+          aria-label="Previous certification"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => scroll("right")}
+          className="absolute right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-lg backdrop-blur transition-colors hover:border-[#0072b1]/60 hover:text-[#0072b1] dark:hover:text-sky-400 cursor-pointer touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1]"
+          aria-label="Next certification"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
         <div
           ref={carouselRef}
           onMouseEnter={() => setIsHovered(true)}
@@ -250,7 +249,8 @@ export default function Certifications() {
 
               <div>
                 {/* 1. Picture Section */}
-                <div
+                <button
+                  type="button"
                   onClick={(e) => {
                     if (dragDistanceRef.current > 8) {
                       e.preventDefault();
@@ -258,7 +258,8 @@ export default function Certifications() {
                     }
                     setSelectedCert(cert);
                   }}
-                  className="relative w-full h-44 sm:h-48 mb-5 rounded-xl overflow-hidden bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 group/img cursor-pointer"
+                  aria-label={`View certificate: ${cert.title}`}
+                  className="relative block w-full h-44 sm:h-48 mb-5 rounded-xl overflow-hidden bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 group/img cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1] focus-visible:ring-offset-2 dark:focus-visible:ring-sky-400"
                 >
                   <Image
                     src={cert.image}
@@ -276,7 +277,7 @@ export default function Certifications() {
                       <span>View Certificate</span>
                     </span>
                   </div>
-                </div>
+                </button>
 
                 {/* 2. Title */}
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0072b1] dark:group-hover:text-sky-400 transition-colors mb-2 leading-snug">
@@ -314,6 +315,7 @@ export default function Certifications() {
             </div>
           ))}
         </div>
+        </div>
       </div>
 
       {/* Certificate Fullscreen Modal / Lightbox */}
@@ -348,7 +350,14 @@ export default function Certifications() {
 
             {/* Modal Body - Image Preview */}
             <div className="relative flex-1 min-h-[300px] sm:min-h-[420px] bg-slate-900 flex items-center justify-center p-2 sm:p-4">
-              <div className="relative w-full h-[320px] sm:h-[450px]">
+              <a
+                href={selectedCert.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full certificate image: ${selectedCert.title}`}
+                title="Open full certificate image"
+                className="relative block w-full h-[320px] sm:h-[450px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1] dark:focus-visible:ring-sky-400"
+              >
                 <Image
                   src={selectedCert.image}
                   alt={selectedCert.title}
@@ -356,7 +365,7 @@ export default function Certifications() {
                   className="object-contain"
                   sizes="(max-width: 768px) 100vw, 800px"
                 />
-              </div>
+              </a>
             </div>
 
             {/* Modal Footer */}
@@ -370,15 +379,6 @@ export default function Certifications() {
                   </span>
                 ))}
               </div>
-              <a
-                href={selectedCert.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0072b1] hover:bg-[#005a8c] text-white text-xs font-semibold shadow-md transition-colors cursor-pointer self-start sm:self-auto"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Open</span>
-              </a>
             </div>
           </div>
         </div>

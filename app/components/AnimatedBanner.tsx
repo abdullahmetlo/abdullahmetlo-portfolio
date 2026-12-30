@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Mail, GraduationCap, Database, Code2, Cpu } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import { isCoarseOrSmall, whenIdle } from "../lib/defer";
+import { isCoarseOrSmall } from "../lib/defer";
 
 export default function AnimatedBanner() {
   const { profile } = portfolioData;
@@ -57,17 +57,19 @@ export default function AnimatedBanner() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tick = () => { if (!document.documentElement.classList.contains("intro-active")) setCurrentIndex((prev) => (prev + 1) % slides.length); };
-    // Phone/coarse: start after idle, pause in background tab. Desktop unchanged.
+    // Phone/coarse: start immediately (the old idle deferral plus the
+    // intro-active suppression delayed the first rotation ~8s, so it
+    // looked stuck) and rotate through the intro; pause in background.
     if (isCoarseOrSmall()) {
+      const phoneTick = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
       let timer: ReturnType<typeof setInterval> | null = null;
       const sync = () => {
-        if (!document.hidden && timer === null) timer = setInterval(tick, 3200);
+        if (!document.hidden && timer === null) timer = setInterval(phoneTick, 3200);
         if (document.hidden && timer !== null) { clearInterval(timer); timer = null; }
       };
-      const cancelIdle = whenIdle(sync);
+      sync();
       document.addEventListener("visibilitychange", sync);
       return () => {
-        cancelIdle();
         document.removeEventListener("visibilitychange", sync);
         if (timer !== null) clearInterval(timer);
       };
@@ -80,7 +82,11 @@ export default function AnimatedBanner() {
   const IconComponent = current.icon;
 
   return (
-    <div className="relative z-0 isolate h-44 sm:h-40 w-full overflow-hidden border-b border-slate-200/80 dark:border-zinc-800/60 bg-gradient-to-br from-[#005a8c] via-[#0072b1] to-[#043d63] select-none">
+    <div
+      onClick={() => setCurrentIndex((prev) => (prev + 1) % slides.length)}
+      title="Next banner slide"
+      className="relative z-0 isolate h-44 sm:h-40 w-full overflow-hidden border-b border-slate-200/80 dark:border-zinc-800/60 bg-gradient-to-br from-[#005a8c] via-[#0072b1] to-[#043d63] select-none cursor-pointer touch-manipulation"
+    >
       {/* Background Animated Gradient Mesh & Geometric Wave SVG */}
       <div className="absolute inset-0 opacity-35 bg-[radial-gradient(#ffffff_1.2px,transparent_1.2px)] [background-size:16px_16px]" />
       
@@ -102,7 +108,7 @@ export default function AnimatedBanner() {
       />
 
       {/* Top Right Email Pill Header */}
-      <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} className="absolute top-2.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono tracking-wider shadow-sm hover:underline underline-offset-2">
+      <a href={`mailto:${profile.email}`} onClick={(e) => e.stopPropagation()} aria-label={`Email ${profile.email}`} className="absolute top-2.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono tracking-wider shadow-sm hover:underline underline-offset-2">
         <Mail className="w-3 h-3 text-sky-300" />
         <span className="max-w-[62vw] break-all text-left font-semibold leading-tight sm:max-w-none">
           {profile.email}
@@ -134,13 +140,15 @@ export default function AnimatedBanner() {
         
 
         {/* Carousel Indicator Dots */}
-        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
+        <div className="absolute bottom-0.5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
           {slides.map((_, sIdx) => (
             <button
               key={sIdx}
-              onClick={() => setCurrentIndex(sIdx)}
+              type="button"
+              onClick={(e) => { e.stopPropagation(); setCurrentIndex(sIdx); }}
               aria-label={`Go to slide ${sIdx + 1}`}
-              className="flex h-6 items-center px-1"
+              aria-current={sIdx === currentIndex}
+              className="flex h-9 items-center px-1.5 touch-manipulation"
             >
               <span className={`block transition-all duration-300 rounded-full ${sIdx === currentIndex ? "w-5 h-1.5 bg-white shadow-sm" : "w-1.5 h-1.5 bg-white/40"}`} />
             </button>

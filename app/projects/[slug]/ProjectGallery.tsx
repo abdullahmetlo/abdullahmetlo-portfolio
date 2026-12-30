@@ -50,20 +50,27 @@ export default function ProjectGallery({ title, shots }: { title: string; shots:
         }}
         className="relative aspect-video touch-pan-y overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-950 shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1] dark:border-zinc-800/90 dark:shadow-black/60"
       >
-        {shots.map((shot, i) => (
-          <Image
-            key={shot.src}
-            src={shot.src}
-            alt={i === index ? shot.alt : ""}
-            aria-hidden={i !== index}
-            fill
-            sizes="(max-width: 768px) 100vw, 1088px"
-            loading={i === 0 ? "eager" : "lazy"}
-            priority={i === 0}
-            draggable={false}
-            className={`object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${i === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
-          />
-        ))}
+        {/* Sliding track: whole image fits (object-contain, no crop,
+            tall screenshots included) and slides between pictures. */}
+        <div
+          className="flex h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {shots.map((shot, i) => (
+            <div key={shot.src} className="relative h-full w-full shrink-0" aria-hidden={i !== index}>
+              <Image
+                src={shot.src}
+                alt={i === index ? shot.alt : ""}
+                fill
+                sizes="(max-width: 768px) 100vw, 1088px"
+                loading={i === 0 ? "eager" : "lazy"}
+                priority={i === 0}
+                draggable={false}
+                className="object-contain"
+              />
+            </div>
+          ))}
+        </div>
 
         {multi && (
           <>
@@ -105,7 +112,7 @@ export default function ProjectGallery({ title, shots }: { title: string; shots:
                     : "opacity-60 ring-1 ring-slate-300/70 hover:opacity-100 dark:ring-zinc-700"
                 }`}
               >
-                <Image src={shot.src} alt="" fill sizes="144px" loading="lazy" draggable={false} className="object-cover object-top" />
+                <Image src={shot.src} alt="" fill sizes="144px" loading="lazy" draggable={false} className="object-contain" />
               </button>
             ))}
           </div>

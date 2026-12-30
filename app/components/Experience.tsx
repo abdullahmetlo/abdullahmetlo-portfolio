@@ -48,14 +48,14 @@ export default function Experience() {
   };
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-12 sm:py-24 relative overflow-hidden">
       {/* Ambient Glows */}
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#0072b1]/10 blur-[140px] rounded-full -z-10" />
       <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-sky-500/10 blur-[140px] rounded-full -z-10" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Experience
           </h2>

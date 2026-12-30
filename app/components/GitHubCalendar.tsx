@@ -189,8 +189,12 @@ export default function GitHubCalendar() {
             </div>
 
             {/* Calendar: full year on desktop, latest months clipped on phone */}
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <div className="ml-auto w-[700px] sm:ml-0 sm:w-full">
+            {/* justify-end (not ml-auto, which collapses to 0 when the
+                700px grid is wider than the phone container and showed
+                the oldest months) so the latest weeks are the visible,
+                highlighted ones on phone. */}
+            <div className="flex min-w-0 flex-1 justify-end overflow-hidden sm:justify-start">
+              <div className="w-[700px] shrink-0 sm:w-full sm:shrink">
                 <div
                   className="grid h-4 gap-[3px] text-[10px] leading-none text-zinc-400"
                   style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}

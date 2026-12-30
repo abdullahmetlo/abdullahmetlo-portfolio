@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Cpu } from "lucide-react";
+import { useSlidingIndicator } from "./useSlidingIndicator";
 
 interface TechItem {
   name: string;
@@ -16,6 +17,8 @@ interface TechItem {
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+  const indicator = useSlidingIndicator<HTMLDivElement>(hoveredCategory ?? activeCategory);
   const [gridInView, setGridInView] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -228,7 +231,7 @@ export default function Skills() {
       : techStack.filter((t) => t.category === activeCategory);
 
   return (
-    <section className="py-20 relative overflow-hidden">
+    <section className="py-12 sm:py-20 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0072b1]/10 dark:bg-[#0072b1]/15 blur-[150px] rounded-full pointer-events-none -z-10" />
 
@@ -242,16 +245,30 @@ export default function Skills() {
         </div>
 
         {/* Category Filter Pills (Instant, snappy switching) */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-10">
+        <div
+          ref={indicator.containerRef}
+          onMouseLeave={() => setHoveredCategory(null)}
+          className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-10"
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-full bg-[#0072b1] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={indicator.style}
+          />
           {categories.map((cat) => {
-            const isActive = activeCategory === cat;
+            const isHighlighted = (hoveredCategory ?? activeCategory) === cat;
             return (
               <button
                 key={cat}
+                data-indicator-key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer ${isActive
-                    ? "bg-[#0072b1] text-white shadow-sm"
-                    : "bg-white/90 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700"
+                onMouseEnter={() => setHoveredCategory(cat)}
+                onFocus={() => setHoveredCategory(cat)}
+                onBlur={() => setHoveredCategory(null)}
+                aria-pressed={activeCategory === cat}
+                className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-200 cursor-pointer ${isHighlighted
+                    ? "text-white border-transparent"
+                    : "bg-white/90 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-400 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700"
                   }`}
               >
                 {cat}
