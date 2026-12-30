@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import ProjectGallery from "./ProjectGallery";
 import { portfolioData } from "../../data/portfolioData";
 import { projectDetails } from "../../data/projectDetails";
 
@@ -72,7 +73,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project || !detail) notFound();
 
   const otherProjects = projects.filter((item) => item.slug !== slug);
-  const [heroShot, ...remainingShots] = detail.screenshots;
 
   return (
     <div id="home" className="relative flex min-h-svh flex-col overflow-x-hidden bg-[#eef2f6] text-slate-800 selection:bg-[#0072b1] selection:text-white transition-colors duration-300 dark:bg-[#05070c] dark:text-zinc-100">
@@ -94,23 +94,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ArrowLeft className="h-4 w-4" /> All projects
           </Link>
 
-          {/* Header: image first, title under the picture */}
+          {/* Header: gallery with title overlaid on the main image */}
           <header className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8">
-            {heroShot && (
-              <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
-                <Image
-                  src={heroShot.src}
-                  alt={heroShot.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 1088px"
-                  className="object-cover object-top"
-                  loading="eager"
-                  priority
-                />
-              </div>
-            )}
-            <h1 className="mt-6 max-w-4xl text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{project.title}</h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
+            <ProjectGallery title={project.title} shots={detail.screenshots} />
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
             {project.metrics && <p className="mt-3 font-mono text-sm font-semibold text-[#0072b1] dark:text-sky-400">{project.metrics}</p>}
             <div className="mt-6 flex flex-wrap gap-1.5">
               {project.category !== "Full-Stack" && (
@@ -136,24 +123,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
             </div>
           </header>
-
-          {/* Screenshot gallery */}
-          {remainingShots.length > 0 && (
-            <section aria-label={`${project.title} screenshots`} className="mt-8 grid gap-6 md:grid-cols-2">
-              {remainingShots.map((shot) => (
-                <div key={shot.src} className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 576px"
-                    className="object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </section>
-          )}
 
           {/* Detail sections, always visible */}
           <div className="mt-8 grid gap-6 lg:grid-cols-2">

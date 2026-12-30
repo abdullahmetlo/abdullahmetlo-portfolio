@@ -300,18 +300,6 @@ export default function Certifications() {
                 <div className="mb-2 text-[11px] font-mono text-slate-600 dark:text-zinc-400 font-medium">
                   <span>Skills</span>
                 </div>
-                <a
-                  href={cert.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  className="mb-3 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#0072b1] px-4 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-[#005a8c]"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Open certificate</span>
-                </a>
                 <div className="flex flex-wrap gap-1.5">
                   {cert.skills.map((skill, sIdx) => (
                     <span
