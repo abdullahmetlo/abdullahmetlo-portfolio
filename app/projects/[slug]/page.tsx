@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { portfolioData } from "../../data/portfolioData";
 import { projectDetails } from "../../data/projectDetails";
+import ProjectExpander from "./ProjectExpander";
 
 const projects = portfolioData.projects;
 
@@ -69,11 +70,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </Link>
         </nav>
 
-        <header className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/85 p-6 shadow-xl dark:border-zinc-800/90 dark:bg-zinc-950/85 dark:shadow-black/70 sm:p-8">
-          <div className="absolute inset-x-0 top-0 h-1 bg-[#0072b1]" />
-          <h1 className="max-w-4xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">{project.title}</h1>
+        <ProjectExpander
+          header={
+            <>
           {heroShot && (
-            <figure className="mt-6">
+            <figure>
               <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-lg dark:border-zinc-800/90 dark:bg-zinc-900 dark:shadow-black/60">
                 <Image
                   src={heroShot.src}
@@ -88,7 +89,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <figcaption className="px-1 pt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{heroShot.caption}</figcaption>
             </figure>
           )}
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
+          <h1 className="mt-6 max-w-4xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">{project.title}</h1>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-zinc-300">{project.description}</p>
           {project.metrics && <p className="mt-3 font-mono text-sm font-semibold text-[#0072b1] dark:text-sky-400">{project.metrics}</p>}
           <div className="mt-6 flex flex-wrap gap-1.5">
             {project.category !== "Full-Stack" && (
@@ -98,7 +100,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <span key={tag} className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">{tag}</span>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-200 pt-6 dark:border-zinc-900">
+            </>
+          }
+          actions={
+            <>
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0072b1] px-4 py-2 text-sm font-bold text-white shadow-md shadow-[#0072b1]/30 transition hover:bg-sky-700">
                 Live demo <ArrowUpRight className="h-4 w-4" />
@@ -112,8 +117,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <Github className="h-4 w-4" /> GitHub
               </a>
             )}
-          </div>
-        </header>
+            </>
+          }
+        >
 
         {remainingShots.length > 0 && (
           <section aria-label={`${project.title} screenshots`} className="mt-8 grid gap-6 md:grid-cols-2">
@@ -163,6 +169,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </nav>
+        </ProjectExpander>
       </div>
     </main>
   );

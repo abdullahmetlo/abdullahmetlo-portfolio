@@ -210,7 +210,6 @@ export const portfolioData = {
       image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy/",
       featured: true,
-      metrics: "Three-Person Team",
       accentColor: "from-[#0072b1] to-sky-500",
     },
     {
