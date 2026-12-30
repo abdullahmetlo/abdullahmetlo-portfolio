@@ -1,0 +1,44 @@
+{
+  "name": "Abdullah Metlo",
+  "short_name": "Abdullah Metlo",
+  "description": "Portfolio of Abdullah Metlo, a London-based Data, Operations & Systems Analyst and Swansea Computer Science graduate.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "background_color": "#ffffff",
+  "theme_color": "#0072b1",
+  "categories": [
+    "portfolio",
+    "productivity",
+    "business"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "48x48",
+      "src": "/icon-48.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "96x96",
+      "src": "/icon-96.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icon-512.png",
+      "type": "image/png"
+    }
+  ]
+}

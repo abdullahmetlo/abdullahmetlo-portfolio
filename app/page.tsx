@@ -1,3 +1,5 @@
+import JsonLd from "./components/JsonLd";
+import { homeStructuredData } from "./lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import { DesktopBackground, DesktopPreviewRail } from "./components/DesktopOnly";
@@ -9,6 +11,7 @@ import {
 export default function Home() {
   return (
     <div className="relative min-h-svh bg-[#eef2f6] dark:bg-[#05070c] text-slate-800 dark:text-zinc-100 flex flex-col selection:bg-[#0072b1] selection:text-white overflow-x-hidden transition-colors duration-300">
+      <JsonLd data={homeStructuredData()} />
       {/* Interactive mouse-tracking background (desktop pointers only) */}
       <DesktopBackground />
 

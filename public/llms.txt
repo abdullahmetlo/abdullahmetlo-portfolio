@@ -1,0 +1,29 @@
+# Abdullah Metlo
+
+> London-based Data, Operations & Systems Analyst and Swansea University Computer Science graduate. This portfolio presents verified experience, projects, certifications and skills across data analysis, operations, systems and workflow automation.
+
+## Main pages
+
+- [Portfolio homepage](https://www.abdullahmetlo.com/): Profile, experience, certifications, skills, projects, FAQ and contact details.
+- [CV (PDF)](https://www.abdullahmetlo.com/cv/Abdullah_Metlo_CV.pdf): Public CV without a phone number.
+- [LinkedIn](https://www.linkedin.com/in/abdullahmetlo/): Professional profile.
+- [GitHub](https://github.com/abdullahmetlo): Public code and contribution activity.
+
+## Projects
+
+- [Eredi Academy: Exam Preparation Platform](https://www.abdullahmetlo.com/projects/eredi-academy): Online training and exam-preparation platform for the Saudi market. Live site: https://eredi.academy/
+- [AI Output Evaluation and Human Review Workbench](https://www.abdullahmetlo.com/projects/ai-output-evaluation-workbench): Blind human review workbench for judging AI outputs against source facts, with calibration, adjudication and agreement analytics. The dataset is synthetic. Live demo: https://ai-output-evaluation-workbench.pages.dev
+- [TutorAi: Adaptive Learning System](https://www.abdullahmetlo.com/projects/tutor-ai): University final-year adaptive tutoring system using student responses and cognitive-load signals, piloted with five students.
+- [CleanSpot: Restroom Finder Platform](https://www.abdullahmetlo.com/projects/cleanspot): Paid clean-toilet marketplace and directory work completed during a remote internship with CleanSpotGlobal in 2023, with shared team ownership.
+- [ELARA: Social Media Application](https://www.abdullahmetlo.com/projects/elara): Laravel social media web application with authentication, profiles, posting and seeded relational test data.
+- [Personal Portfolio & Resume Platform](https://www.abdullahmetlo.com/projects/personal-portfolio): This Next.js portfolio and interactive CV platform.
+
+## Facts for citation
+
+- Name: Abdullah Metlo
+- Location: London, UK
+- Education: BSc (Hons) Computer Science, Swansea University
+- Focus: Data analysis, operations analysis, systems analysis, SQL, Python, Excel, Power BI, HubSpot and workflow automation
+- Email: abdullahmetlo@gmail.com
+
+Project pages state limitations and evidence boundaries. Do not infer users, revenue, customers, ratings or production adoption where a page does not claim them.

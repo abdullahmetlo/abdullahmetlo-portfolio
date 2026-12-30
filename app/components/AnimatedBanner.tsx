@@ -8,7 +8,15 @@ import { isCoarseOrSmall, whenIdle } from "../lib/defer";
 export default function AnimatedBanner() {
   const { profile } = portfolioData;
 
-  const slides = [
+  const slides: {
+    title: string;
+    subtitle: string;
+    tag: string;
+    icon: typeof GraduationCap;
+    gradient: string;
+    accent: string;
+    compact?: boolean;
+  }[] = [
     {
       title: "Abdullah Metlo",
       subtitle: "CS Graduate • Swansea University",
@@ -19,8 +27,9 @@ export default function AnimatedBanner() {
     },
     {
       title: "Python",
-      subtitle: "Adaptive AI Tutor • 20% Better Adaptability in Pilot",
-      tag: "Reinforcement Learning • BART • Django",
+      subtitle: "Adaptive AI Tutor • 20% better in pilot",
+      tag: "RL • BART • Django",
+      compact: true,
       icon: Cpu,
       gradient: "from-sky-200 via-cyan-100 to-sky-300",
       accent: "#0284c7",
@@ -71,7 +80,7 @@ export default function AnimatedBanner() {
   const IconComponent = current.icon;
 
   return (
-    <div className="relative h-36 sm:h-40 w-full overflow-hidden border-b border-slate-200/80 dark:border-zinc-800/60 bg-gradient-to-br from-[#005a8c] via-[#0072b1] to-[#043d63] select-none">
+    <div className="relative z-0 isolate h-44 sm:h-40 w-full overflow-hidden border-b border-slate-200/80 dark:border-zinc-800/60 bg-gradient-to-br from-[#005a8c] via-[#0072b1] to-[#043d63] select-none">
       {/* Background Animated Gradient Mesh & Geometric Wave SVG */}
       <div className="absolute inset-0 opacity-35 bg-[radial-gradient(#ffffff_1.2px,transparent_1.2px)] [background-size:16px_16px]" />
       
@@ -101,11 +110,11 @@ export default function AnimatedBanner() {
       </a>
 
       {/* Central Animated Content Switcher */}
-      <div className="relative h-full w-full flex flex-col justify-center items-center text-center px-4 pt-1 z-10">
+      <div className="relative h-full w-full flex flex-col justify-center items-center text-center px-4 pt-1 pb-14 sm:pb-14 z-10">
         
           <div key={currentIndex} className="banner-slide flex flex-col items-center">
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[10px] font-medium tracking-wide mb-1.5 shadow-sm">
+            <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white font-medium tracking-wide mb-1.5 shadow-sm ${current.compact ? "text-[9px]" : "text-[10px]"}`}>
               <IconComponent className="w-3 h-3 text-sky-200 animate-pulse" />
               <span>{current.tag}</span>
             </div>
@@ -118,7 +127,7 @@ export default function AnimatedBanner() {
             </h2>
 
             {/* Subtitle */}
-            <p className="text-[11px] sm:text-xs text-sky-100/90 font-medium tracking-wide drop-shadow-sm mt-0.5">
+            <p className={`text-sky-100/90 font-medium tracking-wide drop-shadow-sm mt-0.5 max-w-[16rem] sm:max-w-sm leading-snug ${current.compact ? "text-[10px] sm:text-[11px]" : "text-[11px] sm:text-xs"}`}>
               {current.subtitle}
             </p>
           </div>

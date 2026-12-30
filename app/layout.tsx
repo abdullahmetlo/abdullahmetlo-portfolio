@@ -25,49 +25,84 @@ const permanentMarker = Permanent_Marker({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.abdullahmetlo.com"),
-  alternates: { canonical: "/" },
+  title: {
+    default: "Abdullah Metlo | Data, Operations & Systems Analyst",
+    template: "%s",
+  },
+  description:
+    "London-based Data, Operations & Systems Analyst and Swansea Computer Science graduate. Portfolio of data, automation, AI review and systems projects.",
+  applicationName: "Abdullah Metlo",
   authors: [{ name: "Abdullah Metlo", url: "https://www.abdullahmetlo.com" }],
-  robots: { index: true, follow: true },
+  creator: "Abdullah Metlo",
+  publisher: "Abdullah Metlo",
+  category: "portfolio",
+  referrer: "origin-when-cross-origin",
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-GB": "/",
+      "x-default": "/",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    type: "website",
+    type: "profile",
+    locale: "en_GB",
     url: "https://www.abdullahmetlo.com",
     siteName: "Abdullah Metlo",
     title: "Abdullah Metlo | Data, Operations & Systems Analyst",
     description:
-      "Portfolio of Abdullah Metlo, a Swansea Computer Science graduate working across data, operations and systems in London.",
-    images: [{ url: "/profile.webp", width: 640, height: 853, alt: "Abdullah Metlo" }],
+      "London-based Data, Operations & Systems Analyst and Swansea Computer Science graduate. Portfolio of data, automation, AI review and systems projects.",
+    firstName: "Abdullah",
+    lastName: "Metlo",
+    images: [{ url: "/profile.webp", width: 640, height: 853, alt: "Abdullah Metlo", type: "image/webp" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Abdullah Metlo | Data, Operations & Systems Analyst",
     description:
-      "Portfolio of Abdullah Metlo, a Swansea Computer Science graduate working across data, operations and systems in London.",
-    images: ["/profile.webp"],
+      "London-based Data, Operations & Systems Analyst and Swansea Computer Science graduate. Portfolio of data, automation, AI review and systems projects.",
+    images: [{ url: "/profile.webp", alt: "Abdullah Metlo" }],
   },
-  title: "Abdullah Metlo | Data, Operations & Systems Analyst",
-  description:
-    "Portfolio of Abdullah Metlo - Computer Science Graduate from Swansea University, experienced in data analysis, operations and systems, with full-stack web applications, automated web-scraping scripts, and adaptive machine learning systems as proof.",
   keywords: [
     "Abdullah Metlo",
-    "Data Analyst",
-    "Operations Analyst",
-    "Systems Analyst",
-    "Swansea University",
-    "Machine Learning",
-    "Data Analysis",
-    "Web Scraping",
-    "London UK",
-    "Next.js",
+    "Data Analyst London",
+    "Operations Analyst London",
+    "Systems Analyst London",
+    "Swansea Computer Science graduate",
+    "SQL",
     "Python",
+    "Power BI",
+    "workflow automation",
+    "AI output evaluation",
   ],
+  other: {
+    "geo.region": "GB-LND",
+    "geo.placename": "London",
+  },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 96x96 192x192 256x256", type: "image/x-icon" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-icon", type: "image/png" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
 };
@@ -81,7 +116,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} scroll-smooth antialiased dark`}
     >

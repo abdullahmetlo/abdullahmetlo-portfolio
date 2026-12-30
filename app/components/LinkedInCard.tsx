@@ -120,7 +120,7 @@ export default function LinkedInCard() {
           <AnimatedBanner />
 
           {/* Card Content Area */}
-          <div className="px-5 sm:px-6 pb-6 pt-0 relative">
+          <div className="px-5 sm:px-6 pb-6 pt-0 relative z-10">
             {/* Avatar Section overlapping banner */}
             <div className="flex justify-between items-end gap-3 -mt-16 mb-4">
               <div className="relative group/avatar shrink-0">

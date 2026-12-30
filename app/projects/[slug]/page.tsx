@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Github } from "lucide-react";
+import JsonLd from "../../components/JsonLd";
+import { projectStructuredData } from "../../lib/seo";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import ProjectGallery from "./ProjectGallery";
@@ -19,24 +21,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
+  const detail = projectDetails[slug];
+  const shot = detail?.screenshots[0];
   const url = `https://www.abdullahmetlo.com/projects/${project.slug}`;
   return {
     title: `${project.title} | Abdullah Metlo`,
     description: project.description,
-    alternates: { canonical: `/projects/${project.slug}` },
+    authors: [{ name: "Abdullah Metlo", url: "https://www.abdullahmetlo.com" }],
+    creator: "Abdullah Metlo",
+    keywords: [project.title, "Abdullah Metlo", ...project.tags],
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+      languages: {
+        "en-GB": `/projects/${project.slug}`,
+        "x-default": `/projects/${project.slug}`,
+      },
+    },
     openGraph: {
       type: "website",
+      locale: "en_GB",
       url,
       siteName: "Abdullah Metlo",
       title: `${project.title} | Abdullah Metlo`,
       description: project.description,
-      images: project.image ? [{ url: project.image, alt: `${project.title} screenshot` }] : undefined,
+      images: shot
+        ? [{ url: shot.src, width: shot.width, height: shot.height, alt: shot.alt, type: "image/webp" }]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} | Abdullah Metlo`,
       description: project.description,
-      images: project.image ? [project.image] : undefined,
+      images: shot ? [{ url: shot.src, alt: shot.alt }] : undefined,
     },
   };
 }
@@ -73,9 +89,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project || !detail) notFound();
 
   const otherProjects = projects.filter((item) => item.slug !== slug);
+  const structuredData = projectStructuredData(slug);
 
   return (
     <div id="home" className="relative flex min-h-svh flex-col overflow-x-hidden bg-[#eef2f6] text-slate-800 selection:bg-[#0072b1] selection:text-white transition-colors duration-300 dark:bg-[#05070c] dark:text-zinc-100">
+      {structuredData && <JsonLd data={structuredData} />}
       {/* Atmospheric ambient mesh glow, matching the homepage */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute left-1/4 top-0 h-[300px] w-[300px] rounded-full bg-sky-200/25 blur-[80px] dark:bg-[#0072b1]/10 sm:h-[600px] sm:w-[600px] sm:blur-[180px]" />
