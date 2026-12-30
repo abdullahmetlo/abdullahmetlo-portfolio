@@ -19,7 +19,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
   "eredi-academy": {
     what: "An online training and exam-preparation platform for the Saudi market, covering CompTIA Security+ and Network+, AWS Solutions Architect, PMI PMP, Cisco CCNA and BIM/Revit. The public site presents the certification tracks while the learning platform is being built.",
     why: "The project brings course discovery, learner access and platform operations into one system designed around Saudi data-protection requirements, rather than handing learner data to a separate learning management service.",
-    role: "Sole technical builder in a three-person team, responsible for building and deploying the platform end to end, including hosting and DNS.",
+    role: "In a three-person team, responsible for building and deploying the platform end to end, including hosting and DNS.",
     decisions: [
       "Next.js 16, React 19 and Tailwind CSS for the application interface.",
       "Supabase PostgreSQL with Row-Level Security, user roles and permissions to separate learner, instructor and admin records.",

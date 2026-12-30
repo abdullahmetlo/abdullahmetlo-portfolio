@@ -203,14 +203,14 @@ export const portfolioData = {
       title: "Eredi Academy: Exam Preparation Platform",
       category: "Full-Stack",
       description:
-        "Online training and exam-preparation platform for the Saudi market, covering CompTIA Security+ and Network+, AWS Solutions Architect, PMI PMP, Cisco CCNA and BIM/Revit. Sole technical builder in a three-person team.",
+        "Online training and exam-preparation platform for the Saudi market, covering CompTIA Security+ and Network+, AWS Solutions Architect, PMI PMP, Cisco CCNA and BIM/Revit.",
       longDescription:
         "Built end to end with Next.js 16, React 19 and Tailwind CSS on Supabase (PostgreSQL with Row-Level Security), deployed on Cloudflare Workers with hosting and DNS managed directly. Designed user roles and permissions, and building a custom learning management system so platform data stays within the company under Saudi data-protection requirements.",
       tags: ["Next.js 16", "React 19", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare Workers", "Stripe"],
       image: "/projects/eredi-preview.webp",
       liveUrl: "https://eredi.academy/",
       featured: true,
-      metrics: "Sole Technical Builder, Three-Person Team",
+      metrics: "Three-Person Team",
       accentColor: "from-[#0072b1] to-sky-500",
     },
     {
