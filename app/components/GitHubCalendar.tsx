@@ -1,0 +1,185 @@
+"use client";
+
+// GitHub contribution calendar, styled like the profile graph.
+// Data comes from /api/github-contributions (server-side, hourly cache),
+// fetched only when the Projects section mounts near the viewport, so it
+// adds nothing to the initial page load. Desktop shows the full year;
+// phone shows the latest months clipped to width, no sideways scrolling.
+import { useEffect, useMemo, useState } from "react";
+import { Github, ArrowUpRight } from "lucide-react";
+
+type Day = { date: string; count: number; level: number };
+type CalendarData = { total: number; days: Day[] };
+
+const LEVEL_COLOURS = ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function buildWeeks(days: Day[]): (Day | null)[][] {
+  if (days.length === 0) return [];
+  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
+  const first = new Date(`${sorted[0].date}T00:00:00Z`);
+  const cells: (Day | null)[] = Array(first.getUTCDay()).fill(null);
+  cells.push(...sorted);
+  while (cells.length % 7 !== 0) cells.push(null);
+  const weeks: (Day | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
+
+function dayLabel(day: Day): string {
+  const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  if (day.count === 0) return `No contributions on ${date}`;
+  return `${day.count} contribution${day.count === 1 ? "" : "s"} on ${date}`;
+}
+
+export default function GitHubCalendar() {
+  const [data, setData] = useState<CalendarData | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/github-contributions")
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then((json: CalendarData) => {
+        if (!cancelled) setData(json);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const weeks = useMemo(() => (data ? buildWeeks(data.days) : []), [data]);
+
+  const monthLabels = useMemo(() => {
+    let previousMonth = -1;
+    return weeks.map((week) => {
+      const firstDay = week.find((d): d is Day => d !== null);
+      if (!firstDay) return "";
+      const month = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
+      if (month === previousMonth) return "";
+      previousMonth = month;
+      return MONTHS[month];
+    });
+  }, [weeks]);
+
+  return (
+    <div className="mt-8 rounded-2xl border border-zinc-800/90 bg-zinc-950/90 p-5 shadow-xl shadow-black/40 backdrop-blur sm:p-7">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-white sm:text-base">
+          <Github className="h-4 w-4 shrink-0" aria-hidden />
+          {data
+            ? `${data.total.toLocaleString("en-GB")} contributions in the last year`
+            : "GitHub contributions"}
+        </h3>
+        <a
+          href="https://github.com/abdullahmetlo"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
+        >
+          View on GitHub
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      </div>
+
+      {failed ? (
+        <p className="py-6 text-center text-sm text-zinc-400">
+          The calendar could not load just now.{" "}
+          <a
+            href="https://github.com/abdullahmetlo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-sky-400 underline underline-offset-4 hover:text-sky-300"
+          >
+            See it on GitHub
+          </a>
+        </p>
+      ) : !data ? (
+        <div className="h-[132px] animate-pulse rounded-lg bg-zinc-900/80" aria-hidden />
+      ) : (
+        <>
+          <div className="flex gap-2" role="img" aria-label={`GitHub contribution calendar: ${data.total} contributions in the last year`}>
+            {/* Weekday labels */}
+            <div className="grid shrink-0 grid-rows-[16px_repeat(7,1fr)] gap-[3px] pt-0 text-[10px] leading-none text-zinc-400">
+              <span aria-hidden />
+              {["", "Mon", "", "Wed", "", "Fri", ""].map((label, i) => (
+                <span key={i} className="flex items-center" aria-hidden>
+                  {label}
+                </span>
+              ))}
+            </div>
+
+            {/* Calendar: full year on desktop, latest months clipped on phone */}
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="ml-auto w-[700px] sm:ml-0 sm:w-full">
+                <div
+                  className="grid h-4 gap-[3px] text-[10px] leading-none text-zinc-400"
+                  style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                  aria-hidden
+                >
+                  {monthLabels.map((label, i) => (
+                    <span key={i} className="overflow-visible whitespace-nowrap">
+                      {label}
+                    </span>
+                  ))}
+                </div>
+                <div
+                  className="grid grid-flow-col grid-rows-7 gap-[3px]"
+                  style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                >
+                  {weeks.flatMap((week, w) =>
+                    week.map((day, d) =>
+                      day ? (
+                        <span
+                          key={`${w}-${d}`}
+                          title={dayLabel(day)}
+                          className="aspect-square w-full rounded-[2px]"
+                          style={{ backgroundColor: LEVEL_COLOURS[day.level] ?? LEVEL_COLOURS[0] }}
+                        />
+                      ) : (
+                        <span key={`${w}-${d}`} className="aspect-square w-full" aria-hidden />
+                      )
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between gap-4 text-[11px] text-zinc-400">
+            <a
+              href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/why-are-my-contributions-not-showing-up-on-my-profile"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-zinc-200"
+            >
+              Learn how we count contributions
+            </a>
+            <span className="flex shrink-0 items-center gap-1" aria-hidden>
+              Less
+              {LEVEL_COLOURS.map((colour) => (
+                <span
+                  key={colour}
+                  className="h-[11px] w-[11px] rounded-[2px]"
+                  style={{ backgroundColor: colour }}
+                />
+              ))}
+              More
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

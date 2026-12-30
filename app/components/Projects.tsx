@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { Github, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { portfolioData, Project } from "../data/portfolioData";
+import GitHubCalendar from "./GitHubCalendar";
 
 export default function Projects() {
   const { projects } = portfolioData;
@@ -206,6 +207,9 @@ export default function Projects() {
             </div>
           ))}
         </div>
+
+        {/* GitHub contribution calendar, self-updating */}
+        <GitHubCalendar />
       </div>
 
       {/* Fullscreen Image Lightbox Modal */}
