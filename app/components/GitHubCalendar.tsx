@@ -11,7 +11,9 @@ import { Github, ArrowUpRight } from "lucide-react";
 type Day = { date: string; count: number; level: number };
 type CalendarData = { total: number; days: Day[] };
 
-const LEVEL_COLOURS = ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"];
+// Portfolio blue scale (sky/accent family) instead of GitHub green;
+// level 0 stays neutral so empty days recede on the dark card.
+const LEVEL_COLOURS = ["#21262d", "#082f49", "#075985", "#0284c7", "#38bdf8"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function buildWeeks(days: Day[]): (Day | null)[][] {
