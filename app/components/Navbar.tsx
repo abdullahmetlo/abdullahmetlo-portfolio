@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import ThemeToggle from "./ThemeToggle";
@@ -96,12 +97,12 @@ export default function Navbar() {
   }, [isOpen, isCvOpen]);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Certifications", href: "#certifications" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
+    { name: "About", href: "/#about" },
+    { name: "Experience", href: "/#experience" },
+    { name: "Skills", href: "/#skills" },
+    { name: "Certifications", href: "/#certifications" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -115,8 +116,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Interactive Logo */}
-          <a
-            href="#"
+          <Link
+            href="/"
             onMouseEnter={() => setIsLogoHovered(true)}
             onMouseLeave={() => setIsLogoHovered(false)}
             className="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-[#0072b1] rounded-xl p-1.5 transition-all"
@@ -136,7 +137,7 @@ export default function Navbar() {
                 METLO
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 bg-white/45 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border border-white/60 dark:border-white/10 rounded-full px-4 py-1.5 shadow-[0_4px_20px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]">
@@ -243,14 +244,14 @@ export default function Navbar() {
                   onClose={handleCvClose}
                   className="inline-flex items-center gap-1.5 border border-[#0072b1]/40 bg-white/70 text-[#0072b1] dark:border-sky-400/30 dark:bg-white/5 dark:text-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0072b1]"
                 />
-                <a
-                  href="#contact"
+                <Link
+                  href="/#contact"
                   onClick={() => setIsOpen(false)}
                   className="inline-flex items-center gap-1.5 bg-[#0072b1] text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm"
                 >
                   <span>Contact</span>
                   <Mail className="w-3.5 h-3.5" />
-                </a>
+                </Link>
               </div>
             </div>
           </nav>
