@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import ProjectGallery from "./ProjectGallery";
@@ -87,13 +87,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <main className="relative z-10 flex-1 px-4 pb-16 pt-28 sm:px-6 sm:pt-36 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <Link
-            href="/#projects"
-            className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/60 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#0072b1]/50 hover:text-[#0072b1] dark:border-white/10 dark:bg-zinc-950/60 dark:text-zinc-100 dark:hover:text-sky-400"
-          >
-            <ArrowLeft className="h-4 w-4" /> All projects
-          </Link>
-
           {/* Header: title above the gallery image */}
           <header className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8">
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3 sm:mb-6 sm:gap-4">
@@ -102,7 +95,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </h1>
               {project.liveUrl && (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-[#0072b1] px-4 py-2 text-sm font-bold text-white shadow-md shadow-[#0072b1]/30 transition hover:bg-sky-700">
-                  Live demo <ArrowUpRight className="h-4 w-4" />
+                  Live demo
                 </a>
               )}
             </div>

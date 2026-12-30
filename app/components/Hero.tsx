@@ -186,12 +186,12 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
           {/* Left Column: Floating LinkedIn Profile Card */}
-          <div className="hero-enter-left lg:col-span-5 flex justify-center lg:justify-start">
+          <div className="hero-enter-left order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start">
             <HeroIntroZoom><LinkedInCard /></HeroIntroZoom>
           </div>
 
           {/* Right Column: Decrypted Hello World & Infinite Rotating Typewriter */}
-          <div className="hero-copy hero-enter-right lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div className="hero-copy hero-enter-right order-1 lg:order-2 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Dynamic Infinite Typewriter Headline */}
             <InfiniteTypewriter />
 
