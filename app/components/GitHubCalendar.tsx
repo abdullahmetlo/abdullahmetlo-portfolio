@@ -5,7 +5,7 @@
 // fetched only when the Projects section mounts near the viewport, so it
 // adds nothing to the initial page load. Desktop shows the full year;
 // phone shows the latest months clipped to width, no sideways scrolling.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Github, ArrowUpRight } from "lucide-react";
 
 type Day = { date: string; count: number; level: number };
@@ -27,9 +27,9 @@ function buildWeeks(days: Day[]): (Day | null)[][] {
 }
 
 function dayLabel(day: Day): string {
-  const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
+  const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
+    day: "numeric",
     year: "numeric",
     timeZone: "UTC",
   });
@@ -40,6 +40,9 @@ function dayLabel(day: Day): string {
 export default function GitHubCalendar() {
   const [data, setData] = useState<CalendarData | null>(null);
   const [failed, setFailed] = useState(false);
+  const [activeDate, setActiveDate] = useState<string | null>(null);
+  const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number; below: boolean } | null>(null);
+  const squareRefs = useRef(new Map<string, HTMLButtonElement>());
 
   useEffect(() => {
     let cancelled = false;
@@ -60,6 +63,55 @@ export default function GitHubCalendar() {
   }, []);
 
   const weeks = useMemo(() => (data ? buildWeeks(data.days) : []), [data]);
+  const orderedDays = useMemo(
+    () => weeks.flatMap((week) => week.filter((d): d is Day => d !== null)),
+    [weeks]
+  );
+  const focusableDate = activeDate ?? orderedDays[orderedDays.length - 1]?.date;
+
+  function showTooltip(day: Day, el: HTMLElement) {
+    const rect = el.getBoundingClientRect();
+    setActiveDate(day.date);
+    setTooltip({
+      label: dayLabel(day),
+      x: Math.min(Math.max(rect.left + rect.width / 2, 92), window.innerWidth - 92),
+      y: rect.top < 72 ? rect.bottom : rect.top,
+      below: rect.top < 72,
+    });
+  }
+
+  function hideTooltip() {
+    setTooltip(null);
+  }
+
+  useEffect(() => {
+    if (!tooltip) return;
+    const hide = () => setTooltip(null);
+    window.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("resize", hide);
+    return () => {
+      window.removeEventListener("scroll", hide);
+      window.removeEventListener("resize", hide);
+    };
+  }, [tooltip]);
+
+  function onSquareKeyDown(event: React.KeyboardEvent, day: Day) {
+    const index = orderedDays.findIndex((d) => d.date === day.date);
+    const moves: Record<string, number> = {
+      ArrowRight: 7,
+      ArrowLeft: -7,
+      ArrowDown: 1,
+      ArrowUp: -1,
+    };
+    let nextIndex: number | null = null;
+    if (event.key in moves) nextIndex = index + moves[event.key];
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = orderedDays.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const next = orderedDays[Math.min(Math.max(nextIndex, 0), orderedDays.length - 1)];
+    if (next) squareRefs.current.get(next.date)?.focus();
+  }
 
   const monthLabels = useMemo(() => {
     let previousMonth = -1;
@@ -109,7 +161,7 @@ export default function GitHubCalendar() {
         <div className="h-[132px] animate-pulse rounded-lg bg-zinc-900/80" aria-hidden />
       ) : (
         <>
-          <div className="flex gap-2" role="img" aria-label={`GitHub contribution calendar: ${data.total} contributions in the last year`}>
+          <div className="flex gap-2" role="group" aria-label={`GitHub contribution calendar: ${data.total} contributions in the last year. Use arrow keys to move between days.`} onMouseLeave={hideTooltip}>
             {/* Weekday labels */}
             <div className="grid shrink-0 grid-rows-[16px_repeat(7,1fr)] gap-[3px] pt-0 text-[10px] leading-none text-zinc-400">
               <span aria-hidden />
@@ -141,10 +193,25 @@ export default function GitHubCalendar() {
                   {weeks.flatMap((week, w) =>
                     week.map((day, d) =>
                       day ? (
-                        <span
+                        <button
                           key={`${w}-${d}`}
-                          title={dayLabel(day)}
-                          className="aspect-square w-full rounded-[2px]"
+                          type="button"
+                          ref={(el) => {
+                            if (el) squareRefs.current.set(day.date, el);
+                            else squareRefs.current.delete(day.date);
+                          }}
+                          aria-label={dayLabel(day)}
+                          aria-describedby={tooltip && activeDate === day.date ? "github-day-tooltip" : undefined}
+                          tabIndex={day.date === focusableDate ? 0 : -1}
+                          onMouseEnter={(e) => showTooltip(day, e.currentTarget)}
+                          onFocus={(e) => showTooltip(day, e.currentTarget)}
+                          onBlur={hideTooltip}
+                          onClick={(e) => {
+                            if (tooltip && activeDate === day.date) hideTooltip();
+                            else showTooltip(day, e.currentTarget);
+                          }}
+                          onKeyDown={(e) => onSquareKeyDown(e, day)}
+                          className="aspect-square w-full cursor-pointer rounded-[2px] outline-none transition-transform hover:scale-125 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-950"
                           style={{ backgroundColor: LEVEL_COLOURS[day.level] ?? LEVEL_COLOURS[0] }}
                         />
                       ) : (
@@ -156,6 +223,23 @@ export default function GitHubCalendar() {
               </div>
             </div>
           </div>
+
+          {tooltip && (
+            <div
+              id="github-day-tooltip"
+              role="tooltip"
+              className="pointer-events-none fixed z-50 max-w-[184px] -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-100 px-2.5 py-1.5 text-center text-[11px] font-medium text-zinc-900 shadow-lg"
+              style={{
+                left: tooltip.x,
+                top: tooltip.y,
+                transform: tooltip.below
+                  ? "translate(-50%, 8px)"
+                  : "translate(-50%, calc(-100% - 8px))",
+              }}
+            >
+              {tooltip.label}
+            </div>
+          )}
 
           <div className="mt-3 flex items-center justify-between gap-4 text-[11px] text-zinc-400">
             <a
