@@ -45,6 +45,7 @@ export default function GitHubCalendar() {
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number; below: boolean } | null>(null);
   const squareRefs = useRef(new Map<string, HTMLButtonElement>());
+  const tooltipRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,7 +77,9 @@ export default function GitHubCalendar() {
     setActiveDate(day.date);
     setTooltip({
       label: dayLabel(day),
-      x: Math.min(Math.max(rect.left + rect.width / 2, 92), window.innerWidth - 92),
+      // Exact square centre; edge clamping happens after render using the
+      // tooltip's measured width, so it never sits displaced from the square.
+      x: rect.left + rect.width / 2,
       y: rect.top < 72 ? rect.bottom : rect.top,
       below: rect.top < 72,
     });
@@ -85,6 +88,16 @@ export default function GitHubCalendar() {
   function hideTooltip() {
     setTooltip(null);
   }
+
+  // Clamp only at viewport edges, based on actual rendered tooltip width.
+  useEffect(() => {
+    if (!tooltip || !tooltipRef.current) return;
+    const half = tooltipRef.current.offsetWidth / 2;
+    const clamped = Math.min(Math.max(tooltip.x, half + 8), window.innerWidth - half - 8);
+    if (Math.abs(clamped - tooltip.x) > 0.5) {
+      setTooltip({ ...tooltip, x: clamped });
+    }
+  }, [tooltip]);
 
   useEffect(() => {
     if (!tooltip) return;
@@ -213,7 +226,7 @@ export default function GitHubCalendar() {
                             else showTooltip(day, e.currentTarget);
                           }}
                           onKeyDown={(e) => onSquareKeyDown(e, day)}
-                          className="aspect-square w-full cursor-pointer rounded-[2px] outline-none transition-transform hover:scale-125 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-950"
+                          className="aspect-square w-full cursor-pointer rounded-[2px] outline-none transition-transform hover:scale-125 hover:ring-1 hover:ring-sky-300 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-950"
                           style={{ backgroundColor: LEVEL_COLOURS[day.level] ?? LEVEL_COLOURS[0] }}
                         />
                       ) : (
@@ -229,8 +242,9 @@ export default function GitHubCalendar() {
           {tooltip && (
             <div
               id="github-day-tooltip"
+              ref={tooltipRef}
               role="tooltip"
-              className="pointer-events-none fixed z-50 max-w-[184px] -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-100 px-2.5 py-1.5 text-center text-[11px] font-medium text-zinc-900 shadow-lg"
+              className="pointer-events-none fixed z-50 w-max whitespace-nowrap rounded-md border border-sky-400/40 bg-sky-950 px-2.5 py-1.5 text-center text-[11px] font-medium text-sky-50 shadow-lg shadow-sky-950/50"
               style={{
                 left: tooltip.x,
                 top: tooltip.y,
