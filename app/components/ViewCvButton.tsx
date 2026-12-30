@@ -219,8 +219,20 @@ export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCv
           const base = page.getViewport({ scale: 1 });
           const scale = (cssWidth / base.width) * dpr;
           const pageViewport = page.getViewport({ scale });
-          let canvas = container.children[n - 1] as HTMLCanvasElement | undefined;
-          if (!canvas) {
+          let pageWrap = container.children[n - 1] as HTMLDivElement | undefined;
+          let canvas: HTMLCanvasElement | null = null;
+          let linkLayer: HTMLDivElement | null = null;
+          if (pageWrap) {
+            canvas = pageWrap.querySelector("canvas");
+            linkLayer = pageWrap.querySelector("[data-cv-link-layer]");
+          }
+          if (!pageWrap || !canvas || !linkLayer) {
+            pageWrap = document.createElement("div");
+            pageWrap.style.position = "relative";
+            pageWrap.style.width = "100%";
+            pageWrap.style.maxWidth = "100%";
+            pageWrap.style.boxSizing = "border-box";
+
             canvas = document.createElement("canvas");
             canvas.className =
               "block h-auto w-full rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.16)] dark:border-zinc-800";
@@ -235,7 +247,24 @@ export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCv
             canvas.style.maxWidth = "100%";
             canvas.style.height = "auto";
             canvas.style.boxSizing = "border-box";
-            container.appendChild(canvas);
+
+            // Canvas rendering drops PDF link annotations, so recreate
+            // them as real anchors over the page. The layer is inset
+            // by the canvas border, making percentage coordinates
+            // below line up with the rendered page content at every
+            // zoom, fullscreen size and phone width.
+            linkLayer = document.createElement("div");
+            linkLayer.dataset.cvLinkLayer = "true";
+            linkLayer.style.position = "absolute";
+            linkLayer.style.top = "1px";
+            linkLayer.style.right = "1px";
+            linkLayer.style.bottom = "1px";
+            linkLayer.style.left = "1px";
+            linkLayer.style.borderRadius = "0.75rem";
+            linkLayer.style.pointerEvents = "none";
+
+            pageWrap.append(canvas, linkLayer);
+            container.appendChild(pageWrap);
           }
           canvas.width = Math.floor(pageViewport.width);
           canvas.height = Math.floor(pageViewport.height);
@@ -243,6 +272,60 @@ export default function ViewCvButton({ className = "", onOpen, onClose }: ViewCv
           if (!context) continue;
           const task = page.render({ canvasContext: context, viewport: pageViewport });
           tasks.push(task);
+
+          const annotations = await page
+            .getAnnotations({ intent: "display" })
+            .catch(() => []);
+          if (cancelled) return;
+          linkLayer.replaceChildren();
+          for (const annotation of annotations) {
+            if (annotation.subtype !== "Link" || !annotation.url || !annotation.rect) {
+              continue;
+            }
+            let url: URL;
+            try {
+              url = new URL(annotation.url);
+            } catch {
+              continue;
+            }
+            if (!["http:", "https:", "mailto:"].includes(url.protocol)) continue;
+
+            const [x1, y1, x2, y2] = base.convertToViewportRectangle(annotation.rect);
+            const left = Math.min(x1, x2);
+            const top = Math.min(y1, y2);
+            const width = Math.abs(x2 - x1);
+            const height = Math.abs(y2 - y1);
+            if (!width || !height) continue;
+
+            const link = document.createElement("a");
+            link.href = url.toString();
+            link.className = "cv-pdf-link";
+            link.style.position = "absolute";
+            link.style.left = `${(left / base.width) * 100}%`;
+            link.style.top = `${(top / base.height) * 100}%`;
+            link.style.width = `${(width / base.width) * 100}%`;
+            link.style.height = `${(height / base.height) * 100}%`;
+            link.style.pointerEvents = "auto";
+            link.style.cursor = "pointer";
+            link.style.borderRadius = "2px";
+            const label =
+              url.protocol === "mailto:"
+                ? `Email ${url.pathname}`
+                : url.hostname.includes("linkedin.com")
+                  ? "Open Abdullah Metlo on LinkedIn"
+                  : url.hostname.includes("github.com")
+                    ? "Open Abdullah Metlo on GitHub"
+                    : url.hostname.includes("abdullahmetlo.com")
+                      ? "Open Abdullah Metlo portfolio"
+                      : `Open ${url.hostname}`;
+            link.setAttribute("aria-label", label);
+            link.title = label;
+            if (url.protocol !== "mailto:") {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            linkLayer.appendChild(link);
+          }
           await task.promise.catch(() => undefined);
         }
       } catch {

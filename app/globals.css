@@ -537,3 +537,13 @@ body {
  .contact-success-mark,.contact-success-fill,.contact-success-circle,.contact-success-tick,.contact-success-copy{animation:none!important}
  .contact-success-fill{opacity:1}
 }
+
+/* CV PDF link annotations recreated over the pdf.js canvas. The visible
+   anchor matches the PDF rectangle exactly; the pseudo-element only
+   enlarges the touch target vertically, where neighbouring links are
+   not competing for the same tap. */
+.cv-pdf-link{outline:none}
+.cv-pdf-link::after{content:"";position:absolute;inset:-10px -1px}
+.cv-pdf-link:hover{background:rgba(0,114,177,.08)}
+.cv-pdf-link:focus-visible{outline:2px solid #0072b1;outline-offset:2px;background:rgba(0,114,177,.10)}
+.dark .cv-pdf-link:focus-visible{outline-color:#38bdf8}

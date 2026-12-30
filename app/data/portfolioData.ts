@@ -1,5 +1,6 @@
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   category: "Full-Stack" | "Machine Learning" | "Data & Automation" | "Mobile & Web";
   description: string;
@@ -198,6 +199,7 @@ export const portfolioData = {
   projects: [
     {
       id: "proj-eredi-academy",
+      slug: "eredi-academy",
       title: "Eredi Academy: Exam Preparation Platform",
       category: "Full-Stack",
       description:
@@ -212,7 +214,24 @@ export const portfolioData = {
       accentColor: "from-[#0072b1] to-sky-500",
     },
     {
+      id: "proj-ai-output-evaluation-workbench",
+      slug: "ai-output-evaluation-workbench",
+      title: "AI Output Evaluation and Human Review Workbench",
+      category: "Machine Learning",
+      description:
+        "Blind human review workbench for judging AI outputs against source facts, with calibration, adjudication and agreement analytics. Synthetic dataset.",
+      longDescription:
+        "A zero-install review workflow using clearly labelled synthetic cases and precomputed outputs. Reviewers score against source facts before the intended verdict and seed ratings are revealed, then inspect agreement, error patterns and threshold effects.",
+      tags: ["React", "TypeScript", "Vite", "Python", "Human Review", "Agreement Analytics", "Synthetic Data"],
+      image: "/projects/ai-evaluation-thumbnail.webp",
+      liveUrl: "https://ai-output-evaluation-workbench.pages.dev",
+      featured: true,
+      metrics: "Live Demo, Synthetic Dataset",
+      accentColor: "from-[#0072b1] to-sky-500",
+    },
+    {
       id: "proj-tutorai",
+      slug: "tutor-ai",
       title: "TutorAi: Adaptive Learning System",
       category: "Machine Learning",
       description:
@@ -228,6 +247,7 @@ export const portfolioData = {
     },
     {
       id: "proj-cleanspot",
+      slug: "cleanspot",
       title: "CleanSpot: Restroom Finder Platform",
       category: "Full-Stack",
       description:
@@ -243,6 +263,7 @@ export const portfolioData = {
     },
     {
       id: "proj-elara",
+      slug: "elara",
       title: "ELARA: Social Media Application",
       category: "Full-Stack",
       description:
@@ -258,6 +279,7 @@ export const portfolioData = {
     },
     {
       id: "proj-portfolio",
+      slug: "personal-portfolio",
       title: "Personal Portfolio & Resume Platform",
       category: "Full-Stack",
       description:

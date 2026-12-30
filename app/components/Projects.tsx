@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Github, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { portfolioData, Project } from "../data/portfolioData";
 import GitHubCalendar from "./GitHubCalendar";
@@ -99,7 +100,7 @@ export default function Projects() {
                       {project.category}
                     </span>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#0072b1] dark:group-hover:text-sky-400 transition-colors">
-                      {project.title}
+                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                     </h3>
                     {project.liveUrl && (
                       <a
@@ -190,6 +191,14 @@ export default function Projects() {
                   </div>
                 )}
               </div>
+
+              <Link
+                href={`/projects/${project.slug}`}
+                className="mb-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-[#0072b1] px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-[#0072b1]/30 transition hover:bg-sky-700"
+                aria-label={`Read the ${project.title} case study`}
+              >
+                Case study <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
 
               {/* Tags */}
               <div>
