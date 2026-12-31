@@ -21,7 +21,7 @@ export default function Projects() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="py-12 sm:py-24 relative">
+    <section className="py-8 sm:py-24 relative">
       {/* Background ambient glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#0072b1]/15 blur-[140px] rounded-full -z-10" />
 

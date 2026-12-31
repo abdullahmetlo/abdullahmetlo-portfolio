@@ -192,7 +192,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-12 sm:py-24 relative overflow-hidden select-none"
+      className="py-8 sm:py-24 relative overflow-hidden select-none"
     >
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[140px] rounded-full -z-10" />

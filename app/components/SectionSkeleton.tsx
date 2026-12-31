@@ -13,7 +13,7 @@ export default function SectionSkeleton({
   const card =
     "rounded-3xl border border-white/60 dark:border-white/10 bg-white/45 dark:bg-white/5 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-6";
   return (
-    <section aria-busy="true" aria-label={`Loading ${label}`} className="py-12 sm:py-24 relative overflow-hidden">
+    <section aria-busy="true" aria-label={`Loading ${label}`} className="py-8 sm:py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className={`${bar} h-3 w-28 mb-4`} />
         <div className={`${bar} h-9 w-64 max-w-full mb-3`} />

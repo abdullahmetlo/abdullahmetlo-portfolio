@@ -7,7 +7,7 @@
 // phone shows the latest months clipped to width, no sideways scrolling.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Github, ArrowUpRight } from "lucide-react";
+import { Github } from "lucide-react";
 
 type Day = { date: string; count: number; level: number };
 type CalendarData = { total: number; days: Day[] };
@@ -154,10 +154,11 @@ export default function GitHubCalendar() {
           href="https://github.com/abdullahmetlo"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
+          aria-label="View on GitHub"
+          title="View on GitHub"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/80 text-zinc-300 shadow-sm transition-colors hover:border-sky-400/50 hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         >
-          View on GitHub
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+          <Github className="h-5 w-5" aria-hidden />
         </a>
       </div>
 

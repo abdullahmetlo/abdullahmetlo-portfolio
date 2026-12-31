@@ -87,7 +87,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-12 sm:py-24 relative overflow-hidden">
+    <section className="py-8 sm:py-24 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#0072b1]/15 blur-[150px] rounded-full -z-10" />
 
