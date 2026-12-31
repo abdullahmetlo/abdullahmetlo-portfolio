@@ -229,6 +229,22 @@ export const portfolioData = {
       accentColor: "from-[#0072b1] to-sky-500",
     },
     {
+      id: "proj-operations-reconciliation-hub",
+      slug: "operations-reconciliation-hub",
+      title: "Operations Data Quality and Reconciliation Hub",
+      category: "Data & Automation",
+      description:
+        "Two-system reconciliation hub for orders and inventory, customers and CRM, invoices and payments, and staff records, with an exception queue and audit trail. Synthetic dataset.",
+      longDescription:
+        "A zero-install static application that validates synthetic records from two systems, applies deterministic matching and tolerance rules, flags duplicates and mismatches with reason codes, and exports an auditable exception queue. The same rules are also written as readable SQLite SQL.",
+      tags: ["SQL", "Python", "React", "TypeScript", "Data Quality", "Exception Queue", "Synthetic Data"],
+      image: "/projects/operations-reconciliation-thumbnail.webp",
+      liveUrl: "https://operations-reconciliation-hub.pages.dev",
+      featured: true,
+      metrics: "Live Demo, Synthetic Dataset",
+      accentColor: "from-[#0072b1] to-sky-500",
+    },
+    {
       id: "proj-tutorai",
       slug: "tutor-ai",
       title: "TutorAi: Adaptive Learning System",

@@ -44,6 +44,8 @@ const person = {
     "Workflow automation",
     "AI output evaluation",
     "Human review",
+    "Data quality",
+    "Data reconciliation",
   ],
 };
 

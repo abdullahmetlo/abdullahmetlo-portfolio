@@ -58,6 +58,32 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { src: "/projects/ai-evaluation-overview.webp", alt: "Full overview page of the AI Output Evaluation Workbench", caption: "Full overview page, including the review route and synthetic-data labelling.", width: 1280, height: 2404 },
     ],
   },
+  "operations-reconciliation-hub": {
+    what: "A static reconciliation hub that validates synthetic records from two systems across four scenario packs: orders and inventory, customers and CRM, invoices and payments, and staff records. It flags duplicates and mismatches with reason codes, presents an exception queue for human review, and keeps an append-only audit trail of every decision.",
+    why: "Two systems often hold the same real-world record and drift apart through late updates, rounding, spelling variants, cancelled states, missing keys or duplicate rows. This project makes that reconciliation deterministic and inspectable: control totals first, exact matching with stated tolerances, possible matches flagged rather than auto-merged, then exception triage with a full audit trail.",
+    role: "Designed and built the static web application, synthetic dataset generator, reconciliation engine, SQL checks and automated tests.",
+    decisions: [
+      "Four switchable scenario packs share one fixed reconciliation engine, so the same rules are proven on orders, customers, invoices and staff records.",
+      "Control totals are computed before matching, and a variance badge shows pre-match differences honestly instead of a false balanced status.",
+      "Exact-key matching with tolerance checks, duplicate isolation, status conflict detection and possible-match flagging with visible token overlap scores and edit distances. Possible matches never enter matched totals automatically.",
+      "Six data quality dimensions (completeness, uniqueness, validity, accuracy, consistency and timeliness) are reported separately rather than as one composite score.",
+      "Human review decisions persist in the browser with an append-only audit trail, and formula-safe CSV exports cover clean records, the exception queue and the audit log.",
+      "The same rules are written as five readable SQLite SQL files, verified by contract tests across all four scenarios. React, TypeScript and Vite build the static site, deployed free on Cloudflare Pages.",
+    ],
+    limitations: [
+      "Every record is synthetic and generated deterministically. No real company, customer, employee or payment data is used, and no workplace result is claimed.",
+      "No users, revenue or production adoption are claimed.",
+      "The GitHub repository is currently private, so the live demo is the public evidence route.",
+    ],
+    screenshots: [
+      { src: "/projects/operations-reconciliation-thumbnail.webp", alt: "Operations Data Quality and Reconciliation Hub overview with synthetic data labelling", caption: "Overview. Synthetic data is labelled before reconciliation begins.", width: 1200, height: 675 },
+      { src: "/projects/operations-reconciliation-overview.webp", alt: "Full overview page with scenario packs, control totals and data quality dimensions for synthetic records", caption: "Overview with scenario packs, control totals and data quality dimensions. Synthetic dataset.", width: 1280, height: 2579 },
+      { src: "/projects/operations-reconciliation-queue.webp", alt: "Exception queue with reason codes, severity and review filters for synthetic records", caption: "Exception queue with reason codes, severity and review state.", width: 1280, height: 3773 },
+      { src: "/projects/operations-reconciliation-record.webp", alt: "Record detail showing a possible match with token overlap score and edit distance", caption: "Possible match detail with visible scoring, never auto-merged.", width: 1280, height: 1876 },
+      { src: "/projects/operations-reconciliation-results.webp", alt: "Results view with matched totals, exception outcomes and data quality dimensions", caption: "Results reconciled back to control totals. Synthetic benchmark only.", width: 1280, height: 3631 },
+      { src: "/projects/operations-reconciliation-audit.webp", alt: "Append-only audit trail of human review decisions", caption: "Append-only audit trail of review decisions.", width: 1280, height: 957 },
+    ],
+  },
   "tutor-ai": {
     what: "A university final-year adaptive tutoring system that adjusts problem difficulty using student responses, hint usage and cognitive-load signals.",
     why: "The project tested whether difficulty could respond to the learner during a session instead of following one fixed sequence for everyone.",
