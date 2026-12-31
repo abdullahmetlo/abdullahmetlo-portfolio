@@ -189,7 +189,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Socials, Theme Toggle & Action Button */}
+          {/* Socials, pull-cord theme switch & Action Button */}
           <div className="hidden md:flex items-center gap-2.5">
             <ThemeToggle />
 
@@ -241,7 +241,7 @@ export default function Navbar() {
           id="mobile-nav-drawer"
           aria-hidden={isCvOpen || undefined}
           style={isCvOpen ? { display: "none" } : undefined}
-          className="md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200"
+          className="relative z-10 md:hidden bg-white/60 dark:bg-zinc-950/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/60 dark:border-white/10 mt-3 px-6 py-5 mx-4 rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] animate-in fade-in slide-in-from-top-4 duration-200"
         >
           <nav ref={mobileIndicator.containerRef} className="relative flex flex-col gap-2" onMouseLeave={() => setHoveredLink(null)}>
             <span
