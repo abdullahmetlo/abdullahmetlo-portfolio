@@ -7,8 +7,8 @@ import { useTheme } from "../context/ThemeContext";
 /**
  * Pull-cord theme switch.
  *
- * A beaded cord dangles from the top of the nav (where the old
- * light/dark button sat). Dragging the handle swings it like a
+ * A plain cord dangles from the extreme top-right corner of the
+ * website. Dragging the circular handle swings it like a
  * pendulum and stretches the cord; pulling past the threshold
  * toggles the theme and the cord snaps back with spring overshoot.
  * A plain tap/click also toggles, and the handle is a real button
@@ -16,17 +16,15 @@ import { useTheme } from "../context/ThemeContext";
  * unchanged (ThemeContext + localStorage).
  */
 
-// Geometry, in px relative to the 36x36 slot in the nav bar.
-// The anchor sits above the slot so the cord appears to hang from
-// the very top edge of the website; the handle rests just below
-// the header.
-const ANCHOR_Y = -22;
+// Geometry, in px relative to the fixed top-right wrapper.
+// The anchor is the very top edge of the website; the handle
+// rests just below the header.
+const ANCHOR_Y = 0;
 const REST_LENGTH = 106;
 const MIN_LENGTH = 55;
 const MAX_STRETCH = 64;
 const PULL_THRESHOLD = 38;
 const MAX_ANGLE = 1.1; // radians either side of vertical
-const BEADS = 9;
 
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
@@ -38,7 +36,6 @@ export default function ThemeToggle() {
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const beadRefs = useRef<(SVGCircleElement | null)[]>([]);
   const handleRef = useRef<HTMLButtonElement>(null);
 
   // Physics state lives in refs; rendering writes straight to the
@@ -70,22 +67,12 @@ export default function ThemeToggle() {
     // Control point lags behind the swing so the cord bends.
     const cx = hx * 0.35 - clamp(p.omega * 16, -22, 22);
     const cy = (ANCHOR_Y + hy) / 2;
-    const topY = hy - 15; // cord meets the top of the handle
+    const topY = hy - 20; // cord meets the top of the circular handle
 
     pathRef.current?.setAttribute(
       "d",
       `M 0 ${ANCHOR_Y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hx.toFixed(1)} ${topY.toFixed(1)}`
     );
-    for (let i = 0; i < BEADS; i++) {
-      const bead = beadRefs.current[i];
-      if (!bead) continue;
-      const t = (i + 1) / (BEADS + 1);
-      const mt = 1 - t;
-      const bx = mt * mt * 0 + 2 * mt * t * cx + t * t * hx;
-      const by = mt * mt * ANCHOR_Y + 2 * mt * t * cy + t * t * topY;
-      bead.setAttribute("cx", bx.toFixed(1));
-      bead.setAttribute("cy", by.toFixed(1));
-    }
     if (handleRef.current) {
       const deg = (p.theta * 180) / Math.PI;
       handleRef.current.style.transform =
@@ -270,33 +257,21 @@ export default function ThemeToggle() {
   const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <div ref={wrapRef} className="relative h-9 w-9 shrink-0">
+    <div ref={wrapRef} className="pointer-events-none fixed right-1.5 top-0 z-[60] h-11 w-11">
       {/* Cord */}
       <svg
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[190px] w-[160px] -translate-x-1/2 overflow-visible"
-        viewBox="-80 -30 160 190"
+        viewBox="-80 0 160 190"
         fill="none"
       >
         <path
           ref={pathRef}
-          d={`M 0 ${ANCHOR_Y} Q 0 24 0 ${ANCHOR_Y + REST_LENGTH - 15}`}
+          d={`M 0 ${ANCHOR_Y} Q 0 43 0 ${ANCHOR_Y + REST_LENGTH - 20}`}
           className="stroke-slate-400 dark:stroke-zinc-500"
-          strokeWidth="1.6"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        {Array.from({ length: BEADS }).map((_, i) => (
-          <circle
-            key={i}
-            ref={(el) => {
-              beadRefs.current[i] = el;
-            }}
-            r="2.1"
-            className="fill-slate-400 dark:fill-zinc-500"
-          />
-        ))}
-        {/* Ceiling mount */}
-        <circle cx="0" cy={ANCHOR_Y} r="3" className="fill-[#0072b1] dark:fill-sky-400" />
       </svg>
 
       {/* Handle */}
@@ -312,7 +287,7 @@ export default function ThemeToggle() {
         aria-pressed={isDark}
         title={`Pull to ${label.toLowerCase()}`}
         data-pull-switch
-        className={`absolute left-1/2 top-0 flex h-11 w-11 touch-none select-none items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1]/70 ${
+        className={`pointer-events-auto absolute left-1/2 top-0 flex h-11 w-11 touch-none select-none items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0072b1]/70 ${
           grabbing ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
@@ -321,13 +296,12 @@ export default function ThemeToggle() {
         }}
       >
         <span
-          className={`flex h-10 w-7 flex-col items-center justify-center gap-0.5 rounded-full border shadow-md backdrop-blur-xl transition-colors duration-200 ${
+          className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-md backdrop-blur-xl transition-colors duration-200 ${
             isDark
               ? "border-sky-400/40 bg-zinc-900/90 shadow-sky-400/20"
               : "border-[#0072b1]/35 bg-white/90 shadow-slate-900/10"
           }`}
         >
-          <span className="h-1 w-1 rounded-full bg-slate-400 dark:bg-zinc-500" />
           {mounted ? (
             <span key={theme} className="theme-pop flex items-center justify-center">
               {isDark ? (

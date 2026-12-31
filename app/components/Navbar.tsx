@@ -129,6 +129,8 @@ export default function Navbar() {
   ];
 
   return (
+    <>
+    <ThemeToggle />
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
         } ${!isTop
@@ -136,7 +138,7 @@ export default function Navbar() {
           : "bg-white/35 dark:bg-zinc-950/30 backdrop-blur-xl backdrop-saturate-150 border-b border-white/40 dark:border-white/5 shadow-[0_4px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] py-5"
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto pl-4 pr-16 sm:pl-6 sm:pr-16 lg:pl-8 lg:pr-16">
         <div className="flex items-center justify-between">
           {/* Interactive Logo */}
           <Link
@@ -189,9 +191,8 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Socials, pull-cord theme switch & Action Button */}
+          {/* Socials & Action Button */}
           <div className="hidden md:flex items-center gap-2.5">
-            <ThemeToggle />
 
             <a
               href={portfolioData.profile.github}
@@ -215,9 +216,8 @@ export default function Navbar() {
             <CreepyGetInTouchButton />
           </div>
 
-          {/* Mobile Menu Button & Toggle */}
+          {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
             <button
               ref={menuButtonRef}
               type="button"
@@ -305,5 +305,6 @@ export default function Navbar() {
         </div>
       )}
     </header>
+    </>
   );
 }
